@@ -28,6 +28,6 @@ Setup (Vercel → Settings → Environment Variables, then Redeploy):
 - `CALL_LIST_KEY`: any password you choose; enter it once at the top of `/call-list`
 - `AIRTABLE_TOKEN`: Airtable personal access token (scopes `data.records:read`, `data.records:write`, access to your base)
 - `AIRTABLE_BASE_ID`: starts with `app…`
-- `AIRTABLE_TABLE`: table name (default `Leads`)
+- `AIRTABLE_TABLE`: table name (default `Lead Contacts`)
 
-The table needs fields: `Company` (text), `Phone` (text), `Status` (single select), `Last contacted` (date).
+Uses the Lead Contacts fields: `Company name`, `Phone number`, `Contacted on` (date), and `Status` (single select, optional: add it to track Called/Texted).
