@@ -1,8 +1,17 @@
 import "./site.css";
 import "./black.css";
-import HomePage from "./components/HomePage";
+import HomePage, { CONTACT } from "./components/HomePage";
+import { SITE_URL } from "./site-url";
 
 export const viewport = { themeColor: "#000000" };
+export const metadata = { alternates: { canonical: "/" } };
+
+// The business details, in the form Google reads. Only facts that are also shown on the page.
+const BUSINESS = {
+  "@context": "https://schema.org", "@type": "Organization", name: "AutomateCo", url: SITE_URL, logo: `${SITE_URL}/icon.svg`,
+  address: { "@type": "PostalAddress", addressLocality: "Chicago", addressRegion: "IL", addressCountry: "US" },
+  contactPoint: CONTACT.map(([, tel]) => ({ "@type": "ContactPoint", contactType: "sales", telephone: tel.replace("tel:", "") })),
+};
 
 // The City of Chicago asks for this wording wherever something made from its data is shown.
 const CREDIT = (
@@ -19,5 +28,10 @@ const CREDIT = (
 );
 
 export default function Home() {
-  return <HomePage look="black" credit={CREDIT} />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BUSINESS) }} />
+      <HomePage look="black" credit={CREDIT} />
+    </>
+  );
 }

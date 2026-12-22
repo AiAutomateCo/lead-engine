@@ -10,7 +10,7 @@ const title = "AutomateCo | AI receptionist for HVAC companies";
 const description =
   "An AI receptionist that answers your calls after hours and when your team is busy, and books the job. Free 2-week pilot for Chicago HVAC shops.";
 
-export const metadata = { title, description, openGraph: { title, description }, twitter: { title, description } };
+export const metadata = { title, description, alternates: { canonical: "/hvac" }, openGraph: { title, description }, twitter: { title, description } };
 
 const DEMO = "(708) 286-5133";
 const DEMO_TEL = "+17082865133";

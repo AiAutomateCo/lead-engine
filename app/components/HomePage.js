@@ -18,7 +18,7 @@ import Wordmark from "./Wordmark";
 const DEMO_NUMBER = "(708) 286-5133";
 const DEMO_TEL = "tel:+17082865133";
 // The numbers that reach AutomateCo itself. The demo line above reaches the AI.
-const CONTACT = [["(773) 319-4029", "tel:+17733194029"], ["(773) 931-8079", "tel:+17739318079"]];
+export const CONTACT = [["(773) 319-4029", "tel:+17733194029"], ["(773) 931-8079", "tel:+17739318079"]];
 
 // Runs before the page is drawn, so there's no flash of the wrong theme.
 const THEME = `(()=>{let t;try{t=localStorage.getItem("theme")}catch{}document.documentElement.dataset.theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"})()`;

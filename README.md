@@ -6,6 +6,7 @@ AutomateCo's website (AI receptionist and websites) and its sign-up form (Next.j
 - `app/site.css`: its layout and styles. `app/black.css`: its colours (black, dark metallic blue, dark silver)
   Blue means the visitor; silver means AutomateCo
 - `public/chicago*.webp`: the skyline, a 3D render made from the City of Chicago's building footprints. Keep the credit in the footer (`app/page.js`): the city's data terms ask for it
+- `app/site-url.js`: the main web address, used by the sitemap, robots.txt, share pictures and Google. `app/sitemap.js`: the pages Google should list
 - `app/silver/`: the earlier silver version with dark and light mode. It only shows on previews and locally; the live site returns a 404
 - `app/components/Logo.js`: the logo (the Loop mark and lettering). `app/icon.svg` is the browser-tab version
 - `app/hvac/`: the HVAC landing page for ads (`/hvac`), with its own styles
