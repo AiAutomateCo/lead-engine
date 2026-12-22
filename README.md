@@ -3,10 +3,11 @@
 AutomateCo's website (AI receptionist and websites) and its sign-up form (Next.js on Vercel).
 
 - `app/page.js`, `app/site.css`: the landing page
+- `app/hvac/`: the HVAC landing page for ads (`/hvac`), with its own styles
 - `app/components/stage/scene.js`: the 3D turbine (168 blades, one per hour of the week) that becomes the week chart and the call waveform
 - `app/components/calls.js`: the example calls and example website text for each kind of business
 - `app/LeadForm.js`: the pilot form
-- `app/api/lead/route.js`: receives form submissions (logged to Vercel for now)
+- `app/api/lead/route.js`: checks form submissions, saves them to Airtable, and logs them to Vercel
 
 Run locally: `npm install`, then `npm run dev`.
 
