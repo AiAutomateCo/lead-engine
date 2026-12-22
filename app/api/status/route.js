@@ -1,14 +1,38 @@
-// Shows which settings this deployment can see: yes/no only, never the values.
-// Open https://<your-site>/api/status to check after changing settings in Vercel.
+// Shows which settings this deployment can see (yes/no for secrets, never their values),
+// and with ?check=airtable, tries to read one row from the Airtable table and reports
+// whether it worked and Airtable's exact error if it didn't.
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+async function checkAirtable() {
+  const { AIRTABLE_TOKEN: token, AIRTABLE_BASE_ID: base, AIRTABLE_TABLE: table = "Deals" } = process.env;
+  if (!token || !base) return { ok: false, error: "AIRTABLE_TOKEN or AIRTABLE_BASE_ID is missing" };
+  try {
+    const res = await fetch(`https://api.airtable.com/v0/${base}/${encodeURIComponent(table)}?maxRecords=1`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) return { ok: false, status: res.status, error: out?.error?.message || out?.error?.type || out?.error || "request failed" };
+    return { ok: true, fieldsInFirstRow: Object.keys(out.records?.[0]?.fields || {}) };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+
+export async function GET(request) {
   const has = (k) => Boolean(process.env[k]);
-  return Response.json({
+  const result = {
     deployment: process.env.VERCEL_ENV || "local",
-    airtable: { AIRTABLE_TOKEN: has("AIRTABLE_TOKEN"), AIRTABLE_BASE_ID: has("AIRTABLE_BASE_ID"), AIRTABLE_TABLE: process.env.AIRTABLE_TABLE || "Lead Contacts (default)" },
+    airtable: {
+      AIRTABLE_TOKEN: has("AIRTABLE_TOKEN"),
+      AIRTABLE_BASE_ID: process.env.AIRTABLE_BASE_ID || false, // a base ID is not a secret
+      AIRTABLE_TABLE: process.env.AIRTABLE_TABLE || "Deals (default)",
+    },
     callList: { CALL_LIST_KEY: has("CALL_LIST_KEY") },
     twilio: { TWILIO_ACCOUNT_SID: has("TWILIO_ACCOUNT_SID"), TWILIO_AUTH_TOKEN: has("TWILIO_AUTH_TOKEN") },
-  });
+  };
+  if (new URL(request.url).searchParams.get("check") === "airtable") {
+    result.airtableCheck = await checkAirtable();
+  }
+  return Response.json(result);
 }
