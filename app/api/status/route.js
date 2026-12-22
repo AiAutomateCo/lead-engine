@@ -23,8 +23,19 @@ export async function GET(request) {
   const has = (k) => Boolean(process.env[k]);
   const result = {
     deployment: process.env.VERCEL_ENV || "local",
+    version: (process.env.VERCEL_GIT_COMMIT_SHA || "local").slice(0, 7),
     airtable: {
       AIRTABLE_TOKEN: has("AIRTABLE_TOKEN"),
+      tokenLooksLike: (() => {
+        const t = process.env.AIRTABLE_TOKEN || "";
+        return {
+          length: t.length, // a real token is around 80 characters
+          startsWithPat: t.startsWith("pat"),
+          hasDot: t.includes("."),
+          hasSpacesQuotesOrNewlines: /[\s"']/.test(t),
+          startsWithBearer: /^bearer/i.test(t.trim()),
+        };
+      })(),
       AIRTABLE_BASE_ID: process.env.AIRTABLE_BASE_ID || false, // a base ID is not a secret
       AIRTABLE_TABLE: process.env.AIRTABLE_TABLE || "Deals (default)",
     },
