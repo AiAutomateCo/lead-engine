@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
+import Cta from "./Cta";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import { ScrollTrigger, useGSAP } from "./gsap";
@@ -66,7 +67,7 @@ export default function Nav() {
         </nav>
         <div className="nav-end">
           <ThemeToggle />
-          <a className="btn btn-sm" href="#book" onClick={() => setOpen(null)}>Book a call</a>
+          <Cta className="btn btn-sm" onClick={() => setOpen(null)}>Try it free</Cta>
           <button type="button" className="burger" aria-expanded={open === "all"} aria-controls="menu-all" aria-label="Menu" onClick={() => setOpen(open === "all" ? null : "all")}><i /><i /></button>
         </div>
       </div>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import LeadForm from "../LeadForm";
 import { setBusiness, useBusiness } from "./business";
+import RingLink from "./RingLink";
 import { useTheme } from "./theme";
 
 const CALENDLY = "https://calendly.com/ai-automateco/automate-co-follow-up";
@@ -45,14 +46,22 @@ function Calendar() {
 }
 
 export default function Book({ demoNumber, demoTel }) {
-  const { way } = useBusiness();
+  const { way, interest } = useBusiness();
+  const site = interest === "website";
   return (
     <div className="book">
+      <h2 className="book-offer" data-rise="">
+        {site ? <>Tell us what you need. <span>We&apos;ll quote it on the call.</span></> : <>Two weeks free. <span>Then you decide.</span></>}
+      </h2>
       <div className="book-copy">
-        <h2>Book a <span className="nowrap">15-minute</span> call</h2>
-        <p>Tell us how your phone works today. We&apos;ll show you what we&apos;d set up, and you can start the two free weeks from there.</p>
-        <p>Want to hear it first? Call the demo line at <a href={demoTel}><span className="nowrap">{demoNumber}</span></a>.</p>
-        <div className="book-ring" data-anchor="close" />
+        {site ? (
+          <p>Pick a time for a 15-minute call. Tell us about your business and what you want the site to do, and we&apos;ll give you a price.</p>
+        ) : (
+          <>
+            <p>Pick a time for a 15-minute call. We&apos;ll set it up on the number you already have, and it starts taking the calls you miss.</p>
+            <p>Keep it only if it books you work. No contract, no card.</p>
+          </>
+        )}
       </div>
       <div className="book-panel" data-rise="">
         <fieldset className="kinds ways">
@@ -69,6 +78,11 @@ export default function Book({ demoNumber, demoTel }) {
           <p className="aside">Calendar not showing? <a href={CALENDLY} target="_blank" rel="noreferrer">Open it in a new tab</a>.</p>
         </div>
         {way === "call" && <LeadForm />}
+      </div>
+      <div className="book-try">
+        <p>Not ready to talk to us? Talk to the AI. Ask it what your customers ask you.</p>
+        <RingLink className="btn btn-line" href={demoTel}>Call it now: {demoNumber}</RingLink>
+        <div className="book-ring" data-anchor="close" />
       </div>
     </div>
   );

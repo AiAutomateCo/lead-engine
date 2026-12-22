@@ -1,20 +1,20 @@
 // The four services. Used by the Services section and the menu.
 export const SERVICES = [
   {
-    id: "receptionist", name: "AI receptionist", price: "$450", per: "a month", short: "Answers, books, and texts you",
+    id: "receptionist", cta: "Try it free for two weeks", name: "AI receptionist", price: "$450", per: "a month", short: "Answers, books, and texts you",
     text: "It answers after hours and whenever you're busy. It picks up in your company's name, works from your prices and open slots, books the appointment, and texts you the details.",
     note: "Includes missed-call text-back.",
   },
   {
-    id: "textback", name: "Missed-call text-back", price: "$250", per: "a month", short: "Every missed call gets a text",
+    id: "textback", cta: "Try it free for two weeks", name: "Missed-call text-back", price: "$250", per: "a month", short: "Every missed call gets a text",
     text: "Every missed call gets a text within seconds, from your own number. You pick up the conversation when you're free.",
   },
   {
-    id: "website", name: "Websites", price: "Quoted", per: "on your call", short: "Built to get people calling",
+    id: "website", cta: "Get a website quote", name: "Websites", price: "Quoted", per: "on your call", short: "Built to get people calling",
     text: "A site built to get people to call or book. Try a look, with your business name on it.",
   },
   {
-    id: "addons", name: "Add-ons", price: "From $100", per: "", short: "Reviews, past customers, chat",
+    id: "addons", cta: "Ask about add-ons", name: "Add-ons", price: "From $100", per: "", short: "Reviews, past customers, chat",
     text: "Ask happy customers for Google reviews, bring past customers back, and answer questions on your website.",
     note: "Past-customer campaigns are $100 per booked job.",
   },

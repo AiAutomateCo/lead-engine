@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { setBusiness, useBusiness } from "./business";
+import { DemoCta } from "./Cta";
 import { TYPES } from "./calls";
 import { gsap, ScrollTrigger, useGSAP } from "./gsap";
 import { buildRun, stateAt } from "./run";
@@ -101,6 +102,7 @@ export default function Run() {
             </label>
           ))}
         </fieldset>
+        <DemoCta />
       </div>
 
       <div className="console" data-rise="">

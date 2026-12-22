@@ -5,6 +5,7 @@ import SpotlightCard from "./react-bits/SpotlightCard";
 import SitePreview from "./SitePreview";
 import { setBusiness, useBusiness } from "./business";
 import { gsap, MOTION, useGSAP } from "./gsap";
+import Cta from "./Cta";
 import { SERVICES, STACKED } from "./services-data";
 import { useTheme } from "./theme";
 
@@ -95,7 +96,7 @@ export default function Services() {
         <p>Every plan starts with two free weeks. No contract, no card.</p>
       </header>
       <ol className="plates">
-        {SERVICES.map(({ id, name: title, price, per, text, note }) => {
+        {SERVICES.map(({ id, name: title, price, per, text, note, cta }) => {
           const Art = ART[id];
           return (
           <li key={id} id={id}>
@@ -115,7 +116,7 @@ export default function Services() {
                     <input value={name} onChange={(e) => setBusiness({ name: e.target.value })} placeholder={type.name} maxLength={40} autoComplete="organization" />
                   </label>
                 )}
-                <a className="btn" href="#book" onClick={() => setBusiness({ interest: id === "website" ? "website" : "receptionist" })}>Book a call</a>
+                <Cta interest={id === "website" ? "website" : "receptionist"}>{cta}</Cta>
               </div>
               <div className="plate-art"><div data-depth="22"><Art /></div></div>
               <span className="plate-shade" aria-hidden="true" />

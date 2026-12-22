@@ -2,6 +2,7 @@ import "./site.css";
 import BackToTop from "./components/BackToTop";
 import Book from "./components/Book";
 import Calculator from "./components/Calculator";
+import Cta from "./components/Cta";
 import Depth from "./components/Depth";
 import How from "./components/How";
 import Logo from "./components/Logo";
@@ -54,9 +55,10 @@ export default function Home() {
               appointment, and texts you the details.
             </p>
             <div className="actions">
-              <a className="btn" href="#book">Book a call</a>
-              <RingLink className="btn btn-line" href={DEMO_TEL}>Call the demo: {DEMO_NUMBER}</RingLink>
+              <Cta>Start two free weeks</Cta>
+              <RingLink className="btn btn-line" href={DEMO_TEL}>Hear it now: {DEMO_NUMBER}</RingLink>
             </div>
+            <p className="terms">No contract. No card. Keep your number.</p>
           </div>
         </section>
 

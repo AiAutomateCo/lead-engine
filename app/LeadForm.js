@@ -41,7 +41,7 @@ export default function LeadForm() {
     return (
       <div className="lead lead-done" role="status">
         <h3>You&apos;re in.</h3>
-        <p>{siteOnly ? "We'll call you shortly to talk about your website." : "We'll call you shortly to set up your free pilot."}</p>
+        <p>{siteOnly ? "We'll call you shortly to talk about your website." : "We'll call you shortly to set up your two free weeks."}</p>
       </div>
     );
   }
@@ -97,7 +97,7 @@ export default function LeadForm() {
       </label>
       <p className="err wide" role="alert">{error}</p>
       <button className="btn wide" type="submit" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : siteOnly ? "Ask about a website" : "Start free pilot"}
+        {status === "sending" ? "Sending…" : siteOnly ? "Ask about a website" : "Start my two free weeks"}
       </button>
     </form>
   );

@@ -368,13 +368,24 @@ main > *, .site main { position: relative; }
 .faq summary:hover { padding-left: 12px; color: var(--you); }
 .faq details p { padding: 0 48px 28px 0; max-width: 38em; }
 
+/* calls to action */
+.site .terms { margin: 22px 0 0; font-size: 16px; color: var(--soft); }
+/* the calculator is blue in both modes, so its button is always the steel one */
+.calc { --btn: linear-gradient(180deg, #fff, #d5e2f1 55%, #b7cae0); --btn-text: #071c3c; --btn-side: #7d9bc2; }
+.calc-out .btn { justify-self: start; align-self: flex-start; margin-top: 22px; }
+.run-setup .btn { max-width: 100%; margin-top: 10px; }
+.btn-name span { overflow: hidden; text-overflow: ellipsis; }
+
 /* book a call */
 .end { padding-top: clamp(100px, 11vw, 160px); }
-.book { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 5vw, 80px); }
-.book-copy { display: flex; flex-direction: column; gap: 20px; }
-.book-copy p { font-size: 20px; max-width: 24em; }
+.book { display: grid; grid-template: auto auto 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(36px, 5vw, 80px); }
+.site .book-offer { grid-column: 1 / -1; font-size: clamp(33px, 6.4vw, 112px); line-height: 1; letter-spacing: -.05em; margin-bottom: clamp(32px, 4.4vw, 72px); }
+.book-offer span { display: block; color: var(--us); }
+.book-copy, .book-try { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.book-try { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--rule); }
+:is(.book-copy, .book-try) p { font-size: 20px; max-width: 24em; }
 .book-ring { width: min(100%, 460px); aspect-ratio: 1; margin: 12px auto 0; }
-.book-panel { border-radius: 18px; padding: 14px; background: var(--grain), var(--plate); box-shadow: inset 0 1px 0 var(--solid-edge), inset 0 0 0 1px var(--rule), 0 10px 0 var(--sheet-side), 0 64px 90px -50px rgba(2, 10, 34, .95); align-self: start; }
+.book-panel { grid-area: 2 / 2 / 4; border-radius: 18px; padding: 14px; background: var(--grain), var(--plate); box-shadow: inset 0 1px 0 var(--solid-edge), inset 0 0 0 1px var(--rule), 0 10px 0 var(--sheet-side), 0 64px 90px -50px rgba(2, 10, 34, .95); align-self: start; }
 .ways { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 14px; }
 .calendar { position: relative; height: 720px; border-radius: 10px; overflow: hidden; background: #0b2450; }
 :root[data-theme=light] .calendar { background: #fff; }
@@ -411,6 +422,9 @@ main > *, .site main { position: relative; }
   .plate-copy .btn { margin-top: 8px; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .bars, .lever { height: 96px; }
+  .site .book { grid-template: none / minmax(0, 1fr); }
+  .book-panel { grid-area: auto; margin-top: 32px; }
+  .book-try { margin-top: 44px; }
   .book-ring { position: absolute; right: -13vw; top: -20px; width: 40vw; margin: 0; }
 }
 /* tablets held upright: turbine above, words below */
@@ -427,7 +441,7 @@ main > *, .site main { position: relative; }
   .nav-end { gap: 6px; }
   .nav .btn-sm { padding: 0 13px; }
   .nav .burger { margin-right: -10px; }
-  .hero-ring { width: 118vw; right: -9vw; top: 0; transform: translateY(3%); }
+  .hero-ring { width: 98vw; right: -9vw; top: 0; transform: translateY(1%); }
   .hero-in { padding-bottom: 28px; }
   .hero h1 { font-size: clamp(30px, 9.8vw, 60px); }
   .hero p { margin: 18px 0 22px; }
@@ -447,6 +461,9 @@ main > *, .site main { position: relative; }
   .calendar { height: 700px; }
   .book-panel { padding: 8px; margin-inline: -8px; }
   .foot { flex-direction: column; align-items: flex-start; }
+  .end { padding-top: 150px; }
+  .site .book-offer { font-size: calc((100vw - 40px) / 9.1); }
+  .site .terms { margin-top: 18px; }
   .mock { aspect-ratio: 4 / 4.1; border-width: 7px; }
   .mock-nav { display: none; }
   .mock[data-look] .mock-hero strong { font-size: 9cqw; }
@@ -461,7 +478,13 @@ main > *, .site main { position: relative; }
   .mock[data-look=Friendly] .mock-art { height: 34cqw; }
   .mock[data-look=Friendly] .mock-art i:nth-child(3) { width: 84cqw; left: 8cqw; top: 17cqw; }
 }
-/* phones held upright: the week turns on its side, days across and hours down */
+/* the smallest phones: the mark alone stands for the name */
+@media (max-width: 369px) { .nav .logo { gap: 0; font-size: 0; } }
+/* phones held upright: the headline starts below the turbine, and the week turns on its side, days across and hours down */
+@media (max-width: 760px) and (max-height: 760px) and (orientation: portrait) {
+  .hero-ring { width: 88vw; right: -5vw; transform: translateY(1%); }
+  .hero-in { padding-top: 90vw; }
+}
 @media (max-width: 760px) and (orientation: portrait) {
   .week-chart { grid-template: "x days" 24px "times grid" 1fr / 58px 1fr; font-size: 14px; }
   .week-days { grid-template: 1fr / repeat(7, 1fr); justify-items: center; }

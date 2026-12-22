@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Cta from "./Cta";
 
 const PRICE = 450;
 const usd = (n) => `$${Math.round(n).toLocaleString("en-US")}`;
@@ -43,6 +44,7 @@ export default function Calculator() {
             ? `At ${usd(worth)} a booking, saving ${need === 1 ? "one" : need} a month covers it.`
             : "At these numbers it wouldn't pay for itself, so you may not need it."}
         </p>
+        {lost > PRICE && <Cta>Get those calls answered</Cta>}
       </div>
     </div>
   );
