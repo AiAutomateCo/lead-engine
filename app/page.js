@@ -1,51 +1,60 @@
 import "./site.css";
-import CallDemo from "./components/CallDemo";
+import BackToTop from "./components/BackToTop";
+import Book from "./components/Book";
 import Calculator from "./components/Calculator";
+import Depth from "./components/Depth";
+import How from "./components/How";
 import Logo from "./components/Logo";
 import Nav from "./components/Nav";
-import Pilot from "./components/Pilot";
-import PilotLink from "./components/PilotLink";
 import RingLink from "./components/RingLink";
-import SitePreview from "./components/SitePreview";
+import Run from "./components/Run";
+import Services from "./components/Services";
 import SmoothScroll from "./components/SmoothScroll";
+import SplitText from "./components/react-bits/SplitText";
 import Stage from "./components/Stage";
 import Week from "./components/Week";
+import Wordmark from "./components/Wordmark";
 
 const DEMO_NUMBER = "(708) 286-5133";
 const DEMO_TEL = "tel:+17082865133";
 
-const STEPS = [
-  ["You miss a call", "You're with a customer, or it's ten at night. Your phone forwards the call."],
-  ["The receptionist answers", "It picks up in your company's name and asks what they need, where and when. It works from your prices and your open slots."],
-  ["You get a text", "The appointment is booked, and the details are on your phone."],
-];
+// Runs before the page is drawn, so there's no flash of the wrong theme.
+const THEME = `(()=>{let t;try{t=localStorage.getItem("theme")}catch{}document.documentElement.dataset.theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"})()`;
 
 const QUESTIONS = [
-  ["Do I have to change my number?", "No. We set it up on the number you already have."],
-  ["Does it answer every call?", "Only the ones you can't get to: nights, weekends and busy times."],
-  ["What does it cost?", "Nothing for the first two weeks, with no contract and no card. After that it's $450 a month if you keep it."],
-  ["What if I don't keep it?", "We turn it off. There's no contract to get out of."],
+  ["Do I have to change my phone number?", "No. Your number stays the same. Calls you can't pick up forward to the receptionist."],
+  ["Will callers know it's AI?", "It answers in your company's name. If someone asks, it says it's your AI assistant, and anyone who wants a person gets a callback from you."],
+  ["What if it doesn't know the answer?", "It only uses your prices, your hours and your open slots. If it's unsure about something, it says you'll call back. You get a summary of every call."],
+  ["What does it cost after the two weeks?", "Missed-call text-back is $250 a month. The AI receptionist is $450 a month and includes text-back. Add-ons start at $100. There's no contract, and you can cancel any time."],
+  ["What does a website cost?", "It depends on what you need, so we'll quote it on your call."],
 ];
 
 export default function Home() {
   return (
     <div className="site">
+      <script dangerouslySetInnerHTML={{ __html: THEME }} />
+      <noscript><style>{".hero h1{visibility:visible!important}"}</style></noscript>
       <a className="skip" href="#main">Skip to content</a>
       <SmoothScroll />
       <Stage />
       <Nav />
+      <BackToTop />
+      <Depth />
 
       <main id="main">
         <section className="hero" id="top">
           <div className="hero-ring" data-anchor="hero" />
           <div className="wrap hero-in">
-            <h1><span>You close at five.</span> <span>Your phone doesn&apos;t.</span></h1>
+            <SplitText
+              tag="h1" text={"You close at five.\nYour phone doesn't."} textAlign="left"
+              trigger="load" effect="flip" splitType="words,chars" delay={26} duration={0.9}
+            />
             <p>
-              AutomateCo is an AI receptionist for businesses that run on phone calls. It answers when
-              you can&apos;t, books the appointment, and texts you the details. We build websites too.
+              AutomateCo answers it for you. Our AI receptionist picks up when you can&apos;t, books the
+              appointment, and texts you the details.
             </p>
             <div className="actions">
-              <PilotLink>Start free pilot</PilotLink>
+              <a className="btn" href="#book">Book a call</a>
               <RingLink className="btn btn-line" href={DEMO_TEL}>Call the demo: {DEMO_NUMBER}</RingLink>
             </div>
           </div>
@@ -53,52 +62,40 @@ export default function Home() {
 
         <Week />
 
-        <section className="call" id="call">
-          <div className="call-wave" data-anchor="wave" />
-          <div className="wrap"><CallDemo /></div>
-        </section>
-
-        <div className="day" id="day">
-          <section className="how wrap" id="how">
-            <h2>It works on the number you already have.</h2>
-            <ol>
-              {STEPS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
-            </ol>
-          </section>
-
+        <div className="solid" data-solid>
           <section className="cost wrap" id="cost">
-            <h2>What do missed calls cost you?</h2>
+            <header className="head"><h2>What do missed calls cost you?</h2></header>
             <Calculator />
           </section>
+          <Services />
+          <How />
+        </div>
 
-          <section className="wrap" id="websites"><SitePreview /></section>
+        <section className="demo" id="demo" data-stage="call">
+          <div className="demo-wave" data-anchor="wave" />
+          <div className="wrap"><Run /></div>
+        </section>
 
-          <section className="pilot wrap" id="pilot">
-            <Pilot demoNumber={DEMO_NUMBER} demoTel={DEMO_TEL} />
-          </section>
-
-          <section className="questions wrap" id="questions">
-            <h2>Questions</h2>
+        <div className="solid solid-faq" data-solid>
+          <section className="faq wrap" id="faq">
+            <h2>Questions owners ask</h2>
             <div>
-              {QUESTIONS.map(([q, a]) => (
-                <details key={q}><summary>{q}</summary><p>{a}</p></details>
+              {QUESTIONS.map(([q, a], i) => (
+                <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>
               ))}
             </div>
           </section>
         </div>
 
-        <section className="close">
-          <div className="close-ring" data-anchor="close" />
-          <div className="wrap close-in">
-            <h2>Let it ring.</h2>
-            <div className="actions">
-              <PilotLink>Start free pilot</PilotLink>
-              <RingLink className="btn btn-line" href={DEMO_TEL}>Call the demo: {DEMO_NUMBER}</RingLink>
-            </div>
-          </div>
+        <section className="end" id="book">
+          <div className="wrap"><Book demoNumber={DEMO_NUMBER} demoTel={DEMO_TEL} /></div>
           <footer className="wrap">
-            <span className="logo"><Logo />AutomateCo</span>
-            <span>© {new Date().getFullYear()} AutomateCo, Chicago, IL</span>
+            <Wordmark />
+            <div className="foot">
+              <span className="logo"><Logo />AutomateCo</span>
+              <a href={DEMO_TEL}>Demo line {DEMO_NUMBER}</a>
+              <span>© {new Date().getFullYear()} AutomateCo, Chicago, IL</span>
+            </div>
           </footer>
         </section>
       </main>

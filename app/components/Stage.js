@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { bus } from "./stage/bus";
 
 // Fixed canvas behind the page. three.js is loaded after the text is on screen, and if
 // WebGL isn't available the page falls back to a still image and a plain week grid.
@@ -9,6 +10,7 @@ export default function Stage() {
 
   useEffect(() => {
     let stop, gone = false;
+    bus.light = document.documentElement.dataset.theme === "light";
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     import("./stage/scene")
       .then(({ createStage }) => {

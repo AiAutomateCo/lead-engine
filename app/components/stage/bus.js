@@ -1,11 +1,13 @@
-// Small shared state between the page (React) and the 3D stage (three.js).
+// Small shared state between the page (React, GSAP) and the 3D stage (three.js).
 // The page writes; the stage reads it every frame. Kept outside React so that
 // scrolling never re-renders anything.
 export const bus = {
   hours: { open: 9, close: 17, days: 5 }, // the visitor's opening hours
-  weekP: 0, // 0..1 progress through the week section
-  voice: null, // null | "ai" | "caller": who is speaking in the example call
+  mine: 0, // 0..1, how many of the visitor's hours are lit (scrubbed by GSAP)
+  theirs: 0, // 0..1, how many of AutomateCo's hours are lit (scrubbed by GSAP)
+  voice: null, // null | "ring" | "ai" | "caller": what the example call is doing
   ringAt: -1, // performance.now() of the last "make it ring"
+  light: false, // light theme
   dirty: 0, // bump to force a redraw when motion is reduced
 };
 

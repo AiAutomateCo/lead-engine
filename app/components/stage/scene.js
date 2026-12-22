@@ -5,7 +5,9 @@
 //   wave  → the same blades standing up as the voice on the call
 //
 // Each formation is pinned to a DOM element marked data-anchor="hero|week|wave|close",
-// so CSS decides where things sit and the scene follows.
+// so CSS decides where things sit and the scene follows. Sections marked data-solid cover
+// the stage; the formation changes, and drawing stops, while one of them fills the screen.
+// Positions are measured on ScrollTrigger refresh, never while scrolling.
 
 import {
   AmbientLight, BackSide, Color, DirectionalLight, DynamicDrawUsage, Euler, InstancedBufferAttribute, InstancedMesh,
@@ -14,6 +16,7 @@ import {
   WebGLRenderer,
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { gsap, ScrollTrigger } from "../gsap";
 import { bus, clamp01, isOpen } from "./bus";
 
 const DAYS = 7;
@@ -22,6 +25,9 @@ const COUNT = DAYS * HOURS;
 const TAU = Math.PI * 2;
 const UNIT = 100; // px per world unit
 const FOV = 28;
+
+const DARK_STEEL = new Color("#5f9ffb");
+const LIGHT_STEEL = new Color("#3f86f5");
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -66,13 +72,14 @@ const BACKDROP = {
   vertexShader: "varying vec2 v; void main(){ v = position.xy*.5+.5; gl_Position = vec4(position.xy, 1., 1.); }",
   fragmentShader: `
     precision highp float;
-    varying vec2 v; uniform vec2 uRes; uniform float uX; uniform float uNight; uniform float uWarm;
+    varying vec2 v; uniform vec2 uRes; uniform float uX; uniform float uNight; uniform float uWarm; uniform float uLight;
     float h1(float n){ return fract(sin(n*127.1)*43758.5453); }
     float n1(float x){ float i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(h1(i),h1(i+1.),f); }
     void main(){
       vec2 px = v*uRes;
-      vec3 top = mix(vec3(.045,.108,.210), vec3(.022,.056,.118), uNight);
-      vec3 low = mix(vec3(.125,.285,.500), vec3(.052,.136,.268), uNight);
+      vec3 top = mix(vec3(.016,.050,.140), vec3(.012,.034,.090), uNight);
+      vec3 low = mix(vec3(.055,.235,.600), vec3(.030,.110,.290), uNight);
+      top = mix(top, vec3(.800,.850,.910), uLight); low = mix(low, vec3(.925,.950,.980), uLight);
       vec3 c = mix(low, top, smoothstep(0., .95, v.y));
       float a = uRes.x/uRes.y;
       float d = (v.x - uX) + (v.y-.5)*.16;
@@ -80,9 +87,9 @@ const BACKDROP = {
       float row = h1(floor(px.y*.9))*.6 + h1(floor(px.y*.45)+91.)*.4;
       float streak = n1(px.x*.004 + row*180.)*.6 + n1(px.x*.02 + row*60.)*.4;
       float grain = mix(.80, 1.20, streak);
-      c *= mix(1., grain, .22);
-      c += vec3(.16,.32,.56)*band*grain*mix(.60,.34,uNight);
-      c += vec3(.55,.33,.14)*uWarm*exp(-pow(v.y*2.4,2.))*.35;
+      c *= mix(1., grain, mix(.24, .10, uLight));
+      c += mix(vec3(.10,.34,.78)*mix(.62,.36,uNight), vec3(.16,.14,.11), uLight)*band*grain;
+      c += vec3(.55,.33,.14)*uWarm*exp(-pow(v.y*2.4,2.))*mix(.35,.12,uLight);
       gl_FragColor = vec4(c,1.);
     }`,
 };
@@ -92,6 +99,7 @@ export function createStage(canvas, { reduced = false } = {}) {
   renderer.toneMapping = NeutralToneMapping;
   renderer.toneMappingExposure = 1.05;
 
+  const uLight = { value: bus.light ? 1 : 0 };
   const scene = new Scene();
   scene.environment = studio(renderer);
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 100);
@@ -100,7 +108,7 @@ export function createStage(canvas, { reduced = false } = {}) {
     new PlaneGeometry(2, 2),
     new ShaderMaterial({
       ...BACKDROP, depthTest: false, depthWrite: false,
-      uniforms: { uRes: { value: new Vector2(1, 1) }, uX: { value: 0.6 }, uNight: { value: 0 }, uWarm: { value: 0 } },
+      uniforms: { uRes: { value: new Vector2(1, 1) }, uX: { value: 0.6 }, uNight: { value: 0 }, uWarm: { value: 0 }, uLight },
     }),
   );
   back.renderOrder = -10;
@@ -115,14 +123,15 @@ export function createStage(canvas, { reduced = false } = {}) {
   const bladeGeo = new RoundedBoxGeometry(1, 1, 0.14, 3, 0.05);
   bladeGeo.setAttribute("aGlow", glow);
   bladeGeo.setAttribute("aTone", tone);
-  const steel = new MeshStandardMaterial({ color: "#7fa9df", metalness: 1, roughness: 0.2, envMapIntensity: 1.2 });
+  const steel = new MeshStandardMaterial({ color: "#5f9ffb", metalness: 1, roughness: 0.19, envMapIntensity: 1.3 });
   const shade = new InstancedBufferAttribute(new Float32Array(COUNT * 3).fill(1), 3).setUsage(DynamicDrawUsage);
   steel.onBeforeCompile = (s) => {
+    s.uniforms.uLight = uLight;
     s.vertexShader = s.vertexShader
       .replace("#include <common>", "#include <common>\nattribute float aGlow; attribute float aTone; varying float vGlow; varying float vTone; varying vec2 vP; varying float vFace;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvGlow = aGlow; vTone = aTone; vP = position.xy; vFace = smoothstep(.75,.98,abs(normal.z));");
     s.fragmentShader = s.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying float vGlow; varying float vTone; varying vec2 vP; varying float vFace;\nfloat hb(float n){ return fract(sin(n*91.7)*43758.5453); }")
+      .replace("#include <common>", "#include <common>\nuniform float uLight; varying float vGlow; varying float vTone; varying vec2 vP; varying float vFace;\nfloat hb(float n){ return fract(sin(n*91.7)*43758.5453); }")
       .replace(
         "#include <normal_fragment_maps>",
         `#include <normal_fragment_maps>
@@ -135,7 +144,7 @@ export function createStage(canvas, { reduced = false } = {}) {
       .replace(
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
-         vec3 lamp = mix(vec3(.60,.80,1.0), vec3(1.0,.50,.15), vTone);
+         vec3 lamp = mix(mix(vec3(.50,.76,1.0), vec3(.02,.20,1.0), uLight), mix(vec3(1.0,.50,.15), vec3(1.0,.42,.06), uLight), vTone);
          float core = 1. - smoothstep(.15,.75,length(vP));
          totalEmissiveRadiance += lamp * vGlow * (.42 + .85*core);`,
       );
@@ -154,12 +163,12 @@ export function createStage(canvas, { reduced = false } = {}) {
   const halos = new InstancedMesh(
     haloGeo,
     new ShaderMaterial({
-      transparent: true, depthWrite: false, blending: AdditiveBlending,
+      transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { uLight },
       vertexShader: `attribute float aGlow; attribute float aTone; attribute vec2 aSize; varying vec2 vUv2; varying float vG; varying float vT;
         void main(){ vUv2 = position.xy*2.; vG = aGlow; vT = aTone;
           vec4 c = modelViewMatrix * instanceMatrix * vec4(0.,0.,0.,1.); c.z -= .12; c.xy += position.xy*aSize; gl_Position = projectionMatrix*c; }`,
-      fragmentShader: `varying vec2 vUv2; varying float vG; varying float vT;
-        void main(){ float d = length(vUv2); float a = pow(max(0.,1.-d),2.2); vec3 c = mix(vec3(.35,.60,1.), vec3(1.,.52,.18), vT); gl_FragColor = vec4(c*a*vG*.34, 1.); }`,
+      fragmentShader: `uniform float uLight; varying vec2 vUv2; varying float vG; varying float vT;
+        void main(){ float d = length(vUv2); float a = pow(max(0.,1.-d),2.2); vec3 c = mix(vec3(.35,.60,1.), vec3(1.,.52,.18), vT); gl_FragColor = vec4(c*a*vG*mix(.34,.07,uLight), 1.); }`,
     }),
     COUNT,
   );
@@ -170,12 +179,16 @@ export function createStage(canvas, { reduced = false } = {}) {
   const key = new DirectionalLight("#eaf3ff", 2.2);
   key.position.set(-6, 8, 10);
   const lamp = new PointLight("#ffab5c", 0, 0, 1.4);
-  scene.add(key, lamp, new AmbientLight("#4b78b8", 0.2));
+  const torch = new PointLight("#dcecff", 0, 0, 1.5); // the visitor's pointer
+  scene.add(key, lamp, torch, new AmbientLight("#4b78b8", 0.2));
 
   // ── layout ──────────────────────────────────────────────────────────────
   const el = {};
   for (const n of document.querySelectorAll("[data-anchor]")) el[n.dataset.anchor] = n;
-  const sec = { week: document.getElementById("week"), call: document.getElementById("call"), day: document.getElementById("day") };
+  const week = document.querySelector("[data-stage=week]");
+  const at = {}; // anchor boxes in page pixels (the week's is relative to its sticky pin)
+  const sec = {}; // sections, in page pixels
+
   let W = 1, H = 1, portrait = false;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -189,13 +202,24 @@ export function createStage(canvas, { reduced = false } = {}) {
     camera.position.z = H / UNIT / 2 / Math.tan((FOV * Math.PI) / 360);
     camera.updateProjectionMatrix();
     back.material.uniforms.uRes.value.set(W, H);
+    if (sec.week) measure();
     bus.dirty++;
   }
 
-  const box = (n) => {
+  const span = (n) => {
     const r = n.getBoundingClientRect();
-    return { x: (r.left + r.width / 2 - W / 2) / UNIT, y: (H / 2 - r.top - r.height / 2) / UNIT, w: r.width / UNIT, h: r.height / UNIT };
+    return { x: r.left + r.width / 2, y: r.top + window.scrollY, w: r.width, h: r.height };
   };
+  function measure() {
+    for (const n in el) at[n] = span(el[n]);
+    const pin = span(week.firstElementChild);
+    at.week.y -= pin.y;
+    sec.week = { ...span(week), pin: pin.h };
+    sec.call = span(document.querySelector("[data-stage=call]"));
+    sec.solid = [...document.querySelectorAll("[data-solid]")].map(span);
+    bus.dirty++;
+  }
+  const place = (b, top) => ({ x: (b.x - W / 2) / UNIT, y: (H / 2 - top - b.h / 2) / UNIT, w: b.w / UNIT, h: b.h / UNIT });
 
   // ── per-blade springs ───────────────────────────────────────────────────
   const flip = new Float32Array(COUNT);
@@ -208,20 +232,21 @@ export function createStage(canvas, { reduced = false } = {}) {
   let time = 0, last = 0, born = 0, night = 0;
 
   function frame(now, dt) {
-    const wk = sec.week.getBoundingClientRect();
-    const cl = sec.call.getBoundingClientRect();
-    const day = sec.day.getBoundingClientRect();
+    const sy0 = window.scrollY;
     const vh = window.innerHeight;
-    const closing = day.top + day.height / 2 < 0;
+    const past = (b) => b.y + b.h / 2 < sy0;
+    const calling = past(sec.solid[0]) && !past(sec.solid[1]);
+    const closing = past(sec.solid[1]);
 
-    let u = clamp01(1 - (wk.top - vh * 0.04) / (vh * 0.86)); // ring → week
-    let w = clamp01(1 - (cl.top - vh * 0.22) / (vh * 0.72)); // week → wave
-    if (reduced) { u = u > 0.5 ? 1 : 0; w = w > 0.5 ? 1 : 0; }
-    if (closing) { u = 0; w = 0; }
+    const wy = sec.week.y - sy0;
+    const pinTop = wy > 0 ? wy : Math.min(0, wy + sec.week.h - sec.week.pin);
+    let u = calling || closing ? 0 : clamp01(1 - (wy - vh * 0.04) / (vh * 0.86)); // ring → week
+    let enter = clamp01(1 - (sec.call.y - sy0 - vh * 0.1) / (vh * 0.75)); // the wave opens from its middle
+    if (reduced) { u = u > 0.5 ? 1 : 0; enter = 1; }
 
-    const A = box(closing ? el.close : el.hero);
-    const B = box(el.week);
-    const C = box(el.wave);
+    const A = closing ? place(at.close, at.close.y - sy0) : place(at.hero, at.hero.y - sy0);
+    const B = place(at.week, at.week.y + pinTop);
+    const C = place(at.wave, at.wave.y - sy0);
     const R = A.w / 2;
     const rowLen = portrait ? B.h : B.w;
     const rowGap = (portrait ? B.w : B.h) / DAYS;
@@ -230,15 +255,15 @@ export function createStage(canvas, { reduced = false } = {}) {
     pointer.sx += (pointer.nx - pointer.sx) * Math.min(1, dt * 3);
     pointer.sy += (pointer.ny - pointer.sy) * Math.min(1, dt * 3);
 
-    const ue = ease(u), we = ease(w);
-    const cx = lerp(lerp(A.x, B.x, ue), C.x, we);
-    const cy = lerp(lerp(A.y, B.y, ue), C.y, we);
+    const ue = ease(u);
+    const cx = calling ? C.x : lerp(A.x, B.x, ue);
+    const cy = calling ? C.y : lerp(A.y, B.y, ue);
     blades.position.set(cx, cy, 0);
-    const ringTilt = 1 - ue;
+    const ringTilt = calling ? 0 : 1 - ue;
     blades.rotation.set(
       ringTilt * ((closing ? -0.62 : -0.42) - pointer.sy * 0.16),
       ringTilt * ((closing ? 0 : -0.44) + pointer.sx * 0.22),
-      portrait ? (-Math.PI / 2) * ue * (1 - we) : 0,
+      portrait && !calling ? (-Math.PI / 2) * ue : 0,
     );
     halos.position.copy(blades.position);
     halos.rotation.copy(blades.rotation);
@@ -250,14 +275,15 @@ export function createStage(canvas, { reduced = false } = {}) {
     const f1 = front(cyc - 0.6), f2 = front(cyc - 1.0), f3 = front(since), f4 = front(since - 0.32), f5 = front(since - 0.64);
 
     // voice level: quick attack, syllable-shaped
-    const target = bus.voice ? 1 : 0.1;
+    const ringing = (time % 1.5) < 0.34 || ((time % 1.5) > 0.5 && (time % 1.5) < 0.84);
+    const target = bus.voice === "ring" ? (ringing ? 0.9 : 0.06) : bus.voice ? 1 : 0.1;
     voice.level += (target - voice.level) * Math.min(1, dt * (target > voice.level ? 7 : 2.2));
-    voice.tone += ((bus.voice === "caller" ? 0 : 1) - voice.tone) * Math.min(1, dt * 7);
+    voice.tone += ((bus.voice === "ai" || !bus.voice ? 1 : 0) - voice.tone) * Math.min(1, dt * 7);
     const syll = 0.55 + 0.45 * Math.sin(time * 9.1) * Math.sin(time * 5.3 + 1.3);
 
-    const p = bus.weekP;
-    const mine = clamp01((p - 0.22) / 0.16);
-    const theirs = clamp01((p - 0.52) / 0.3);
+    const { mine, theirs } = bus;
+    const light = (uLight.value += ((bus.light ? 1 : 0) - uLight.value) * (reduced ? 1 : Math.min(1, dt * 12)));
+    steel.color.lerpColors(DARK_STEEL, LIGHT_STEEL, light);
     const hrs = bus.hours;
     const nMine = (hrs.close - hrs.open) * hrs.days;
     let iMine = 0, iTheirs = 0;
@@ -308,43 +334,45 @@ export function createStage(canvas, { reduced = false } = {}) {
         lit[i] += ((on ? (open ? 0.7 : 0.78) : 0) - lit[i]) * kk;
         who[i] += ((open ? 0 : 1) - who[i]) * kk;
 
-        rx += flip[i] * Math.PI * ud * (1 - we);
+        rx += flip[i] * Math.PI * ud;
         z += Math.sin(clamp01(flip[i]) * Math.PI) * sy * 0.6 * ud + lit[i] * 0.05 * ud;
 
-        const hearth = Math.exp(-(rn - 0.2) * 5.5) * (0.5 + pulse * 0.6);
-        let sh = lerp(closing ? 0.6 : 1, 0.36 - lit[i] * 0.2, ud);
-        let g = lerp(hearth + pulse * 0.2 + (closing ? 0.3 + 0.1 * wob : 0), lit[i], ud);
-        let tn = lerp(1, who[i], ud);
+        const hearth = Math.exp(-(((rn - 0.2) / 0.22) ** 4)) * (0.7 + pulse * 0.55);
+        const sh = calling ? 1 : lerp(closing ? 0.6 + 0.4 * light : 1, 0.36 - lit[i] * 0.34, ud);
+        const pale = calling ? 0 : light * ud * (1 - lit[i]); // unlit hours are silver in the light theme
+        let g = lerp(hearth + pulse * 0.2 + (closing ? 0.12 + 0.05 * wob : 0), lit[i], ud);
+        let tn = lerp(rn < 0.4 ? 1 : 0, who[i], ud); // only the two inner rings hold the warm light
 
-        // week → wave: every column of 7 fans out into 7 neighbouring bars
-        if (we > 0) {
-          const n = h * DAYS + (portrait ? k : d);
+        // wave: the 168 blades stand side by side and move with whoever is speaking
+        if (calling) {
+          const n = h * DAYS + d;
           const f = (n + 0.5) / COUNT - 0.5;
-          const wi = ease(clamp01(w * 1.35 - Math.abs(f) * 0.7));
+          const wi = ease(clamp01(enter * 1.5 - Math.abs(f)));
           const envl = Math.pow(Math.cos(f * Math.PI), 1.6);
           const a =
             0.5 + 0.5 * Math.sin(n * 0.42 - time * 7.5) * Math.sin(n * 0.13 + time * 3.1) +
             0.35 * Math.sin(n * 1.31 + time * 5.2);
           const amp = Math.max(0.035, 0.05 * envl + ((v) => v / (0.55 + v))(1.25 * envl * voice.level * syll * Math.abs(a) ** 1.4) * 1.25);
           const pitch = C.w / COUNT;
-          const bx = f * C.w;
-          x = lerp(x, bx, wi);
-          y = lerp(y, 0, wi);
-          z = lerp(z, 0, wi) + Math.sin(wi * Math.PI) * 0.9;
-          rz = lerp(rz, 0, wi);
-          ry = lerp(ry, 0.5 + 0.35 * Math.sin(n * 0.12 + time * 0.8), wi);
-          rx = lerp(rx, 0, wi);
-          sx = lerp(sx, pitch * 0.62, wi);
-          sy = lerp(sy, C.h * amp, wi);
-          sz = lerp(sz, pitch * 3, wi);
-          g = lerp(g, voice.level * envl * (0.08 + 0.5 * Math.abs(a)) * (bus.voice ? 1 : 0.4), wi);
-          tn = lerp(tn, voice.tone, wi);
-          sh = lerp(sh, 1, wi);
+          x = f * C.w * lerp(0.7, 1, wi);
+          y = 0;
+          z = (1 - wi) * -2;
+          rz = 0;
+          ry = 0.5 + 0.35 * Math.sin(n * 0.12 + time * 0.8) + (1 - wi) * 2.6;
+          rx = 0;
+          sx = pitch * 0.62;
+          sy = Math.max(0.001, C.h * amp * wi);
+          sz = pitch * 3;
+          g = voice.level * envl * (0.08 + 0.5 * Math.abs(a)) * (bus.voice ? 1 : 0.4) * wi * (1 + 1.3 * voice.tone);
+          tn = voice.tone;
         }
+
+        // metal under warm light goes dark, so the glow reads as amber and not mauve
+        const warm = 1 - 0.9 * clamp01(g * (calling ? 2.6 : 1.5)) * tn;
 
         // blades lean toward the pointer
         const dx = x + cx - pointer.x, dy = y + cy - pointer.y;
-        const reach = portrait && u > 0.5 ? 0 : bump(Math.hypot(dx, dy), 1.25) * (1 - we);
+        const reach = portrait && u > 0.5 ? 0 : bump(Math.hypot(dx, dy), 1.25) * (calling ? 0 : 1);
         near[i] += (reach - near[i]) * Math.min(1, dt * 8);
         z += near[i] * 0.28;
         ry += near[i] * dx * 0.35 * (0.4 + ud);
@@ -354,7 +382,9 @@ export function createStage(canvas, { reduced = false } = {}) {
         q.setFromEuler(e.set(rx, ry, rz, "ZYX"));
         scl.set(sx * grow, sy * grow, sz * grow);
         blades.setMatrixAt(i, m.compose(pos, q, scl));
-        shade.array[i * 3] = shade.array[i * 3 + 1] = shade.array[i * 3 + 2] = sh;
+        shade.array[i * 3] = lerp(sh * warm, 7.5, pale);
+        shade.array[i * 3 + 1] = lerp(sh * warm, 2.6, pale);
+        shade.array[i * 3 + 2] = lerp(sh * warm, 1.05, pale);
         glow.array[i] = g * grow;
         tone.array[i] = tn;
         size.array[i * 2] = sx * 2.4 + 0.22;
@@ -365,34 +395,37 @@ export function createStage(canvas, { reduced = false } = {}) {
 
     const heart = bump(cyc - 0.75, 0.35) + bump(cyc - 1.15, 0.35) + (since < 2 ? bump(since - 0.4, 0.5) * 1.6 : 0);
     lamp.position.set(cx, cy, -R * 0.12);
-    lamp.intensity = (1 - ue) * R * R * (closing ? 2.6 : 1.1 + heart * 1.7) * clamp01(intro / 1.6);
+    lamp.intensity = (calling ? 0 : 1 - ue) * R * R * (closing ? 2.6 : 1.1 + heart * 1.7) * clamp01(intro / 1.6);
 
-    const nt = closing ? 0.35 : clamp01(ue * 0.85 + we * 0.15);
+    torch.position.set(pointer.x, pointer.y, 1.7);
+    torch.intensity += ((pointer.x < 90 ? 26 : 0) - torch.intensity) * Math.min(1, dt * 6);
+
+    const nt = closing ? 0.35 : calling ? 1 : ue * 0.85;
     night += (nt - night) * Math.min(1, dt * 4);
-    if (closing || reduced) night = nt;
+    if (closing || calling || reduced) night = nt;
     const bu = back.material.uniforms;
     bu.uNight.value = night;
     bu.uX.value = 0.62 + pointer.sx * 0.16;
-    bu.uWarm.value = closing ? 0.5 : theirs * ue * (1 - we) * 0.5;
+    bu.uWarm.value = closing ? 0.5 : calling ? 0 : theirs * ue * 0.5;
     scene.environmentRotation.set(pointer.sy * 0.25, pointer.sx * 0.5 + Math.sin(time * 0.12) * 0.25, 0);
 
     renderer.render(scene, camera);
   }
 
   // ── loop ────────────────────────────────────────────────────────────────
-  let raf = 0, slow = 0, seen = 0, key0 = "";
-  function loop(now) {
-    raf = requestAnimationFrame(loop);
+  let slow = 0, seen = 0, key0 = "";
+  function loop() {
+    const now = performance.now();
     const dtRaw = last ? (now - last) / 1000 : 0.016;
     last = now;
     const dt = Math.min(dtRaw, 0.1);
 
-    // nothing to draw while the daylight half of the page covers the stage
-    const d = sec.day.getBoundingClientRect();
-    if (d.top <= 0 && d.bottom >= window.innerHeight) return;
+    // nothing to draw while a solid section covers the stage
+    const y0 = window.scrollY;
+    if (sec.solid.some((b) => b.y <= y0 && b.y + b.h >= y0 + window.innerHeight)) return;
 
     if (reduced) {
-      const k = `${window.scrollY}|${bus.dirty}|${bus.weekP}|${JSON.stringify(bus.hours)}`;
+      const k = `${window.scrollY}|${bus.dirty}|${JSON.stringify(bus.hours)}`;
       if (k === key0) return;
       key0 = k;
     } else {
@@ -418,6 +451,7 @@ export function createStage(canvas, { reduced = false } = {}) {
 
   onMq();
   resize();
+  measure();
   born = performance.now();
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
@@ -426,10 +460,12 @@ export function createStage(canvas, { reduced = false } = {}) {
     window.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
   }
-  raf = requestAnimationFrame(loop);
+  ScrollTrigger.addEventListener("refresh", measure);
+  gsap.ticker.add(loop);
 
   return () => {
-    cancelAnimationFrame(raf);
+    gsap.ticker.remove(loop);
+    ScrollTrigger.removeEventListener("refresh", measure);
     ro.disconnect();
     mq.removeEventListener("change", onMq);
     window.removeEventListener("pointermove", onMove);

@@ -29,7 +29,7 @@ export default function Calculator() {
   const need = Math.ceil(PRICE / worth);
 
   return (
-    <div className="calc">
+    <div className="calc" data-rise="">
       <div className="calc-in">
         <Dial label="Calls you miss in a week" value={missed} set={setMissed} min={1} max={40} step={1} show={(v) => v} />
         <Dial label="Callers who would have booked" value={share} set={setShare} min={5} max={90} step={5} show={(v) => `${v}%`} />
@@ -38,7 +38,7 @@ export default function Calculator() {
       <div className="calc-out">
         <p className="calc-sum"><b>{usd(lost)}</b> a month going to voicemail</p>
         <p>
-          AutomateCo is {usd(PRICE)} a month.{" "}
+          The AI receptionist is {usd(PRICE)} a month.{" "}
           {lost > PRICE
             ? `At ${usd(worth)} a booking, saving ${need === 1 ? "one" : need} a month covers it.`
             : "At these numbers it wouldn't pay for itself, so you may not need it."}

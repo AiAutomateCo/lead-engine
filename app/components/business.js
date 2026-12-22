@@ -4,8 +4,8 @@ import { useSyncExternalStore } from "react";
 import { TYPES } from "./calls";
 
 // What the visitor told us about their business. Typed once, used by the example call,
-// the website preview and the form. Stays in the browser tab until they send the form.
-let state = { name: "", typeId: "home", picked: false, interest: "receptionist" };
+// the service previews and the form. "way" is how they want to talk: pick a time, or get a call. Stays in the browser tab until they send the form.
+let state = { name: "", typeId: "home", picked: false, interest: "receptionist", way: "time" };
 const initial = state;
 const listeners = new Set();
 

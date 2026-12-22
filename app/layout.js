@@ -8,7 +8,7 @@ const body = localFont({ src: "./fonts/body.woff2", variable: "--font-body", wei
 
 const title = "AutomateCo | AI receptionist and websites for small businesses";
 const description =
-  "An AI receptionist that answers your business calls after hours and when you're busy, books the appointment, and texts you the details. Free two-week pilot. We build websites too.";
+  "An AI receptionist that answers your business calls after hours and when you're busy, books the appointment, and texts you the details. Missed-call text-back and websites too. Two weeks free.";
 
 export const metadata = {
   title,
@@ -19,7 +19,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
       <body>
         {children}
         <Analytics />

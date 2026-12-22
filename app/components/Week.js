@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { bus, clamp01, isOpen } from "./stage/bus";
+import { useRef, useState } from "react";
+import { gsap, MOTION, useGSAP } from "./gsap";
+import { bus, isOpen } from "./stage/bus";
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const label = (h) => (h % 24 === 0 ? "12 AM" : h === 12 ? "12 PM" : h < 12 ? `${h} AM` : `${h - 12} PM`);
@@ -10,38 +11,43 @@ const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 export default function Week() {
   const ref = useRef(null);
   const [hours, setHours] = useState(bus.hours);
-  const [step, setStep] = useState(0);
 
-  useEffect(() => {
-    let raf = 0;
-    const read = () => {
-      raf = 0;
-      const r = ref.current.getBoundingClientRect();
-      const p = clamp01(-r.top / (r.height - window.innerHeight));
-      bus.weekP = p;
-      setStep(p > 0.5 ? 2 : p > 0.2 ? 1 : r.top < window.innerHeight * 0.14 ? 0 : -1);
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(read); };
-    read();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", on);
-      window.removeEventListener("resize", on);
-    };
-  }, []);
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MOTION, () => {
+      const [first, second, third] = gsap.utils.toArray(".week-lines span");
+      // wait until the turbine has nearly finished unrolling into the grid
+      gsap.from([first, ".week-chart", ".week-hours"], {
+        opacity: 0, duration: 0.5, ease: "power2.out",
+        scrollTrigger: { trigger: ref.current, start: "top 16%", toggleActions: "play none none reverse" },
+      });
+      // then scrolling lights the hours: the visitor's first, AutomateCo's after
+      bus.mine = bus.theirs = 0;
+      gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom bottom", scrub: true },
+      })
+        .from(second, { opacity: 0, duration: 0.6 }, 1)
+        .to(bus, { mine: 1, duration: 1.6 }, 1.2)
+        .from(third, { opacity: 0, duration: 0.6 }, 4)
+        .to(bus, { theirs: 1, duration: 3.2 }, 4.2)
+        .to({}, { duration: 1.6 });
+      return () => { bus.mine = bus.theirs = 1; };
+    });
+    mm.add("(prefers-reduced-motion: reduce)", () => { bus.mine = bus.theirs = 1; bus.dirty++; });
+  }, { scope: ref });
 
   function change(patch) {
     const next = { ...hours, ...patch };
     bus.hours = next;
+    bus.dirty++;
     setHours(next);
   }
 
   const mine = (hours.close - hours.open) * hours.days;
 
   return (
-    <section className="week" id="week" ref={ref} data-step={step}>
+    <section className="week" id="problem" ref={ref} data-stage="week">
       <div className="week-pin">
         <div className="wrap week-in">
           <h2 className="week-lines">

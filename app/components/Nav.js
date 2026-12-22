@@ -1,33 +1,80 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 import Logo from "./Logo";
-import PilotLink from "./PilotLink";
+import ThemeToggle from "./ThemeToggle";
+import { ScrollTrigger, useGSAP } from "./gsap";
+import { SERVICES, serviceTop } from "./services-data";
+
+const LINKS = [["#problem", "The problem"], ["#how", "How it works"], ["#demo", "Demo"], ["#faq", "Questions"]];
 
 export default function Nav() {
-  const [day, setDay] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const ref = useRef(null);
+  const lenis = useLenis();
+  const [open, setOpen] = useState(null); // null | "services" | "all" (the phone menu)
+  const timer = useRef(0);
+
+  useGSAP(() => {
+    ScrollTrigger.create({ start: 0, end: "max", onUpdate: (st) => ref.current.classList.toggle("is-scrolled", st.scroll() > 40) });
+  }, { scope: ref });
+
   useEffect(() => {
-    // switch colours when the silver half of the page is under the bar
-    const io = new IntersectionObserver(([e]) => setDay(e.isIntersecting), { rootMargin: "-36px 0px -95% 0px" });
-    io.observe(document.getElementById("day"));
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); };
-  }, []);
+    if (!open) return;
+    const key = (e) => {
+      if (e.key !== "Escape") return;
+      setOpen(null);
+      ref.current.querySelector("[aria-expanded=true]")?.focus();
+    };
+    const away = (e) => { if (!ref.current.contains(e.target)) setOpen(null); };
+    document.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", away);
+    return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", away); };
+  }, [open]);
+
+  // a mouse can open the menu by pointing at it; the short delay forgives a slip off the edge
+  const hover = (on) => (e) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setOpen((o) => (on ? "services" : o === "services" ? null : o)), on ? 60 : 180);
+  };
+  const go = (id) => (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setOpen(null);
+    lenis?.scrollTo(serviceTop(id));
+  };
+
+  const services = SERVICES.map((s) => (
+    <a key={s.id} className="menu-item" href={`#${s.id}`} onClick={go(s.id)}>
+      <b>{s.name}</b><span>{s.price}</span><small>{s.short}</small>
+    </a>
+  ));
+
   return (
-    <header className={`nav${day ? " is-day" : scrolled ? " is-scrolled" : ""}`}>
+    <header className={`nav${open === "all" ? " is-open" : ""}`} ref={ref}>
       <div className="wrap nav-in">
-        <a href="#top" className="logo"><Logo />AutomateCo</a>
+        <a href="#top" className="logo" onClick={() => setOpen(null)}><Logo />AutomateCo</a>
         <nav aria-label="Main">
-          <a href="#call">See a call</a>
-          <a href="#how">How it works</a>
-          <a href="#cost">Cost</a>
-          <a href="#websites">Websites</a>
-          <a href="#questions">Questions</a>
+          <div className="drop" onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
+            <button type="button" aria-expanded={open === "services"} aria-controls="menu-services" onClick={() => { clearTimeout(timer.current); setOpen(open === "services" ? null : "services"); }}>
+              Services<svg viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m1 1 5 5 5-5" /></svg>
+            </button>
+            <div className={`menu${open === "services" ? " is-open" : ""}`} id="menu-services"><div>{services}</div></div>
+          </div>
+          {LINKS.map(([href, l]) => <a key={href} className="nav-link" href={href}>{l}</a>)}
         </nav>
-        <PilotLink className="btn btn-sm">Start free pilot</PilotLink>
+        <div className="nav-end">
+          <ThemeToggle />
+          <a className="btn btn-sm" href="#book" onClick={() => setOpen(null)}>Book a call</a>
+          <button type="button" className="burger" aria-expanded={open === "all"} aria-controls="menu-all" aria-label="Menu" onClick={() => setOpen(open === "all" ? null : "all")}><i /><i /></button>
+        </div>
+      </div>
+      <div className={`menu menu-all${open === "all" ? " is-open" : ""}`} id="menu-all">
+        <div className="wrap">
+          {services}
+          {LINKS.map(([href, l]) => <a key={href} className="menu-link" href={href} onClick={() => setOpen(null)}>{l}</a>)}
+        </div>
       </div>
     </header>
   );
