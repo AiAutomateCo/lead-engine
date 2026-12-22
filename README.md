@@ -3,6 +3,8 @@
 AutomateCo's website (AI receptionist and websites) and its sign-up form (Next.js on Vercel).
 
 - `app/page.js`, `app/site.css`: the home page (dark and light mode)
+- `app/components/Logo.js`: the logo (the Loop mark and lettering). `app/icon.svg` is the browser-tab version
+- Colours: the tokens at the top of `app/site.css`. Blue means the visitor; silver (dark mode) or black (light mode) means AutomateCo
 - `app/hvac/`: the HVAC landing page for ads (`/hvac`), with its own styles
 - `app/LeadForm.js`: the "Have us call you" form
 - `app/components/Book.js`: the Calendly booking calendar (the link is at the top of the file)

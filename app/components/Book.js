@@ -8,8 +8,8 @@ import { useTheme } from "./theme";
 
 const CALENDLY = "https://calendly.com/ai-automateco/automate-co-follow-up";
 const COLORS = {
-  dark: "background_color=0b2450&text_color=f0f5fc&primary_color=8fc4ff",
-  light: "background_color=ffffff&text_color=071c3c&primary_color=1557d6",
+  dark: "background_color=0a1630&text_color=f2f5f9&primary_color=8fb4f5",
+  light: "background_color=ffffff&text_color=0a0f1a&primary_color=1f55c4",
 };
 
 // The calendar is a page from Calendly, so it's only loaded once the visitor is nearly there.

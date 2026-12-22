@@ -94,7 +94,7 @@ export default function Home() {
           <footer className="wrap">
             <Wordmark />
             <div className="foot">
-              <span className="logo"><Logo />AutomateCo</span>
+              <span className="logo"><Logo id="foot" /></span>
               <a href={DEMO_TEL}>Demo line {DEMO_NUMBER}</a>
               <span>© {new Date().getFullYear()} AutomateCo, Chicago, IL</span>
             </div>

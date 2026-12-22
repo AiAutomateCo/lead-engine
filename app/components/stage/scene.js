@@ -28,6 +28,8 @@ const FOV = 28;
 
 const DARK_STEEL = new Color("#5f9ffb");
 const LIGHT_STEEL = new Color("#3f86f5");
+const SILVER = new Color("#e6ebf2");
+const BLACK = new Color("#2b323e"); // black chrome
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -77,9 +79,9 @@ const BACKDROP = {
     float n1(float x){ float i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(h1(i),h1(i+1.),f); }
     void main(){
       vec2 px = v*uRes;
-      vec3 top = mix(vec3(.016,.050,.140), vec3(.012,.034,.090), uNight);
-      vec3 low = mix(vec3(.055,.235,.600), vec3(.030,.110,.290), uNight);
-      top = mix(top, vec3(.800,.850,.910), uLight); low = mix(low, vec3(.925,.950,.980), uLight);
+      vec3 top = mix(vec3(.007,.013,.034), vec3(.005,.009,.022), uNight);
+      vec3 low = mix(vec3(.036,.170,.500), vec3(.016,.062,.190), uNight);
+      top = mix(top, vec3(.775,.805,.845), uLight); low = mix(low, vec3(.935,.945,.960), uLight);
       vec3 c = mix(low, top, smoothstep(0., .95, v.y));
       float a = uRes.x/uRes.y;
       float d = (v.x - uX) + (v.y-.5)*.16;
@@ -88,8 +90,8 @@ const BACKDROP = {
       float streak = n1(px.x*.004 + row*180.)*.6 + n1(px.x*.02 + row*60.)*.4;
       float grain = mix(.80, 1.20, streak);
       c *= mix(1., grain, mix(.24, .10, uLight));
-      c += mix(vec3(.10,.34,.78)*mix(.62,.36,uNight), vec3(.16,.14,.11), uLight)*band*grain;
-      c += vec3(.55,.33,.14)*uWarm*exp(-pow(v.y*2.4,2.))*mix(.35,.12,uLight);
+      c += mix(vec3(.10,.34,.78)*mix(.62,.36,uNight), vec3(.15,.14,.125), uLight)*band*grain;
+      c += vec3(.20,.25,.34)*uWarm*exp(-pow(v.y*2.4,2.))*mix(.35,.12,uLight);
       gl_FragColor = vec4(c,1.);
     }`,
 };
@@ -144,7 +146,7 @@ export function createStage(canvas, { reduced = false } = {}) {
       .replace(
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
-         vec3 lamp = mix(mix(vec3(.50,.76,1.0), vec3(.02,.20,1.0), uLight), mix(vec3(1.0,.50,.15), vec3(1.0,.42,.06), uLight), vTone);
+         vec3 lamp = mix(mix(vec3(.10,.34,1.0), vec3(.02,.20,1.0), uLight), vec3(.46,.52,.62)*(1.-.75*uLight), vTone);
          float core = 1. - smoothstep(.15,.75,length(vP));
          totalEmissiveRadiance += lamp * vGlow * (.42 + .85*core);`,
       );
@@ -168,7 +170,7 @@ export function createStage(canvas, { reduced = false } = {}) {
         void main(){ vUv2 = position.xy*2.; vG = aGlow; vT = aTone;
           vec4 c = modelViewMatrix * instanceMatrix * vec4(0.,0.,0.,1.); c.z -= .12; c.xy += position.xy*aSize; gl_Position = projectionMatrix*c; }`,
       fragmentShader: `uniform float uLight; varying vec2 vUv2; varying float vG; varying float vT;
-        void main(){ float d = length(vUv2); float a = pow(max(0.,1.-d),2.2); vec3 c = mix(vec3(.35,.60,1.), vec3(1.,.52,.18), vT); gl_FragColor = vec4(c*a*vG*mix(.34,.07,uLight), 1.); }`,
+        void main(){ float d = length(vUv2); float a = pow(max(0.,1.-d),2.2); vec3 c = mix(vec3(.35,.60,1.), vec3(.62,.74,.95), vT); gl_FragColor = vec4(c*a*vG*mix(.34,.07,uLight), 1.); }`,
     }),
     COUNT,
   );
@@ -178,7 +180,7 @@ export function createStage(canvas, { reduced = false } = {}) {
 
   const key = new DirectionalLight("#eaf3ff", 2.2);
   key.position.set(-6, 8, 10);
-  const lamp = new PointLight("#ffab5c", 0, 0, 1.4);
+  const lamp = new PointLight("#e4edff", 0, 0, 1.4);
   const torch = new PointLight("#dcecff", 0, 0, 1.5); // the visitor's pointer
   scene.add(key, lamp, torch, new AmbientLight("#4b78b8", 0.2));
 
@@ -284,6 +286,10 @@ export function createStage(canvas, { reduced = false } = {}) {
     const { mine, theirs } = bus;
     const light = (uLight.value += ((bus.light ? 1 : 0) - uLight.value) * (reduced ? 1 : Math.min(1, dt * 12)));
     steel.color.lerpColors(DARK_STEEL, LIGHT_STEEL, light);
+    // blade colours are multiplied into the blue steel, so silver and black are divided by it
+    const base = steel.color;
+    const ag = [SILVER.r / base.r, SILVER.g / base.g, SILVER.b / base.b];
+    const jet = [BLACK.r / base.r, BLACK.g / base.g, BLACK.b / base.b];
     const hrs = bus.hours;
     const nMine = (hrs.close - hrs.open) * hrs.days;
     let iMine = 0, iTheirs = 0;
@@ -339,9 +345,14 @@ export function createStage(canvas, { reduced = false } = {}) {
 
         const hearth = Math.exp(-(((rn - 0.2) / 0.22) ** 4)) * (0.7 + pulse * 0.55);
         const sh = calling ? 1 : lerp(closing ? 0.6 + 0.4 * light : 1, 0.36 - lit[i] * 0.34, ud);
-        const pale = calling ? 0 : light * ud * (1 - lit[i]); // unlit hours are silver in the light theme
         let g = lerp(hearth + pulse * 0.2 + (closing ? 0.12 + 0.05 * wob : 0), lit[i], ud);
-        let tn = lerp(rn < 0.4 ? 1 : 0, who[i], ud); // only the two inner rings hold the warm light
+        let tn = lerp(rn < 0.4 ? 1 : 0, who[i], ud);
+
+        // which metal: blue steel is yours. AutomateCo is silver in the dark theme and black chrome in the light one.
+        // The ring wears all three: blue outside, one band of black, a silver core.
+        const ours = who[i] * clamp01(lit[i] / 0.78);
+        let silver = lerp(rn < 0.4 ? 1 : 0, Math.max(ours * (1 - light), light * (1 - clamp01(lit[i] / 0.7))), ud);
+        let black = lerp(k === 4 ? 1 : 0, ours * light, ud);
 
         // wave: the 168 blades stand side by side and move with whoever is speaking
         if (calling) {
@@ -365,10 +376,10 @@ export function createStage(canvas, { reduced = false } = {}) {
           sz = pitch * 3;
           g = voice.level * envl * (0.08 + 0.5 * Math.abs(a)) * (bus.voice ? 1 : 0.4) * wi * (1 + 1.3 * voice.tone);
           tn = voice.tone;
+          silver = tn * (1 - light);
+          black = tn * light;
         }
-
-        // metal under warm light goes dark, so the glow reads as amber and not mauve
-        const warm = 1 - 0.9 * clamp01(g * (calling ? 2.6 : 1.5)) * tn;
+        g *= 1 - black;
 
         // blades lean toward the pointer
         const dx = x + cx - pointer.x, dy = y + cy - pointer.y;
@@ -382,9 +393,8 @@ export function createStage(canvas, { reduced = false } = {}) {
         q.setFromEuler(e.set(rx, ry, rz, "ZYX"));
         scl.set(sx * grow, sy * grow, sz * grow);
         blades.setMatrixAt(i, m.compose(pos, q, scl));
-        shade.array[i * 3] = lerp(sh * warm, 7.5, pale);
-        shade.array[i * 3 + 1] = lerp(sh * warm, 2.6, pale);
-        shade.array[i * 3 + 2] = lerp(sh * warm, 1.05, pale);
+        const blue = sh * (1 - silver) * (1 - black);
+        for (let c = 0; c < 3; c++) shade.array[i * 3 + c] = blue + ag[c] * silver * (1 - black) + jet[c] * black;
         glow.array[i] = g * grow;
         tone.array[i] = tn;
         size.array[i * 2] = sx * 2.4 + 0.22;
@@ -395,7 +405,7 @@ export function createStage(canvas, { reduced = false } = {}) {
 
     const heart = bump(cyc - 0.75, 0.35) + bump(cyc - 1.15, 0.35) + (since < 2 ? bump(since - 0.4, 0.5) * 1.6 : 0);
     lamp.position.set(cx, cy, -R * 0.12);
-    lamp.intensity = (calling ? 0 : 1 - ue) * R * R * (closing ? 2.6 : 1.1 + heart * 1.7) * clamp01(intro / 1.6);
+    lamp.intensity = (calling ? 0 : 1 - ue) * R * R * (closing ? 1.5 : 0.7 + heart * 1.2) * clamp01(intro / 1.6);
 
     torch.position.set(pointer.x, pointer.y, 1.7);
     torch.intensity += ((pointer.x < 90 ? 26 : 0) - torch.intensity) * Math.min(1, dt * 6);

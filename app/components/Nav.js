@@ -55,7 +55,7 @@ export default function Nav() {
   return (
     <header className={`nav${open === "all" ? " is-open" : ""}`} ref={ref}>
       <div className="wrap nav-in">
-        <a href="#top" className="logo" onClick={() => setOpen(null)}><Logo />AutomateCo</a>
+        <a href="#top" className="logo" aria-label="AutomateCo" onClick={() => setOpen(null)}><Logo id="nav" /></a>
         <nav aria-label="Main">
           <div className="drop" onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
             <button type="button" aria-expanded={open === "services"} aria-controls="menu-services" onClick={() => { clearTimeout(timer.current); setOpen(open === "services" ? null : "services"); }}>
