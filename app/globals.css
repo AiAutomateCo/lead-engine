@@ -54,3 +54,9 @@ footer { padding: 24px 0 40px; color: var(--mute); font-size: 14px; }
 .cl-btn.red { background: var(--brand); border-color: var(--brand); color: #fff; }
 .cl-btn.ghost { border-color: var(--line); color: var(--mute); font-weight: 600; }
 .cl-foot { margin-top: 20px; font-size: 14px; color: var(--mute); }
+.cl-key { display: grid; gap: 6px; margin: 0 0 16px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; }
+.cl-key label { font-size: 14px; }
+.cl-key div { display: flex; gap: 8px; }
+.cl-keyok { font-size: 14px; color: var(--ok); margin: 0 0 16px; }
+.cl-link { background: none; border: 0; color: var(--mute); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+.cl-info .cl-err { color: var(--brand); }

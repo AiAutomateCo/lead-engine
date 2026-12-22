@@ -19,3 +19,15 @@ Setup:
 2. Redeploy.
 3. Twilio → Phone Numbers → your number → Voice → "A call comes in": Webhook,
    `https://<your-vercel-domain>/api/voice`, HTTP POST.
+
+## Call list → Airtable (`/call-list`, `app/api/activity/route.js`)
+
+Tapping Call or Text on `/call-list` updates the company in Airtable (Status + Last contacted).
+
+Setup (Vercel → Settings → Environment Variables, then Redeploy):
+- `CALL_LIST_KEY`: any password you choose; enter it once at the top of `/call-list`
+- `AIRTABLE_TOKEN`: Airtable personal access token (scopes `data.records:read`, `data.records:write`, access to your base)
+- `AIRTABLE_BASE_ID`: starts with `app…`
+- `AIRTABLE_TABLE`: table name (default `Leads`)
+
+The table needs fields: `Company` (text), `Phone` (text), `Status` (single select), `Last contacted` (date).
