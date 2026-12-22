@@ -1,6 +1,7 @@
-// Receives the pilot form. For now it checks the answers and writes them to the
-// Vercel logs (Vercel dashboard → your project → Logs). Next steps will save them
-// to Supabase and trigger the Vapi qualifier call.
+// Receives the pilot form: checks the answers, saves the lead to Airtable (Lead Contacts),
+// and always writes it to the Vercel logs too, so a lead is never lost if Airtable fails.
+
+import { airtableConfigured, createLeadFromForm } from "@/lib/airtable";
 
 export async function POST(request) {
   let body;
@@ -30,5 +31,13 @@ export async function POST(request) {
   }
 
   console.log("NEW_LEAD", JSON.stringify(lead));
+  if (airtableConfigured()) {
+    try {
+      await createLeadFromForm(lead);
+      console.log("NEW_LEAD_SAVED_TO_AIRTABLE");
+    } catch (err) {
+      console.error("AIRTABLE_ERROR", err.message);
+    }
+  }
   return Response.json({ ok: true });
 }
