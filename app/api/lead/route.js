@@ -38,6 +38,8 @@ export async function POST(request) {
     } catch (err) {
       console.error("AIRTABLE_ERROR", err.message);
     }
+  } else {
+    console.error("AIRTABLE_NOT_CONFIGURED: this deployment can't see AIRTABLE_TOKEN and/or AIRTABLE_BASE_ID");
   }
   return Response.json({ ok: true });
 }
