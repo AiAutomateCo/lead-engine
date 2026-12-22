@@ -28,7 +28,7 @@ export async function POST(request) {
   }
 
   try {
-    const result = await logActivity({ company, phone, status });
+    const result = await logActivity({ company, phone, action: body.action });
     return Response.json({ ok: true, ...result });
   } catch (err) {
     console.error("AIRTABLE_ERROR", err.message);
