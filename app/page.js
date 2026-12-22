@@ -1,160 +1,106 @@
-import LeadForm from "./LeadForm";
-import Calculator from "./Calculator";
+import "./site.css";
+import BackToTop from "./components/BackToTop";
+import Book from "./components/Book";
+import Calculator from "./components/Calculator";
+import Cta from "./components/Cta";
+import Depth from "./components/Depth";
+import How from "./components/How";
+import Logo from "./components/Logo";
+import Nav from "./components/Nav";
+import RingLink from "./components/RingLink";
+import Run from "./components/Run";
+import Services from "./components/Services";
+import SmoothScroll from "./components/SmoothScroll";
+import SplitText from "./components/react-bits/SplitText";
+import Stage from "./components/Stage";
+import Week from "./components/Week";
+import Wordmark from "./components/Wordmark";
 
-const DEMO = "(708) 286-5133";
-const DEMO_TEL = "+17082865133";
+const DEMO_NUMBER = "(708) 286-5133";
+const DEMO_TEL = "tel:+17082865133";
 
-const FAQ = [
+// Runs before the page is drawn, so there's no flash of the wrong theme.
+const THEME = `(()=>{let t;try{t=localStorage.getItem("theme")}catch{}document.documentElement.dataset.theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"})()`;
+
+const QUESTIONS = [
   ["Do I have to change my phone number?", "No. Your number stays the same. Calls you can't pick up forward to the receptionist."],
-  ["Will customers know it's AI?", "It answers in your company's name, warm and calm. If someone asks, it says it's your AI assistant, and anyone who wants a person gets a callback from you."],
-  ["What if it says something wrong?", "It only uses your prices, your hours and your open slots. Anything it's unsure about, it says you'll call back. You get a summary of every call."],
-  ["What about emergencies like a gas leak?", "It tells the caller to leave the house and call 911 or the gas company. It doesn't try to handle it."],
-  ["What does it cost after the pilot?", "Text-back starts at $250 a month; the full AI receptionist is $450. No contract, cancel any time."],
+  ["Will callers know it's AI?", "It answers in your company's name. If someone asks, it says it's your AI assistant, and anyone who wants a person gets a callback from you."],
+  ["What if it doesn't know the answer?", "It only uses your prices, your hours and your open slots. If it's unsure about something, it says you'll call back. You get a summary of every call."],
+  ["What does it cost after the two weeks?", "Missed-call text-back is $250 a month. The AI receptionist is $450 a month and includes text-back. Add-ons start at $100. There's no contract, and you can cancel any time."],
+  ["What does a website cost?", "It depends on what you need, so we'll quote it on your call."],
 ];
 
 export default function Home() {
   return (
-    <main>
-      <header className="top">
-        <div className="wrap top-in">
-          <span className="logo">AutomateCo</span>
-          <a className="top-cta" href="#pilot">Free pilot</a>
-        </div>
-      </header>
+    <div className="site">
+      <script dangerouslySetInnerHTML={{ __html: THEME }} />
+      <noscript><style>{".hero h1{visibility:visible!important}"}</style></noscript>
+      <a className="skip" href="#main">Skip to content</a>
+      <SmoothScroll />
+      <Stage />
+      <Nav />
+      <BackToTop />
+      <Depth />
 
-      <section className="hero">
-        <div className="wrap hero-in">
-          <div className="hero-copy">
-            <p className="kicker">For Chicago HVAC shops</p>
-            <h1>It&apos;s 9pm. The heat&apos;s out. Who&apos;s answering your phone?</h1>
-            <p className="lede">
-              Our AI receptionist picks up when you can&apos;t, books the job on your schedule, and texts you the details.
-              Try it free for 2 weeks.
+      <main id="main">
+        <section className="hero" id="top">
+          <div className="hero-ring" data-anchor="hero" />
+          <div className="wrap hero-in">
+            <SplitText
+              tag="h1" text={"You close at five.\nYour phone doesn't."} textAlign="left"
+              trigger="load" effect="flip" splitType="words,chars" delay={26} duration={0.9}
+            />
+            <p>
+              AutomateCo answers it for you. Our AI receptionist picks up when you can&apos;t, books the
+              appointment, and texts you the details.
             </p>
-            <div className="hero-ctas">
-              <a className="btn primary" href="#pilot">Start my free pilot</a>
-              <a className="btn outline" href={`tel:${DEMO_TEL}`}>Hear it: {DEMO}</a>
+            <div className="actions">
+              <Cta>Start two free weeks</Cta>
+              <RingLink className="btn btn-line" href={DEMO_TEL}>Hear it now: {DEMO_NUMBER}</RingLink>
             </div>
-            <p className="fine">No contract · No card · Keep your number</p>
+            <p className="terms">No contract. No card. Keep your number.</p>
           </div>
+        </section>
 
-          <div className="phone" aria-label="Example call handled by the AI receptionist">
-            <div className="phone-top">
-              <span className="dot" /> Incoming call · 9:14 PM
+        <Week />
+
+        <div className="solid" data-solid>
+          <section className="cost wrap" id="cost">
+            <header className="head"><h2>What do missed calls cost you?</h2></header>
+            <Calculator />
+          </section>
+          <Services />
+          <How />
+        </div>
+
+        <section className="demo" id="demo" data-stage="call">
+          <div className="demo-wave" data-anchor="wave" />
+          <div className="wrap"><Run /></div>
+        </section>
+
+        <div className="solid solid-faq" data-solid>
+          <section className="faq wrap" id="faq">
+            <h2>Questions owners ask</h2>
+            <div>
+              {QUESTIONS.map(([q, a], i) => (
+                <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>
+              ))}
             </div>
-            <div className="chat">
-              <p className="msg them">Hi, my furnace just stopped and the house is freezing.</p>
-              <p className="msg ai">Sorry to hear that. We can get a tech out tonight or first thing at 8am. What&apos;s the address?</p>
-              <p className="msg them">42 Birch Lane. Tonight please.</p>
-              <p className="msg ai">You&apos;re booked for tonight at 42 Birch Lane. You&apos;ll get a text confirmation now.</p>
+          </section>
+        </div>
+
+        <section className="end" id="book">
+          <div className="wrap"><Book demoNumber={DEMO_NUMBER} demoTel={DEMO_TEL} /></div>
+          <footer className="wrap">
+            <Wordmark />
+            <div className="foot">
+              <span className="logo"><Logo id="foot" /></span>
+              <a href={DEMO_TEL}>Demo line {DEMO_NUMBER}</a>
+              <span>© {new Date().getFullYear()} AutomateCo, Chicago, IL</span>
             </div>
-            <div className="booked">
-              <b>Job booked</b>
-              <span>No heat · Birch Lane · Tonight</span>
-              <span className="sent">Summary texted to owner</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="strip">
-        <div className="wrap strip-in">
-          <span>Answers 24/7</span>
-          <span>Books into your calendar</span>
-          <span>Texts you every job</span>
-          <span>Uses your prices and hours</span>
-        </div>
-      </section>
-
-      <section className="band">
-        <div className="wrap">
-          <h2>Every missed call is a job for the shop down the street.</h2>
-          <p className="sub">Move the sliders to your numbers.</p>
-          <Calculator />
-        </div>
-      </section>
-
-      <section className="band alt">
-        <div className="wrap">
-          <h2>How it works</h2>
-          <ol className="steps">
-            <li><b>A call goes unanswered</b><span>You&apos;re on a roof, under a furnace, or it&apos;s after hours. The call forwards automatically.</span></li>
-            <li><b>The receptionist picks up</b><span>It answers in your company&apos;s name and asks what&apos;s wrong, where, and when works.</span></li>
-            <li><b>The job gets booked</b><span>It offers your open slots, books the job, and texts you a one-line summary.</span></li>
-          </ol>
-        </div>
-      </section>
-
-      <section className="band demo">
-        <div className="wrap demo-in">
-          <div>
-            <h2>Don&apos;t take our word for it.</h2>
-            <p className="sub">Call the demo line and pretend your heat&apos;s out. It takes a minute.</p>
-          </div>
-          <a className="demo-num" href={`tel:${DEMO_TEL}`}>{DEMO}</a>
-        </div>
-      </section>
-
-      <section className="band">
-        <div className="wrap">
-          <h2>Pick what fits your shop</h2>
-          <p className="sub">Every plan starts with a free 2-week pilot.</p>
-          <div className="plans">
-            <div className="plan">
-              <h3>Starter</h3>
-              <div className="price">$250<small>/mo</small></div>
-              <p>Every missed call gets a text back within seconds, from your number.</p>
-            </div>
-            <div className="plan pop">
-              <span className="badge">Most shops</span>
-              <h3>AI receptionist</h3>
-              <div className="price">$450<small>/mo</small></div>
-              <p>Answers after hours and overflow calls, books jobs, and includes text-back.</p>
-            </div>
-            <div className="plan">
-              <h3>Add-ons</h3>
-              <div className="price small">From $100</div>
-              <p>Google review requests, past-customer tune-up campaigns ($100 per booked job), website chat.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="band alt" id="pilot">
-        <div className="wrap form-in">
-          <div>
-            <h2>Start your free 2-week pilot</h2>
-            <ul className="checks">
-              <li>We set it up on your number in one 15-minute call</li>
-              <li>It only answers when you can&apos;t</li>
-              <li>No contract, no card to start</li>
-              <li>Keep it after 2 weeks only if it books you jobs</li>
-            </ul>
-          </div>
-          <LeadForm />
-        </div>
-      </section>
-
-      <section className="band">
-        <div className="wrap faq">
-          <h2>Questions owners ask</h2>
-          {FAQ.map(([q, a]) => (
-            <details key={q}>
-              <summary>{q}</summary>
-              <p>{a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <footer>
-        <div className="wrap foot-in">
-          <span>© {new Date().getFullYear()} AutomateCo · Chicago, IL</span>
-          <a href={`tel:${DEMO_TEL}`}>Demo line {DEMO}</a>
-        </div>
-      </footer>
-
-      <a className="sticky" href="#pilot">Start my free pilot</a>
-    </main>
+          </footer>
+        </section>
+      </main>
+    </div>
   );
 }

@@ -1,10 +1,25 @@
 # lead-engine
 
-AutomateCo's landing page and pilot sign-up form (Next.js on Vercel).
+AutomateCo's website (AI receptionist and websites) and its sign-up form (Next.js on Vercel).
 
-- `app/page.js`: the landing page
-- `app/LeadForm.js`: the pilot form
-- `app/api/lead/route.js`: receives form submissions (logged to Vercel for now)
+- `app/page.js`, `app/site.css`: the home page (dark and light mode)
+- `app/components/Logo.js`: the logo (the Loop mark and lettering). `app/icon.svg` is the browser-tab version
+- Colours: the tokens at the top of `app/site.css`. Blue means the visitor; silver (dark mode) or black (light mode) means AutomateCo
+- `app/hvac/`: the HVAC landing page for ads (`/hvac`), with its own styles
+- `app/LeadForm.js`: the "Have us call you" form
+- `app/components/Book.js`: the Calendly booking calendar (the link is at the top of the file)
+- `app/components/services-data.js`: service names, prices and descriptions
+- `app/components/calls.js`: the example calls and example website text for each kind of business
+- `app/api/lead/route.js`: checks form submissions, saves them to Airtable, and logs them to Vercel
+
+What moves the home page:
+
+- **Lenis** (smooth scrolling): `app/components/SmoothScroll.js`. This is the only instance; don't start a second one.
+- **GSAP** (scroll and pointer animation): set up in `app/components/gsap.js`. Its ticker drives Lenis, ScrollTrigger and the 3D scene in one loop.
+  Used by `Week.js`, `Services.js`, `How.js`, `Run.js`, `Nav.js`, `BackToTop.js` and `Depth.js` (card tilt, magnetic buttons, pointer light and ring).
+- **React Bits**: `app/components/react-bits/`. `SplitText` (headline), `SpotlightCard` (service cards), `MetallicPaint` (footer name).
+  To add another: `npx shadcn@latest add @react-bits/<Name>-JS-CSS`, and check that it doesn't start its own Lenis.
+- **three.js**: `app/components/stage/scene.js`, the turbine (168 blades, one per hour of the week) that becomes the week chart and the call waveform.
 
 Run locally: `npm install`, then `npm run dev`.
 

@@ -1,4 +1,4 @@
-// Receives the pilot form: checks the answers, saves the lead to Airtable (Lead Contacts),
+// Receives the pilot form: checks the answers, saves the lead to Airtable (Deals),
 // and always writes it to the Vercel logs too, so a lead is never lost if Airtable fails.
 
 import { airtableConfigured, createLeadFromForm } from "@/lib/airtable";
@@ -15,6 +15,8 @@ export async function POST(request) {
   const lead = {
     name: clean(body.name),
     company: clean(body.company),
+    interest: clean(body.interest),
+    businessType: clean(body.businessType),
     phone: clean(body.phone),
     email: clean(body.email),
     afterHours: clean(body.afterHours),
