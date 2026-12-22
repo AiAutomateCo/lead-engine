@@ -2,7 +2,7 @@
 
 AutomateCo's landing page and pilot sign-up form (Next.js on Vercel).
 
-- `app/page.js`: the landing page
+- `app/page.js`: the landing page (dark theme; animated pieces live in `app/components/`)
 - `app/LeadForm.js`: the pilot form
 - `app/api/lead/route.js`: receives form submissions (logged to Vercel for now)
 
