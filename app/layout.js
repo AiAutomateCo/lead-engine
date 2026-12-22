@@ -7,7 +7,7 @@ import { SITE_URL } from "./site-url";
 const display = localFont({ src: "./fonts/display.woff2", variable: "--font-display", weight: "200 900" });
 const body = localFont({ src: "./fonts/body.woff2", variable: "--font-body", weight: "100 900" });
 
-const title = "AutomateCo | AI receptionist and websites for small businesses";
+const title = "AutomateCo, AI Receptionist for Chicago Small Businesses";
 const description =
   "An AI receptionist that answers your business calls after hours and when you're busy, books the appointment, and texts you the details. Missed-call text-back and websites too. Two weeks free.";
 
