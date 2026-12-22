@@ -1,5 +1,5 @@
-/* The black demo: black first, dark metallic blue second, dark silver for the details.
-   Only colours change here. Everything else comes from ../site.css. */
+/* The home page look: black first, dark metallic blue second, dark silver for the details.
+   Only colours change here. Layout and everything else come from site.css. */
 
 :root:has(.look-black) {
   --bg: #000; --bg-2: #03060d;
@@ -36,14 +36,14 @@
 .look-black .calendar { background: #05070b; }
 
 /* keeps the words clear of the city lights */
-.look-black .hero { background: radial-gradient(ellipse 58% 60% at 12% 80%, rgba(0, 0, 0, .84), rgba(0, 0, 0, .6) 52%, transparent); }
+.stage-off .look-black .hero { background: linear-gradient(transparent 40%, rgba(0, 0, 0, .66) 56%); }
 .look-black .end { background: radial-gradient(ellipse 66% 680px at 8% 440px, rgba(0, 0, 0, .8), rgba(0, 0, 0, .56) 58%, transparent); }
 @media (max-width: 960px) {
-  .look-black .hero { background: linear-gradient(transparent 38%, rgba(0, 0, 0, .55) 50%, rgba(0, 0, 0, .62)); }
   .look-black .end { background: rgba(0, 0, 0, .58); }
 }
 .stage-off:has(.look-black) .stage { background: #000 url(/chicago.webp) center / cover no-repeat; }
 
+.look-black .contact > div { margin: -60px; padding: 60px; background: radial-gradient(closest-side, rgba(0, 0, 0, .72), rgba(0, 0, 0, .5) 60%, transparent); }
 .credit { font-size: 14px; color: var(--soft); padding: 0 48px 26px 0; max-width: 78ch; }
 .credit summary { cursor: pointer; width: fit-content; min-height: 24px; }
 .credit p { margin-top: 10px; }

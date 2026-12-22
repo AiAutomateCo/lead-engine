@@ -110,8 +110,9 @@ const CITY = {
       vec2 s = (a > uImg ? vec2(1., uImg/a) : vec2(a/uImg, 1.))*.94;
       vec2 p = clamp(uFocus, s*.5+.03, 1.-s*.5-.03) + (v-.5)*s;
       vec2 q = p;
-      for (int i=0;i<4;i++) q = p - uShift*(texture2D(uDepth, q).r - .3);
+      for (int i=0;i<4;i++) q = p - uShift*(texture2D(uDepth, q).r - .35);
       vec3 c = texture2D(uCity, q).rgb*mix(1.22, .36, uNight)*uOn;
+      c *= mix(.34, 1., smoothstep(.40, .55, v.y)); // the lake stays dark behind the words, without dimming the ring
       gl_FragColor = vec4(c, 1.);
     }`,
 };
@@ -137,7 +138,7 @@ export function createStage(canvas, { reduced = false, look } = {}) {
     new PlaneGeometry(2, 2),
     new ShaderMaterial({
       ...(skin ? CITY : BACKDROP), depthTest: false, depthWrite: false,
-      uniforms: { uCity: { value: null }, uDepth: { value: null }, uOn: { value: 0 }, uShift: { value: new Vector2() }, uFocus: { value: new Vector2(0.5, 0.56) }, uImg: { value: 16 / 9 }, uRes: { value: new Vector2(1, 1) }, uX: { value: 0.6 }, uNight: { value: 0 }, uWarm: { value: 0 }, uLight },
+      uniforms: { uCity: { value: null }, uDepth: { value: null }, uOn: { value: 0 }, uShift: { value: new Vector2() }, uFocus: { value: new Vector2(0.5, 0.5) }, uImg: { value: 16 / 9 }, uRes: { value: new Vector2(1, 1) }, uX: { value: 0.6 }, uNight: { value: 0 }, uWarm: { value: 0 }, uLight },
     }),
   );
   back.renderOrder = -10;
@@ -461,7 +462,7 @@ export function createStage(canvas, { reduced = false, look } = {}) {
     if (cityAt) {
       bu.uOn.value = reduced ? 1 : clamp01((now - cityAt) / 900);
       const far = closing ? 0 : Math.min(1, window.scrollY / vh);
-      bu.uShift.value.set(-pointer.sx * 0.022, reduced ? 0 : pointer.sy * 0.008 - far * 0.03);
+      bu.uShift.value.set(-pointer.sx * 0.034, reduced ? 0 : pointer.sy * 0.012 - far * 0.03);
     }
     bu.uWarm.value = closing ? 0.5 : calling ? 0 : theirs * ue * 0.5;
     scene.environmentRotation.set(pointer.sy * 0.25, pointer.sx * 0.5 + Math.sin(time * 0.12) * 0.25, 0);

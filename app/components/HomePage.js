@@ -17,11 +17,13 @@ import Wordmark from "./Wordmark";
 
 const DEMO_NUMBER = "(708) 286-5133";
 const DEMO_TEL = "tel:+17082865133";
+// The numbers that reach AutomateCo itself. The demo line above reaches the AI.
+const CONTACT = [["(773) 319-4029", "tel:+17733194029"], ["(773) 931-8079", "tel:+17739318079"]];
 
 // Runs before the page is drawn, so there's no flash of the wrong theme.
 const THEME = `(()=>{let t;try{t=localStorage.getItem("theme")}catch{}document.documentElement.dataset.theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"})()`;
 
-// The demo look has no light version.
+// The black look has no light version.
 const DARK_ONLY = `document.documentElement.dataset.theme="dark"`;
 
 const QUESTIONS = [
@@ -32,7 +34,7 @@ const QUESTIONS = [
   ["What does a website cost?", "It depends on what you need, so we'll quote it on your call."],
 ];
 
-// `look` picks a colour version of the page: none is the main site, "black" is the demo at /black.
+// `look` picks a colour version: "black" is the live home page, none is the silver version at /silver.
 export default function HomePage({ look, credit }) {
   return (
     <div className={look ? `site look-${look}` : "site"}>
@@ -94,6 +96,22 @@ export default function HomePage({ look, credit }) {
 
         <section className="end" id="book">
           <div className="wrap"><Book demoNumber={DEMO_NUMBER} demoTel={DEMO_TEL} look={look} /></div>
+          <div className="contact wrap" id="contact">
+            <div>
+              <h2>Contact us</h2>
+              <p>Have a question first? Call us at either number.</p>
+            </div>
+            <ul>
+              {CONTACT.map(([number, tel]) => (
+                <li key={tel}>
+                  <a className="contact-tel" href={tel}>
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3Z" /></svg>
+                    {number}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
           <footer className="wrap">
             <Wordmark />
             <div className="foot">

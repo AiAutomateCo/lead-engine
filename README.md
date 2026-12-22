@@ -2,11 +2,12 @@
 
 AutomateCo's website (AI receptionist and websites) and its sign-up form (Next.js on Vercel).
 
-- `app/components/HomePage.js`, `app/site.css`: the home page (dark and light mode), shown by `app/page.js`
-- `app/black/`: a colour demo of the same page at `/black` (black, dark metallic blue, dark silver, 3D Chicago). It only shows on previews and locally; the live site returns a 404.
-  The skyline (`public/chicago*.webp`) is a 3D render made from the City of Chicago's building footprints. Keep the credit in the footer: the city's data terms ask for it.
+- `app/components/HomePage.js`: the home page, shown by `app/page.js`. The demo line and the Contact us numbers are at the top
+- `app/site.css`: its layout and styles. `app/black.css`: its colours (black, dark metallic blue, dark silver)
+  Blue means the visitor; silver means AutomateCo
+- `public/chicago*.webp`: the skyline, a 3D render made from the City of Chicago's building footprints. Keep the credit in the footer (`app/page.js`): the city's data terms ask for it
+- `app/silver/`: the earlier silver version with dark and light mode. It only shows on previews and locally; the live site returns a 404
 - `app/components/Logo.js`: the logo (the Loop mark and lettering). `app/icon.svg` is the browser-tab version
-- Colours: the tokens at the top of `app/site.css`. Blue means the visitor; silver (dark mode) or black (light mode) means AutomateCo
 - `app/hvac/`: the HVAC landing page for ads (`/hvac`), with its own styles
 - `app/LeadForm.js`: the "Have us call you" form
 - `app/components/Book.js`: the Calendly booking calendar (the link is at the top of the file)

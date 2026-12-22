@@ -8,7 +8,7 @@ import ThemeToggle from "./ThemeToggle";
 import { ScrollTrigger, useGSAP } from "./gsap";
 import { SERVICES, serviceTop } from "./services-data";
 
-const LINKS = [["#problem", "The problem"], ["#how", "How it works"], ["#demo", "Demo"], ["#faq", "Questions"]];
+const LINKS = [["#problem", "The problem"], ["#how", "How it works"], ["#demo", "Demo"], ["#faq", "Questions"], ["#contact", "Contact"]];
 
 export default function Nav() {
   const ref = useRef(null);
