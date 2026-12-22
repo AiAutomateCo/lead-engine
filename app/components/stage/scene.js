@@ -28,10 +28,10 @@ const FOV = 28;
 
 const DARK_STEEL = new Color("#5f9ffb");
 const LIGHT_STEEL = new Color("#3f86f5");
-const DARK_SILVER = new Color("#a7b1bf");
-const LIGHT_SILVER = new Color("#8d97a5");
+const DARK_SILVER = new Color("#7d8898");
+const LIGHT_SILVER = new Color("#828c9a");
 const SILVER = new Color();
-const BLACK = new Color("#2b323e"); // black chrome
+const BLACK = new Color("#1e232c"); // black chrome
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -83,7 +83,7 @@ const BACKDROP = {
       vec2 px = v*uRes;
       vec3 top = mix(vec3(.007,.013,.034), vec3(.005,.009,.022), uNight);
       vec3 low = mix(vec3(.036,.170,.500), vec3(.016,.062,.190), uNight);
-      top = mix(top, vec3(.530,.572,.628), uLight); low = mix(low, vec3(.735,.768,.812), uLight);
+      top = mix(top, vec3(.455,.495,.550), uLight); low = mix(low, vec3(.590,.628,.680), uLight);
       vec3 c = mix(low, top, smoothstep(0., .95, v.y));
       float a = uRes.x/uRes.y;
       float d = (v.x - uX) + (v.y-.5)*.16;
@@ -148,7 +148,7 @@ export function createStage(canvas, { reduced = false } = {}) {
       .replace(
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
-         vec3 lamp = mix(mix(vec3(.10,.34,1.0), vec3(.02,.20,1.0), uLight), vec3(.17,.20,.25)*(1.-.75*uLight), vTone);
+         vec3 lamp = mix(mix(vec3(.10,.34,1.0), vec3(.02,.20,1.0), uLight), vec3(.10,.12,.15)*(1.-.75*uLight), vTone);
          float core = 1. - smoothstep(.15,.75,length(vP));
          totalEmissiveRadiance += lamp * vGlow * (.42 + .85*core);`,
       );
@@ -172,7 +172,7 @@ export function createStage(canvas, { reduced = false } = {}) {
         void main(){ vUv2 = position.xy*2.; vG = aGlow; vT = aTone;
           vec4 c = modelViewMatrix * instanceMatrix * vec4(0.,0.,0.,1.); c.z -= .12; c.xy += position.xy*aSize; gl_Position = projectionMatrix*c; }`,
       fragmentShader: `uniform float uLight; varying vec2 vUv2; varying float vG; varying float vT;
-        void main(){ float d = length(vUv2); float a = pow(max(0.,1.-d),2.2); vec3 c = mix(vec3(.35,.60,1.), vec3(.40,.47,.60), vT); gl_FragColor = vec4(c*a*vG*mix(.34,.07,uLight), 1.); }`,
+        void main(){ float d = length(vUv2); float a = pow(max(0.,1.-d),2.2); vec3 c = mix(vec3(.35,.60,1.), vec3(.28,.33,.43), vT); gl_FragColor = vec4(c*a*vG*mix(.34,.07,uLight), 1.); }`,
     }),
     COUNT,
   );
@@ -396,7 +396,7 @@ export function createStage(canvas, { reduced = false } = {}) {
         q.setFromEuler(e.set(rx, ry, rz, "ZYX"));
         scl.set(sx * grow, sy * grow, sz * grow);
         blades.setMatrixAt(i, m.compose(pos, q, scl));
-        const bright = calling ? 1 : lerp(1, 2.5, ud * light); // hours nobody covers yet stay clear of the black ones
+        const bright = calling ? 1 : lerp(1, 2.2, ud * light); // hours nobody covers yet stay clear of the black ones
         const blue = sh * (1 - silver) * (1 - black);
         for (let c = 0; c < 3; c++) shade.array[i * 3 + c] = blue + ag[c] * bright * silver * (1 - black) + jet[c] * black;
         glow.array[i] = g * grow;
