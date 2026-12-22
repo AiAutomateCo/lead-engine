@@ -14,6 +14,8 @@ export async function POST(request) {
   const lead = {
     name: clean(body.name),
     company: clean(body.company),
+    interest: clean(body.interest),
+    businessType: clean(body.businessType),
     phone: clean(body.phone),
     email: clean(body.email),
     afterHours: clean(body.afterHours),

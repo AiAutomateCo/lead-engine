@@ -1,8 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { setBusiness, useBusiness } from "./components/business";
+import { TYPES } from "./components/calls";
 
 export default function LeadForm() {
+  const { name, type, picked, interest } = useBusiness();
+  const [company, setCompany] = useState(null); // null until edited here; until then, follow the demo
+  const [kind, setKind] = useState(null);
+  const siteOnly = interest === "website";
   const [status, setStatus] = useState("idle"); // idle | sending | done | error
   const [error, setError] = useState("");
 
@@ -23,7 +29,7 @@ export default function LeadForm() {
         body: JSON.stringify(data),
       });
       const out = await res.json();
-      if (!res.ok) throw new Error(out.error || "Something went wrong.");
+      if (!res.ok) throw new Error(out.error || "Something went wrong. Please try again.");
       setStatus("done");
     } catch (err) {
       setError(err.message);
@@ -33,21 +39,37 @@ export default function LeadForm() {
 
   if (status === "done") {
     return (
-      <div className="done">
-        <h2>You&apos;re in.</h2>
-        <p>We&apos;ll call you shortly to set up your free pilot.</p>
+      <div className="lead lead-done" role="status">
+        <h3>You&apos;re in.</h3>
+        <p>{siteOnly ? "We'll call you shortly to talk about your website." : "We'll call you shortly to set up your free pilot."}</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit}>
-      <label>Your name<input name="name" required autoComplete="name" /></label>
-      <label>Company<input name="company" required autoComplete="organization" /></label>
-      <label>Mobile number<input name="phone" type="tel" required autoComplete="tel" /></label>
-      <label>Email<input name="email" type="email" autoComplete="email" /></label>
-      <label>
-        Who answers calls after hours now?
+    <form className="lead" onSubmit={onSubmit}>
+      <fieldset className="kinds wide">
+        <legend>What are you interested in?</legend>
+        {[["receptionist", "AI receptionist"], ["website", "A website"], ["both", "Both"]].map(([v, l]) => (
+          <label key={v}>
+            <input type="radio" name="interest" value={v} checked={interest === v} onChange={() => setBusiness({ interest: v })} />
+            <span>{l}</span>
+          </label>
+        ))}
+      </fieldset>
+      <label className="field">Your name<input name="name" required autoComplete="name" /></label>
+      <label className="field">Business name<input name="company" required autoComplete="organization" value={company ?? name} onChange={(e) => setCompany(e.target.value)} /></label>
+      <label className="field">Mobile number<input name="phone" type="tel" required autoComplete="tel" /></label>
+      <label className="field">Email (optional)<input name="email" type="email" autoComplete="email" /></label>
+      <label className={siteOnly ? "field wide" : "field"}>
+        What you do
+        <select name="businessType" value={kind ?? (picked ? type.label : "")} onChange={(e) => setKind(e.target.value)}>
+          <option value="" disabled>Choose one</option>
+          {TYPES.map((t) => <option key={t.id}>{t.label}</option>)}
+        </select>
+      </label>
+      {!siteOnly && <label className="field">
+        Who answers after hours now?
         <select name="afterHours" defaultValue="">
           <option value="" disabled>Choose one</option>
           <option>Voicemail</option>
@@ -55,8 +77,8 @@ export default function LeadForm() {
           <option>Answering service</option>
           <option>Office staff</option>
         </select>
-      </label>
-      <label>
+      </label>}
+      {!siteOnly && <label className="field wide">
         Missed calls in a busy week?
         <select name="missedCalls" defaultValue="">
           <option value="" disabled>Choose one</option>
@@ -65,17 +87,17 @@ export default function LeadForm() {
           <option>16+</option>
           <option>Not sure</option>
         </select>
-      </label>
-      <label className="consent">
+      </label>}
+      <label className="consent wide">
         <input type="checkbox" name="consent" required />
         <span>
           I agree that AutomateCo may call or text me at this number, including with AI-generated voice calls,
           about its services. Consent isn&apos;t required to buy anything. Message and data rates may apply.
         </span>
       </label>
-      <p className="err" role="alert">{error}</p>
-      <button className="btn red" type="submit" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : "Start my free pilot"}
+      <p className="err wide" role="alert">{error}</p>
+      <button className="btn wide" type="submit" disabled={status === "sending"}>
+        {status === "sending" ? "Sending…" : siteOnly ? "Ask about a website" : "Start free pilot"}
       </button>
     </form>
   );

@@ -1,15 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { ReactLenis } from "lenis/react";
-import { useReducedMotion } from "motion/react";
 
-// Buttery inertial scrolling on the landing page. Turned off for people who ask for less motion.
-export default function SmoothScroll({ children }) {
-  const reduce = useReducedMotion();
-  if (reduce) return children;
-  return (
-    <ReactLenis root options={{ lerp: 0.1, anchors: { offset: -80 } }}>
-      {children}
-    </ReactLenis>
-  );
+// Eased scrolling so the 3D stage moves smoothly with the wheel. Off for reduced motion.
+export default function SmoothScroll() {
+  const [on, setOn] = useState(false);
+  useEffect(() => setOn(!window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
+  return on ? <ReactLenis root options={{ lerp: 0.12, anchors: true }} /> : null;
 }

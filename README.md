@@ -1,8 +1,10 @@
 # lead-engine
 
-AutomateCo's landing page and pilot sign-up form (Next.js on Vercel).
+AutomateCo's website (AI receptionist and websites) and its sign-up form (Next.js on Vercel).
 
-- `app/page.js`: the landing page (dark theme; animated pieces live in `app/components/`)
+- `app/page.js`, `app/site.css`: the landing page
+- `app/components/stage/scene.js`: the 3D turbine (168 blades, one per hour of the week) that becomes the week chart and the call waveform
+- `app/components/calls.js`: the example calls and example website text for each kind of business
 - `app/LeadForm.js`: the pilot form
 - `app/api/lead/route.js`: receives form submissions (logged to Vercel for now)
 

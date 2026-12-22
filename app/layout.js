@@ -1,12 +1,14 @@
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
-const title = "AutomateCo | AI receptionist for HVAC companies";
+const display = localFont({ src: "./fonts/display.woff2", variable: "--font-display", weight: "200 900" });
+const body = localFont({ src: "./fonts/body.woff2", variable: "--font-body", weight: "100 900" });
+
+const title = "AutomateCo | AI receptionist and websites for small businesses";
 const description =
-  "An AI receptionist that answers your calls after hours and when your team is busy, and books the job. Free 2-week pilot for Chicago HVAC shops.";
+  "An AI receptionist that answers your business calls after hours and when you're busy, books the appointment, and texts you the details. Free two-week pilot. We build websites too.";
 
 export const metadata = {
   title,
@@ -15,11 +17,9 @@ export const metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export const viewport = { themeColor: "#07080b" };
-
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         {children}
         <Analytics />
