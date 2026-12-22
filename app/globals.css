@@ -38,3 +38,19 @@ input, select { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px 
 .done { text-align: center; padding: 32px 16px; }
 footer { padding: 24px 0 40px; color: var(--mute); font-size: 14px; }
 @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+
+/* Call list page */
+.cl { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+.cl-head h1 { font-size: 30px; margin: 0 0 4px; }
+.cl-head p { margin: 0 0 16px; color: var(--mute); }
+.cl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cl-list li { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 10px; }
+.cl-list li.is-done { background: #f2fbf4; border-color: #b9e3c4; }
+.cl-info { display: grid; gap: 2px; }
+.cl-info span { font-size: 14px; color: var(--mute); }
+.cl-info .cl-tag { color: var(--ok); font-weight: 700; }
+.cl-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.cl-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); background: #fff; font-size: 16px; cursor: pointer; }
+.cl-btn.red { background: var(--brand); border-color: var(--brand); color: #fff; }
+.cl-btn.ghost { border-color: var(--line); color: var(--mute); font-weight: 600; }
+.cl-foot { margin-top: 20px; font-size: 14px; color: var(--mute); }
