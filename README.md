@@ -2,7 +2,9 @@
 
 AutomateCo's website (AI receptionist and websites) and its sign-up form (Next.js on Vercel).
 
-- `app/page.js`, `app/site.css`: the home page (dark and light mode)
+- `app/components/HomePage.js`, `app/site.css`: the home page (dark and light mode), shown by `app/page.js`
+- `app/black/`: a colour demo of the same page at `/black` (black, dark metallic blue, dark silver, 3D Chicago). It only shows on previews and locally; the live site returns a 404.
+  The skyline (`public/chicago*.webp`) is a 3D render made from the City of Chicago's building footprints. Keep the credit in the footer: the city's data terms ask for it.
 - `app/components/Logo.js`: the logo (the Loop mark and lettering). `app/icon.svg` is the browser-tab version
 - Colours: the tokens at the top of `app/site.css`. Blue means the visitor; silver (dark mode) or black (light mode) means AutomateCo
 - `app/hvac/`: the HVAC landing page for ads (`/hvac`), with its own styles

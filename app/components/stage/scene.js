@@ -13,7 +13,7 @@ import {
   AmbientLight, BackSide, Color, DirectionalLight, DynamicDrawUsage, Euler, InstancedBufferAttribute, InstancedMesh,
   AdditiveBlending, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, NeutralToneMapping, PerspectiveCamera,
   PlaneGeometry, PMREMGenerator, PointLight, Quaternion, Scene, ShaderMaterial, SphereGeometry, Vector2, Vector3,
-  WebGLRenderer,
+  WebGLRenderer, TextureLoader,
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { gsap, ScrollTrigger } from "../gsap";
@@ -98,7 +98,32 @@ const BACKDROP = {
     }`,
 };
 
-export function createStage(canvas, { reduced = false } = {}) {
+// The black look: the same stage, with a rendered Chicago (public/chicago*.webp) in place of the sheet metal.
+// chicago-depth.webp says how near each part is, so the city shifts in depth with the pointer and the scroll.
+const CITY = {
+  vertexShader: BACKDROP.vertexShader,
+  fragmentShader: `
+    precision highp float;
+    varying vec2 v; uniform vec2 uRes; uniform float uNight; uniform sampler2D uCity; uniform sampler2D uDepth; uniform float uOn; uniform vec2 uShift; uniform vec2 uFocus; uniform float uImg;
+    void main(){
+      float a = uRes.x/uRes.y;
+      vec2 s = (a > uImg ? vec2(1., uImg/a) : vec2(a/uImg, 1.))*.94;
+      vec2 p = clamp(uFocus, s*.5+.03, 1.-s*.5-.03) + (v-.5)*s;
+      vec2 q = p;
+      for (int i=0;i<4;i++) q = p - uShift*(texture2D(uDepth, q).r - .3);
+      vec3 c = texture2D(uCity, q).rgb*mix(1.22, .36, uNight)*uOn;
+      gl_FragColor = vec4(c, 1.);
+    }`,
+};
+const LOOKS = {
+  black: { steel: "#2a62ea", silver: "#5f6978", black: "#12151b", shine: 1.75 },
+};
+
+export function createStage(canvas, { reduced = false, look } = {}) {
+  const skin = LOOKS[look];
+  const darkSteel = skin ? new Color(skin.steel) : DARK_STEEL;
+  const darkSilver = skin ? new Color(skin.silver) : DARK_SILVER;
+  const jetBlack = skin ? new Color(skin.black) : BLACK;
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = NeutralToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -111,13 +136,26 @@ export function createStage(canvas, { reduced = false } = {}) {
   const back = new Mesh(
     new PlaneGeometry(2, 2),
     new ShaderMaterial({
-      ...BACKDROP, depthTest: false, depthWrite: false,
-      uniforms: { uRes: { value: new Vector2(1, 1) }, uX: { value: 0.6 }, uNight: { value: 0 }, uWarm: { value: 0 }, uLight },
+      ...(skin ? CITY : BACKDROP), depthTest: false, depthWrite: false,
+      uniforms: { uCity: { value: null }, uDepth: { value: null }, uOn: { value: 0 }, uShift: { value: new Vector2() }, uFocus: { value: new Vector2(0.5, 0.56) }, uImg: { value: 16 / 9 }, uRes: { value: new Vector2(1, 1) }, uX: { value: 0.6 }, uNight: { value: 0 }, uWarm: { value: 0 }, uLight },
     }),
   );
   back.renderOrder = -10;
   back.frustumCulled = false;
   scene.add(back);
+  let cityAt = 0; // when the city finished loading
+  if (skin) {
+    const load = new TextureLoader();
+    const tall = window.innerWidth < window.innerHeight;
+    Promise.all([load.loadAsync(tall ? "/chicago-tall.webp" : "/chicago.webp"), load.loadAsync(tall ? "/chicago-tall-depth.webp" : "/chicago-depth.webp")]).then(([city, depth]) => {
+      const u = back.material.uniforms;
+      u.uCity.value = city;
+      u.uDepth.value = depth;
+      u.uImg.value = city.image.width / city.image.height;
+      cityAt = performance.now();
+      bus.dirty++;
+    }).catch(() => {}); // without it the background stays black
+  }
 
   // per-blade light: how bright, and whose hour it is (0 = yours, 1 = AutomateCo)
   const glow = new InstancedBufferAttribute(new Float32Array(COUNT), 1).setUsage(DynamicDrawUsage);
@@ -127,7 +165,7 @@ export function createStage(canvas, { reduced = false } = {}) {
   const bladeGeo = new RoundedBoxGeometry(1, 1, 0.14, 3, 0.05);
   bladeGeo.setAttribute("aGlow", glow);
   bladeGeo.setAttribute("aTone", tone);
-  const steel = new MeshStandardMaterial({ color: "#5f9ffb", metalness: 1, roughness: 0.19, envMapIntensity: 1.3 });
+  const steel = new MeshStandardMaterial({ color: "#5f9ffb", metalness: 1, roughness: 0.19, envMapIntensity: skin?.shine ?? 1.3 });
   const shade = new InstancedBufferAttribute(new Float32Array(COUNT * 3).fill(1), 3).setUsage(DynamicDrawUsage);
   steel.onBeforeCompile = (s) => {
     s.uniforms.uLight = uLight;
@@ -287,12 +325,12 @@ export function createStage(canvas, { reduced = false } = {}) {
 
     const { mine, theirs } = bus;
     const light = (uLight.value += ((bus.light ? 1 : 0) - uLight.value) * (reduced ? 1 : Math.min(1, dt * 12)));
-    steel.color.lerpColors(DARK_STEEL, LIGHT_STEEL, light);
+    steel.color.lerpColors(darkSteel, LIGHT_STEEL, light);
     // blade colours are multiplied into the blue steel, so silver and black are divided by it
     const base = steel.color;
-    SILVER.lerpColors(DARK_SILVER, LIGHT_SILVER, light);
+    SILVER.lerpColors(darkSilver, LIGHT_SILVER, light);
     const ag = [SILVER.r / base.r, SILVER.g / base.g, SILVER.b / base.b];
-    const jet = [BLACK.r / base.r, BLACK.g / base.g, BLACK.b / base.b];
+    const jet = [jetBlack.r / base.r, jetBlack.g / base.g, jetBlack.b / base.b];
     const hrs = bus.hours;
     const nMine = (hrs.close - hrs.open) * hrs.days;
     let iMine = 0, iTheirs = 0;
@@ -414,12 +452,17 @@ export function createStage(canvas, { reduced = false } = {}) {
     torch.position.set(pointer.x, pointer.y, 1.7);
     torch.intensity += ((pointer.x < 90 ? 26 : 0) - torch.intensity) * Math.min(1, dt * 6);
 
-    const nt = closing ? 0.35 : calling ? 1 : ue * 0.85;
+    const nt = closing ? (skin ? 0.45 : 0.35) : calling ? 1 : ue * 0.85;
     night += (nt - night) * Math.min(1, dt * 4);
     if (closing || calling || reduced) night = nt;
     const bu = back.material.uniforms;
     bu.uNight.value = night;
     bu.uX.value = 0.62 + pointer.sx * 0.16;
+    if (cityAt) {
+      bu.uOn.value = reduced ? 1 : clamp01((now - cityAt) / 900);
+      const far = closing ? 0 : Math.min(1, window.scrollY / vh);
+      bu.uShift.value.set(-pointer.sx * 0.022, reduced ? 0 : pointer.sy * 0.008 - far * 0.03);
+    }
     bu.uWarm.value = closing ? 0.5 : calling ? 0 : theirs * ue * 0.5;
     scene.environmentRotation.set(pointer.sy * 0.25, pointer.sx * 0.5 + Math.sin(time * 0.12) * 0.25, 0);
 

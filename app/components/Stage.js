@@ -5,7 +5,7 @@ import { bus } from "./stage/bus";
 
 // Fixed canvas behind the page. three.js is loaded after the text is on screen, and if
 // WebGL isn't available the page falls back to a still image and a plain week grid.
-export default function Stage() {
+export default function Stage({ look }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -15,7 +15,7 @@ export default function Stage() {
     import("./stage/scene")
       .then(({ createStage }) => {
         if (gone) return;
-        stop = createStage(ref.current, { reduced });
+        stop = createStage(ref.current, { reduced, look });
         document.documentElement.classList.add("stage-on");
       })
       .catch((err) => {
@@ -27,7 +27,7 @@ export default function Stage() {
       stop?.();
       document.documentElement.classList.remove("stage-on");
     };
-  }, []);
+  }, [look]);
 
   return (
     <div className="stage" aria-hidden="true">

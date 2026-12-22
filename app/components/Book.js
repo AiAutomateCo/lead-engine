@@ -10,10 +10,11 @@ const CALENDLY = "https://calendly.com/ai-automateco/automate-co-follow-up";
 const COLORS = {
   dark: "background_color=0a1630&text_color=f2f5f9&primary_color=8fb4f5",
   light: "background_color=c8cfd8&text_color=05080f&primary_color=0f3585",
+  black: "background_color=05070b&text_color=f2f5f9&primary_color=6f9dff",
 };
 
 // The calendar is a page from Calendly, so it's only loaded once the visitor is nearly there.
-function Calendar() {
+function Calendar({ look }) {
   const box = useRef(null);
   const theme = useTheme();
   const [src, setSrc] = useState(null);
@@ -34,8 +35,8 @@ function Calendar() {
   useEffect(() => {
     if (!near || picking.current) return; // don't reload it under someone who has chosen a time
     setReady(false);
-    setSrc(`${CALENDLY}?embed_domain=${window.location.hostname}&embed_type=Inline&hide_gdpr_banner=1&${COLORS[theme]}`);
-  }, [near, theme]);
+    setSrc(`${CALENDLY}?embed_domain=${window.location.hostname}&embed_type=Inline&hide_gdpr_banner=1&${COLORS[look || theme]}`);
+  }, [near, theme, look]);
 
   return (
     <div className="calendar" ref={box}>
@@ -45,7 +46,7 @@ function Calendar() {
   );
 }
 
-export default function Book({ demoNumber, demoTel }) {
+export default function Book({ demoNumber, demoTel, look }) {
   const { way, interest } = useBusiness();
   const site = interest === "website";
   return (
@@ -74,7 +75,7 @@ export default function Book({ demoNumber, demoTel }) {
           ))}
         </fieldset>
         <div hidden={way !== "time"}>
-          <Calendar />
+          <Calendar look={look} />
           <p className="aside">Calendar not showing? <a href={CALENDLY} target="_blank" rel="noreferrer">Open it in a new tab</a>.</p>
         </div>
         {way === "call" && <LeadForm />}
