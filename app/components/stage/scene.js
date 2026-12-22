@@ -28,7 +28,9 @@ const FOV = 28;
 
 const DARK_STEEL = new Color("#5f9ffb");
 const LIGHT_STEEL = new Color("#3f86f5");
-const SILVER = new Color("#e6ebf2");
+const DARK_SILVER = new Color("#a7b1bf");
+const LIGHT_SILVER = new Color("#8d97a5");
+const SILVER = new Color();
 const BLACK = new Color("#2b323e"); // black chrome
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -81,7 +83,7 @@ const BACKDROP = {
       vec2 px = v*uRes;
       vec3 top = mix(vec3(.007,.013,.034), vec3(.005,.009,.022), uNight);
       vec3 low = mix(vec3(.036,.170,.500), vec3(.016,.062,.190), uNight);
-      top = mix(top, vec3(.775,.805,.845), uLight); low = mix(low, vec3(.935,.945,.960), uLight);
+      top = mix(top, vec3(.530,.572,.628), uLight); low = mix(low, vec3(.735,.768,.812), uLight);
       vec3 c = mix(low, top, smoothstep(0., .95, v.y));
       float a = uRes.x/uRes.y;
       float d = (v.x - uX) + (v.y-.5)*.16;
@@ -89,8 +91,8 @@ const BACKDROP = {
       float row = h1(floor(px.y*.9))*.6 + h1(floor(px.y*.45)+91.)*.4;
       float streak = n1(px.x*.004 + row*180.)*.6 + n1(px.x*.02 + row*60.)*.4;
       float grain = mix(.80, 1.20, streak);
-      c *= mix(1., grain, mix(.24, .10, uLight));
-      c += mix(vec3(.10,.34,.78)*mix(.62,.36,uNight), vec3(.15,.14,.125), uLight)*band*grain;
+      c *= mix(1., grain, mix(.24, .20, uLight));
+      c += mix(vec3(.10,.34,.78)*mix(.62,.36,uNight), vec3(.25,.24,.225), uLight)*band*grain;
       c += vec3(.20,.25,.34)*uWarm*exp(-pow(v.y*2.4,2.))*mix(.35,.12,uLight);
       gl_FragColor = vec4(c,1.);
     }`,
@@ -146,7 +148,7 @@ export function createStage(canvas, { reduced = false } = {}) {
       .replace(
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
-         vec3 lamp = mix(mix(vec3(.10,.34,1.0), vec3(.02,.20,1.0), uLight), vec3(.46,.52,.62)*(1.-.75*uLight), vTone);
+         vec3 lamp = mix(mix(vec3(.10,.34,1.0), vec3(.02,.20,1.0), uLight), vec3(.17,.20,.25)*(1.-.75*uLight), vTone);
          float core = 1. - smoothstep(.15,.75,length(vP));
          totalEmissiveRadiance += lamp * vGlow * (.42 + .85*core);`,
       );
@@ -170,7 +172,7 @@ export function createStage(canvas, { reduced = false } = {}) {
         void main(){ vUv2 = position.xy*2.; vG = aGlow; vT = aTone;
           vec4 c = modelViewMatrix * instanceMatrix * vec4(0.,0.,0.,1.); c.z -= .12; c.xy += position.xy*aSize; gl_Position = projectionMatrix*c; }`,
       fragmentShader: `uniform float uLight; varying vec2 vUv2; varying float vG; varying float vT;
-        void main(){ float d = length(vUv2); float a = pow(max(0.,1.-d),2.2); vec3 c = mix(vec3(.35,.60,1.), vec3(.62,.74,.95), vT); gl_FragColor = vec4(c*a*vG*mix(.34,.07,uLight), 1.); }`,
+        void main(){ float d = length(vUv2); float a = pow(max(0.,1.-d),2.2); vec3 c = mix(vec3(.35,.60,1.), vec3(.40,.47,.60), vT); gl_FragColor = vec4(c*a*vG*mix(.34,.07,uLight), 1.); }`,
     }),
     COUNT,
   );
@@ -288,6 +290,7 @@ export function createStage(canvas, { reduced = false } = {}) {
     steel.color.lerpColors(DARK_STEEL, LIGHT_STEEL, light);
     // blade colours are multiplied into the blue steel, so silver and black are divided by it
     const base = steel.color;
+    SILVER.lerpColors(DARK_SILVER, LIGHT_SILVER, light);
     const ag = [SILVER.r / base.r, SILVER.g / base.g, SILVER.b / base.b];
     const jet = [BLACK.r / base.r, BLACK.g / base.g, BLACK.b / base.b];
     const hrs = bus.hours;
@@ -393,8 +396,9 @@ export function createStage(canvas, { reduced = false } = {}) {
         q.setFromEuler(e.set(rx, ry, rz, "ZYX"));
         scl.set(sx * grow, sy * grow, sz * grow);
         blades.setMatrixAt(i, m.compose(pos, q, scl));
+        const bright = calling ? 1 : lerp(1, 2.5, ud * light); // hours nobody covers yet stay clear of the black ones
         const blue = sh * (1 - silver) * (1 - black);
-        for (let c = 0; c < 3; c++) shade.array[i * 3 + c] = blue + ag[c] * silver * (1 - black) + jet[c] * black;
+        for (let c = 0; c < 3; c++) shade.array[i * 3 + c] = blue + ag[c] * bright * silver * (1 - black) + jet[c] * black;
         glow.array[i] = g * grow;
         tone.array[i] = tn;
         size.array[i * 2] = sx * 2.4 + 0.22;

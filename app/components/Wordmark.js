@@ -40,7 +40,7 @@ export default function Wordmark() {
       </svg>
       {liquid && (
         <MetallicPaint
-          key={theme} imageSrc={SHAPE} scale={1} color={theme === "light" ? "#3b6fd4" : "#e9edf2"}
+          key={theme} imageSrc={SHAPE} scale={1} color={theme === "light" ? "#3b6fd4" : "#b7c1ce"}
           density={3} softness={0.12} dispersion={0.12} distortion={0.05} edgeBend={0.7} speed={0.7} mouseTilt={0.4} lightMode={theme === "light"} dpr={1.5}
         />
       )}
