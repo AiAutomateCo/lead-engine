@@ -1,4 +1,4 @@
-// Receives the pilot form: checks the answers, saves the lead to Airtable (Lead Contacts),
+// Receives the pilot form: checks the answers, saves the lead to Airtable (Deals),
 // and always writes it to the Vercel logs too, so a lead is never lost if Airtable fails.
 
 import { airtableConfigured, createLeadFromForm } from "@/lib/airtable";
@@ -40,6 +40,8 @@ export async function POST(request) {
     } catch (err) {
       console.error("AIRTABLE_ERROR", err.message);
     }
+  } else {
+    console.error("AIRTABLE_NOT_CONFIGURED: this deployment can't see AIRTABLE_TOKEN and/or AIRTABLE_BASE_ID");
   }
   return Response.json({ ok: true });
 }
