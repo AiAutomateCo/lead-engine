@@ -16,7 +16,8 @@ Nothing yet. We haven't run an ad or a post.
 
 ## Preferred
 
-Nothing yet.
+- **A headline that says what the picture shows** beat jokes and money lines: "You can't be in two basements at once" and "6:40, no heat. 7:15, no heat. Just one
+  of you." came joint first of six. ([first lines, December 24, 2026](tests/2027-01-first-line-versions.md))
 
 ## Seen
 

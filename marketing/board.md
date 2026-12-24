@@ -7,8 +7,13 @@ The director keeps this current. Newest first. No personal data, spend or result
 - **Two basements**, winter campaign for HVAC shops: still ad, reel and one follow-up email made and reviewed.
   The reel was rebuilt in 3D with natural voices (37 seconds). The still ad keeps the older flat drawing. Nothing is sent or live. Files: `campaigns/2026-12-two-basements/`
 
+- **First test**: which first line gets clicks, "two basements" or "answered the phone with your nose". Both ads and the plan are made.
+  Would run January 11 to 24. Nothing is live. Files: `tests/2027-01-first-line.md`
+
 ## Waiting for the owner
 
+- First test: a yes or no to the two ads and the spend, by January 8. Then set it up in Ads Manager, or connect Meta's ads first
+- The call list (`lib/callList.js`) is in this public repository, and our own rules say it shouldn't be
 - Two basements: a yes or changes on the ad, reel and email. Before any go out: call the demo line once, play the reel with
   sound, and give the name and mailing address for the email
 - Make this GitHub repository private, so plans, budgets and results can be kept here. Check the Vercel plan first: on the free plan,
@@ -21,7 +26,9 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 ## Next
 
-- Ad tracking on `/hvac` and the home page, including which ad each lead came from
+- Test the reel against a plain phone recording of someone calling the demo line. Bring the AI's voice in sooner than 9 seconds
+- A cold night is the time to push Two basements. AHR Expo, the HVAC trade show, is in Chicago January 25 to 27
+- Ad tracking on `/hvac` and the home page, including which ad each lead came from. The first test needs the link tag saved with each sign-up
 - A privacy policy page
 - An optional "you can email me" box on both sign-up forms, so sign-ups can be emailed
 
