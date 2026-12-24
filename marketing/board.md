@@ -11,7 +11,8 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 - Two basements: a yes or changes on the ad, reel and email. Before any go out: call the demo line once, play the reel with
   sound, and give the name and mailing address for the email
-- Make this GitHub repository private, so plans, budgets and results can be kept here
+- Make this GitHub repository private, so plans, budgets and results can be kept here. Check the Vercel plan first: on the free plan,
+  a private repository only deploys commits written by the Vercel account's owner, so Claude's website commits wouldn't go live
 - Meta Pixel ID, so the site can report sign-ups to Meta (without it, ads can't be judged or improved)
 - Connect the accounts in claude.ai, under Settings > Connectors: Resend (bulk email), Gmail (one-to-one email), Airtable (leads), and
   Meta's own ads connection, added as a custom connector at https://mcp.facebook.com/ads. Name it "Meta Ads": the approval rules in
