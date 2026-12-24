@@ -1,12 +1,12 @@
 # Three posts: hands full
 
-Weeks of January 4 and January 11, 2027. Practice run, December 24, 2026: nothing is posted. No paid boost on any of them.
+January 2027. Practice run, December 24, 2026: nothing is posted. No paid boost on any of them.
 
 | When (Chicago time) | Post | Picture or video | Made by |
 | --- | --- | --- | --- |
-| Tuesday January 5, 12:15 PM | 2, the joke list | `five-ways.png` | Done |
 | Saturday January 9, 9:00 AM | 3, the dare | `dare.png` | Done |
 | Wednesday January 13, 7:00 PM | 1, the video without the ask | `reel-post.mp4` | Video producer |
+| Wednesday January 27, 12:15 PM | 2, the joke list | `five-ways.png` | Done |
 
 **Every hour here is a guess.** We've never posted, so we have no numbers of our own. The days are not guesses: the ad test sets them.
 
@@ -14,16 +14,13 @@ Weeks of January 4 and January 11, 2027. Practice run, December 24, 2026: nothin
 
 The [first ad test](../../../tests/2027-01-first-line.md) runs January 11 to 24 and compares two lines. One is "Ever answered the phone with your nose?"
 
-- **The joke list goes first, as far from the test as these two weeks allow.** Its first joke is the nose. Someone who saw it could react differently to that
-  ad and not to the other, which would tilt the result.
+- **The joke list waits until the test is read on January 26.** Its first joke is the nose. Someone who saw it could react differently to that ad and not to
+  the other, which would tilt the result. If the test runs on to February 7, the list waits until February 10.
 - **The dare goes before the test too.** It brings demo calls, and the test notes the daily total. It waits until Saturday because someone has to try the
   demo line first, by January 8.
 - **The video can run during the test.** It has no number, no link, no nose and no basements.
 
-If the joke list reaches more than about 230 people by Sunday January 10, archive it until the test is read on January 26. That's a tenth of the 2,316 people
-each ad needs; the tenth is our rule of thumb. The cleanest choice is to hold the list until after January 26. The director decides.
-
-## Post 2, the joke list: Tuesday January 5, 12:15 PM
+## Post 2, the joke list: Wednesday January 27, 12:15 PM
 
 Why then: lunch in the truck (a guess).
 
@@ -36,7 +33,7 @@ Why then: lunch in the truck (a guess).
 **Alt text:** Six cartoon panels. Both hands in a furnace, five ways to answer. 1, nose: you just hung up. 2, elbow: now it's a video call. 3, helper: "at the
 truck" since ten. 4, homeowner: he's quoting prices now, "$50? Sure." 5, one hand out: there goes the screw. Last panel: or our AI gets it.
 
-**Look at on January 12:** shares first, then comments that name a number. Are the people commenting owners or techs?
+**Look at on February 3:** shares first, then comments that name a number. Are the people commenting owners or techs?
 
 **Likely questions:** "What's the AI?" "Does it sound like a robot?" "Is this an ad?"
 
@@ -90,7 +87,7 @@ without names; our research has none from owners.
 - Three posts can't prove anything. If one is shared far more than the others, make another like it and see if it happens again.
 - Keep the counts out of this repository while it's public.
 - The dare is the only post that asks for something. That's one in three, and our limit is one in four, so the next post must not sell.
-- `reply-desk` needs answers to the questions above before January 5.
+- `reply-desk` needs answers to the questions above before January 9.
 
 ## Changed from `words.md`
 

@@ -18,6 +18,9 @@ Nothing yet. We haven't run an ad or a post.
 
 - **A headline that says what the picture shows** beat jokes and money lines: "You can't be in two basements at once" and "6:40, no heat. 7:15, no heat. Just one
   of you." came joint first of six. ([first lines, December 24, 2026](tests/2027-01-first-line-versions.md))
+- **"Two basements" held its lead.** Against three new furnace lines it tied "Let it ring. Finish the furnace." and narrowly beat "Both hands in a furnace.
+  Guess what's ringing." Not fully blind: the scorekeeper had read about it here. ([hands full, December 24, 2026](tests/2027-02-hands-full.md))
+- **A lost-job warning lost to everything:** "Could be your next job. Or the next shop's." You have to work out what it means, and it sounds like every other ad. Same comparison.
 
 ## Seen
 

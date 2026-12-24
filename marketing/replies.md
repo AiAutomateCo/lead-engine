@@ -21,4 +21,5 @@ No, you keep it. Calls you can't pick up forward to the receptionist. We set it 
 
 Say "I'll find out" and tell the director.
 
+- Is my call recorded? We don't know yet, and people who try the demo line will ask.
 - Does it work with the software I book jobs in, such as Housecall Pro? The site only says it books into your calendar.

@@ -9,13 +9,21 @@ Practice draft, December 24, 2026. Nobody has been called.
 
 Go down the list in order: opener 1, opener 2, opener 1. Don't pick the one that seems to fit. No answer? That shop keeps its opener for next time.
 
+**Always first, then wait for a yes**
+
+> Hi, it's [your name] from AutomateCo. We make an AI that answers the phone for heating shops. Got a minute?
+
+A no here ends the call. Illinois law asks a sales caller to say who they are and why, and to ask if it's OK to go on
+([815 ILCS 413/15](https://codes.findlaw.com/il/chapter-815-business-transactions/il-st-sect-815-413-15/)). We couldn't confirm that calls to businesses are exempt, so we always ask.
+Call on weekdays between 8am and 5pm. Never before 8am or after 9pm.
+
 **Opener 1, hands full**
 
-> Hi, it's [your name] from AutomateCo. I'm calling Chicago-area heating shops. Both hands in a furnace, phone's ringing? Our AI picks up.
+> Both hands in a furnace, phone's ringing? Our AI picks up.
 
 **Opener 2, Google calls**
 
-> Hi, it's [your name] from AutomateCo. I'm calling Chicago-area heating shops. If you pay Google for calls, our AI answers the ones you can't.
+> If you pay Google for calls, our AI answers the ones you can't.
 
 Not the owner? Ask when they're in, and use the same opener then.
 
@@ -39,7 +47,7 @@ One answer, then listen. If they push back again, say goodbye.
 | --- | --- |
 | "I already have someone." | "Good, keep them. Ours only picks up when nobody else can. Call the demo and see if it's any use to you." |
 | "Sounds like a robot." | "Fair. Call it and judge for yourself. If a customer asks, it says it's an AI, and anyone who wants a person gets a call back from you." |
-| "Too expensive." | "It's $450 a month, after two weeks free. No contract, no card. If it doesn't book you jobs, don't keep it." |
+| "Too expensive." | "It's $450 a month, after two weeks free. No contract, no card. If you only want missed calls texted back, that's $250." |
 | "Send me something." | "Sure. Can I text you the demo number? That's all I'll send." |
 
 **If they ask about their Google bill:** "We don't change what Google charges. We just answer the call." Never say or hint that answering lowers the bill or

@@ -12,14 +12,14 @@ Only the big line changes.
 
 B was "That could be your next job. Or someone else's." The new line names who gets the job instead: the shop the caller tries next.
 
-Small text, the same on all three (29 words):
+Small text, the same on all three (31 words):
 
 - **Tag:** For Chicago HVAC shops
 - **Support line:** Our AI answers, books the job and texts you.
-- **Ask:** Call it and pretend your heat's out. (708) 286-5133
+- **Ask:** Call the demo, pretend your heat's out. Nobody's coming. (708) 286-5133
 - **Offer:** Two weeks free. No contract, no card.
 
-Keep the ask right under the support line, so "it" is clearly the AI.
+Keep "demo" and "nobody's coming" by the number, always: a family with no heat could see the ad and call.
 
 ## 2. Ad text and headline
 
@@ -50,7 +50,7 @@ Two weeks free. No contract, no card.
 | 0:00 to 0:03.5 | First frame: phone close up on the floor, lit and shaking. Behind it the owner, both hands in the furnace, power off. One ring, then the voice. | Both hands in a furnace. Guess what's ringing. | Both hands in a furnace. Guess what's ringing. |
 | 0:03.5 to 0:06.5 | He looks at the phone, then goes back to work. The ringing stops and the phone goes still. | Leave it. Our AI picks up. Small label: Example call | Leave it. Our AI picks up. |
 | 0:06.5 to 0:10 | By 0:07 a text lands on the phone: "Our AI booked the job. Furnace tune-up, Thursday 9 AM." He's still working. | You never stood up. Small label: Example call | Job's booked. You never stood up. |
-| 0:10 to 0:15 | End card, held still. | Call our AI. Pretend your heat's out. (708) 286-5133. Smaller: Two weeks free. No contract, no card. | Don't believe me? Call it. Pretend your heat's out. |
+| 0:10 to 0:15 | End card, held still. | Call our AI demo. Pretend your heat's out. (708) 286-5133. Nobody's coming, it's a demo line. Smaller: Two weeks free. No contract, no card. | Don't believe me? Call it. Pretend your heat's out. |
 
 - The text is a plain message box, not a copy of a real phone app.
 - **Cut for the unpaid post:** stop at 0:10, on him still working. No number, no offer.

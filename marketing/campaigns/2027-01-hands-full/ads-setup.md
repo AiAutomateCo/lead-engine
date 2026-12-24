@@ -1,5 +1,5 @@
 # Setting up the two ads by hand
-Practice run, written December 24, 2026. Nothing is set up. Follows the [test plan](../../tests/2027-02-hands-full.md). Use the two lines the scorekeeper picks; not picked yet.
+Practice run, written December 24, 2026. Nothing is set up. Follows the [test plan](../../tests/2027-02-hands-full.md). The two ads: C is `finalist-1`, A is `finalist-2`. B was dropped.
 We had no ad account to look at, so screen names are from memory and may differ. **(?)** marks the ones we're least sure of. If one isn't there, stop and ask.
 
 **Have ready:** the Facebook page, Instagram account and ad account (we don't have these names yet), and both finished pictures, 1080x1350.
@@ -25,11 +25,10 @@ We had no ad account to look at, so screen names are from memory and may differ.
 2. Main text, headline and button: copy section 2 of [words.md](words.md), the same for both. Headline: "Keep working. Our AI gets the phone." Button: **Learn more**.
 3. Website link: the one for that line. Leave the separate "URL parameters" box empty.
 
-| Line on the picture | Link |
+| Ad | Link |
 | --- | --- |
-| **A** Both hands in a furnace. Guess what's ringing. | `https://www.automateco.org/hvac?utm_source=meta&utm_medium=paid&utm_campaign=2027-02-hands-full&utm_content=hands-a` |
-| **B** Could be your next job. Or the next shop's. | the same, ending `hands-b` |
-| **C** Let it ring. Finish the furnace. | the same, ending `hands-c` |
+| `finalist-2`: `ad-a.png`, "Both hands in a furnace. Guess what's ringing." | `https://www.automateco.org/hvac?utm_source=meta&utm_medium=paid&utm_campaign=2027-02-hands-full&utm_content=hands-a` |
+| `finalist-1`: `ad-c.png`, "Let it ring. Finish the furnace." | the same, ending `hands-c` |
 
 4. **Switch off:** every Advantage+ creative change (text, picture, music, added links), multi-advertiser ads, and any call or message add-on (?).
 5. Duplicate the whole ad set. Name it `finalist-2`. Change only the picture and the end of the link.

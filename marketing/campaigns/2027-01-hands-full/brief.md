@@ -20,14 +20,14 @@ fits shops that buy those ads, and its two lines came fourth and last of six.
 ## Words everyone uses
 
 - "Our AI answers in your shop's name, books the job and texts you the details."
-- "Call it and pretend your heat's out. (708) 286-5133"
+- "Call the demo, pretend your heat's out. Nobody's coming. (708) 286-5133" Always say it's a demo by the number: a family with no heat could see it
 - Always say it's AI. Label any call or text we show "Example call".
 
 ## Pieces
 
 1. **Still ad, three versions**, 1080x1350. Phone close up on the floor; behind it the owner, both hands in the furnace, power off. Only the big line changes:
    - A, that's me: **Both hands in a furnace. Guess what's ringing.**
-   - B, what's at stake: **That could be your next job. Or someone else's.**
+   - B, what's at stake: **Could be your next job. Or the next shop's.** (dropped: it came last)
    - C, the relief: **Let it ring. Finish the furnace.**
 2. **Video**, 1080x1920, about 15 seconds, clear with the sound off. Line A and the ringing phone from the first frame. The ringing stops.
    By second 8 a text lands: "Our AI booked the job." He keeps working. Then the ask.
@@ -39,7 +39,8 @@ fits shops that buy those ads, and its two lines came fourth and last of six.
 
 ## How it's judged
 
-- **Before launch:** the scorekeeper compares A, B, C and "You can't be in two basements at once." We expect A to win. Only the best two run.
+- **Before launch:** the scorekeeper compares A, B, C and "You can't be in two basements at once." We expected A to win. Two basements came first by a
+  hair, C and A were too close to call, B last. C and A go on to the [test](../../tests/2027-02-hands-full.md).
 - **Ads:** clicks to our page, out of people who saw the ad. Start after the [January test](../../tests/2027-01-first-line.md) is read, January 26 or February 9.
 - **Calls:** how many owners agree to hear the demo. Demo calls can't be matched to a piece.
 - **We're wrong if** the Two basements line beats all three, or most of the first ten owners say a ringing phone mid-job doesn't bother them.
