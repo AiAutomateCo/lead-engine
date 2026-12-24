@@ -12,6 +12,7 @@ businesses of any size (Census 2023: [with staff](https://www.census.gov/program
 | **Differs** | Only the big line on the picture. Same drawing, text, offer, button, page and demo number |
 | **Versions** | Two: **B** "You can't be in two basements at once." and **C** "Ever answered the phone with your nose?" A third needs 10,791 people. D waits: it only speaks to owners who buy Google's ads, and most people here won't |
 | **Who sees it** | People in heating, cooling and plumbing around Chicago, workers as well as owners, split evenly by Meta's A/B test tool |
+| **Meta goal** | Reach, not clicks or page views: for those, [Meta can show ads beyond the people we pick](https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/advantage-targeting), such as homeowners. Reach may bring fewer clicks than our 1% guess |
 | **Decides** | People who clicked through to our page, out of people who saw the ad (Meta's "unique outbound CTR") |
 | **People needed** | 2,316 for each version, to tell 1% from 2%. The 1% is a guess: we have no numbers yet |
 | **Runs** | Monday January 11 to Sunday January 24. [Meta says](https://www.facebook.com/business/ads/ab-testing-advanced) two weeks to 30 days |
@@ -27,10 +28,24 @@ businesses of any size (Census 2023: [with staff](https://www.census.gov/program
 
 - The owner's yes to the ad and the spend
 - Done: C's picture, `campaigns/2026-12-two-basements/ad-c.png`. It's `ad.html` with only the big line changed
-- Main text that suits both. The old one opens "You're working on one furnace", which helps B. For this test, open with: "You're on a job and a no-heat call
-  comes in. Our AI answers it in your shop's name and books the job." The rest of `ad-text.md` stays
+- Someone calls (708) 286-5133 as if their heat were really out, and hears early that it's a demo and nobody is coming. If they don't, fix that first: the
+  test runs in Chicago's coldest weeks, and a real family could call
 - A tag on each link (`?utm_content=b`) that the form saves with a sign-up. It doesn't yet
-- In Ads Manager: Meta's text changes off, no other ad to the same people, and an estimated audience of 10,000 or more (our rule of thumb). If it's smaller, don't start
+- In Ads Manager: the audience set as a hard limit, not a suggestion. If Meta won't allow that, don't start
+- Also there: Meta's text and picture changes off, feeds only (a square crop cuts the number off), no other ad to the same people, and an estimated audience of
+  10,000 or more (our rule of thumb). If it's smaller, don't start
+
+**Text to paste, the same for both ads**
+
+> You're on a job and a no-heat call comes in. Our AI answers it in your shop's name and books the job.
+>
+> Then it texts you the details. It only picks up when you can't, and you keep your number.
+>
+> Hear it before you decide: call (708) 286-5133 and pretend your heat's out.
+>
+> Two weeks free. No contract, no card.
+
+Headline: Two weeks free for Chicago HVAC shops. Button: Learn more. Link: `https://www.automateco.org/hvac?utm_content=b`, or `=c` for the other ad.
 
 **Demo calls don't count here.** Both versions show one number, so a call can't be matched to a line. Note the daily total only.
 

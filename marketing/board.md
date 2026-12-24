@@ -14,7 +14,8 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 - First test: a yes or no to the two ads and the spend, by January 8. Then set it up in Ads Manager, or connect Meta's ads first
 - The call list (`lib/callList.js`) is in this public repository, and our own rules say it shouldn't be
-- Two basements: a yes or changes on the ad, reel and email. Before any go out: call the demo line once, play the reel with
+- Two basements: a yes or changes on the ad, reel and email. Before any go out: call the demo line as if your heat were
+  really out and check it says early that it's a demo, play the reel with
   sound, and give the name and mailing address for the email
 - Make this GitHub repository private, so plans, budgets and results can be kept here. Check the Vercel plan first: on the free plan,
   a private repository only deploys commits written by the Vercel account's owner, so Claude's website commits wouldn't go live
