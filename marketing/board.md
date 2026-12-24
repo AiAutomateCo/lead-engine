@@ -5,7 +5,7 @@ The director keeps this current. Newest first. No personal data, spend or result
 ## Doing now
 
 - **Two basements**, winter campaign for HVAC shops: still ad, reel and one follow-up email made and reviewed.
-  The reel was rebuilt in 3D with natural voices. Nothing is sent or live. Files: `campaigns/2026-12-two-basements/`
+  The reel was rebuilt in 3D with natural voices (37 seconds). The still ad keeps the older flat drawing. Nothing is sent or live. Files: `campaigns/2026-12-two-basements/`
 
 ## Waiting for the owner
 
