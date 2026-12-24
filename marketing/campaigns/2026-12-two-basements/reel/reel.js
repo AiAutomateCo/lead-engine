@@ -64,7 +64,7 @@ const bind = (unit, name, t) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindT
 const SHOTS = {
   A: { near0: 1 / .56, quad: [[.20624, .85381], [.54066, .85262], [.54653, .4541], [.20679, .45297]] },
   C: { near0: 1 / .56, quad: [[.20233, .88592], [.54402, .88451], [.55007, .47774], [.20282, .47671]] },
-  B: { near0: .45 }, D: { near0: .45, phone: 1 / 1.25, quad: null },
+  B: { near0: .45 }, D: { near0: .45, phone: 1 / 1.172, quad: [[.14075, .35427], [.23822, .35349], [.22921, .22975], [.12969, .23129]] },
   Z: { near0: .066 },
 };
 for (const s of Object.values(SHOTS)) if (s.quad) s.quad = s.quad.map(([x, y]) => [x, 1 - y]);
@@ -146,7 +146,7 @@ function draw(t) {
   } else if (t < T.end) {
     const ai = l && l.who === "ai";
     if (t >= T.flames && t < T.yes) {                                    // he hasn't had to stop working
-      const u = t - T.flames; lit("B", { work: .92, fire: 1.5 * (1 + .14 * flick(t, 1)), moon: .8 }, [.030 - .020 * u, 0, .02 + .022 * u], f); high();
+      const u = t - T.flames; lit("B", { work: 1.05, fire: 1.7 * (1 + .14 * flick(t, 1)), moon: .8 }, [.030 - .020 * u, 0, .02 + .022 * u], f); high();
     } else if (t >= T.cold0 && t < T.cold1) {                            // her furnace, dead
       const u = t - T.cold0, m = [-.022 + .020 * u, 0, .02 + .024 * u]; lit("D", { moon: 1.5, phoneB: .5 }, m, f); callScreen("D", m, t, ai, f); high();
     }

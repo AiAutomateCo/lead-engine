@@ -1,1 +1,1 @@
-window.LAYERS = {"A_fire": 1.2178, "A_moon": 0.2106, "A_near": 2.5, "A_phoneA": 4.8555, "A_work": 0.6655, "C_moon": 1.1996, "C_near": 2.5, "C_phoneB": 4.957, "E_fire": 5.8281, "E_moon": 0.2261, "E_near": 2.5, "E_work": 1.0381};
+window.LAYERS = {"A_fire": 1.2178, "A_moon": 0.2106, "A_near": 2.5, "A_phoneA": 4.8555, "A_work": 0.6655, "B_fire": 1.083, "B_moon": 0.2676, "B_near": 2.5, "B_work": 3.0039, "C_moon": 1.2002, "C_near": 2.5, "C_phoneB": 4.8164, "D_moon": 0.7183, "D_near": 2.5, "D_phoneB": 4.8125};
