@@ -39,7 +39,7 @@ vec4 cubic(vec2 q) {                                   // a sharper enlargement 
 void main() {
   vec2 q = vec2(gl_FragCoord.x / 1080., 1. - gl_FragCoord.y / 1920.); vec3 c;
   if (mode == 0) {                                     // light layers, with near things moving more than far ones
-    vec2 s = q; for (int i = 0; i < 5; i++) { float n = texture(nearMap, s).r * 2.5; s = .5 + (q - vec2(0., drop) - .5 - move.xy * (n - near0)) / (1. + move.z * n); }
+    vec2 s = q; for (int i = 0; i < 5; i++) { float n = skyOn > 0. ? near0 : texture(nearMap, s).r * 2.5; s = .5 + (q - vec2(0., drop) - .5 - move.xy * (n - near0)) / (1. + move.z * n); }
     vec2 e = smoothstep(box.xy - .012, box.xy, s) * smoothstep(box.zw + .012, box.zw, s); s -= shake * e.x * e.y;
     c = lin(a0, s) * w[0] + lin(a1, s) * w[1] + lin(a2, s) * w[2] + lin(a3, s) * w[3] + lin(a4, s) * w[4];
     if (skyOn > 0.) c += sky(q) * (1. - texture(alphaMap, s).r);
