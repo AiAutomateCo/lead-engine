@@ -3,3 +3,5 @@ node_modules
 .env*
 .vercel
 marketing/private
+# remade by voice.py and each campaign's own sound script
+marketing/campaigns/**/*.wav

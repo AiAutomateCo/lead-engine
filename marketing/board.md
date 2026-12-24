@@ -4,10 +4,13 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 ## Doing now
 
-Nothing yet.
+- **Two basements**, winter campaign for HVAC shops: still ad, reel and one follow-up email made and reviewed.
+  Nothing is sent or live. Files: `campaigns/2026-12-two-basements/`
 
 ## Waiting for the owner
 
+- Two basements: a yes or changes on the ad, reel and email. Before any go out: call the demo line once, play the reel with
+  sound, and give the name and mailing address for the email
 - Make this GitHub repository private, so plans, budgets and results can be kept here
 - Meta Pixel ID, so the site can report sign-ups to Meta (without it, ads can't be judged or improved)
 - Connect the accounts: Meta ads, Resend (bulk email), Gmail (one-to-one email), Airtable (leads)
