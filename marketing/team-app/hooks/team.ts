@@ -1,0 +1,105 @@
+// The team and the order of work, the same as marketing/team-map.html. Change both together.
+export type Step = [string[][], string, string]
+export const WHO: Record<string, { n: string; i: string; d: string; o?: string }> = {
+ you:{n:'You',i:'<circle cx="12" cy="8" r="3.7"/><path d="M4.8 20c.6-4 3.3-6.1 7.2-6.1s6.6 2.1 7.2 6.1"/>',
+  d:'You say what you want and give the final yes. You only ever talk to the director.'},
+ dir:{n:'Director',i:'<g transform="translate(-1.5 -1) scale(.27)" stroke-width="8"><path d="M12 94L47 18Q54 3 61 18L86 74A11 11 0 0 1 66 83L59 68L34 68"/><path d="M20 57L31 68L20 79L9 68Z" fill="#10151d" stroke-width="4"/></g>',
+  d:'The one you talk to. Picks the smallest team that can do the job well, hands out the work, looks at everything and sends weak work back.',o:'Finished work, and one question for you'},
+ strategist:{n:'Strategist',i:'<circle cx="12" cy="12" r="9"/><path d="M16 8l-2.4 5.6L8 16l2.4-5.6z" fill="currentColor"/>',
+  d:'Studies the market, the competition and how shop owners really talk. Picks who to target, the offer and the one message.',o:'The brief, and the research behind it'},
+ copywriter:{n:'Copywriter',i:'<path d="M4 20l1.2-4.7L15.7 4.8a1.9 1.9 0 0 1 2.7 0l.8.8a1.9 1.9 0 0 1 0 2.7L8.7 18.8zM13.7 6.8l3.5 3.5"/>',
+  d:'Writes every word a customer reads or hears: ads, video scripts, pages, emails and captions.',o:'Headlines, ad text and scripts'},
+ designer:{n:'Designer',i:'<rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.3" cy="9.3" r="1.6"/><path d="M3.5 17l5.2-4.6 3.6 3.1 3.4-3.9 5 4.6"/>',
+  d:'Makes still ads, carousels and story images, and checks they read at phone size.',o:'Finished images'},
+ video:{n:'Video producer',i:'<rect x="2.5" y="7" width="12.5" height="10" rx="2"/><path d="M15 11l6-3.6v9.2L15 13z" fill="currentColor"/>',
+  d:'Makes reels and video ads start to finish: voice, scenes, sound and captions. Can\'t film people, so writes you a shot list when a real clip is better.',o:'Finished videos'},
+ email:{n:'Email marketer',i:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 7l8.4 6.4L20.4 7"/>',
+  d:'Builds promotions, newsletters and follow-ups. Checks that everyone on the list agreed to get email.',o:'Ready-to-send emails and a send plan'},
+ web:{n:'Web and search',i:'<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M6 6.8h.01M8.4 6.8h.01M13.9 15.7l2 1.8"/><circle cx="12" cy="13.8" r="2.4"/>',
+  d:'Builds landing pages, forms and ad tracking, and helps people find you on Google.',o:'Working pages, tested on phone and desktop'},
+ social:{n:'Social manager',i:'<path d="M4.5 4.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.500H12l-4.500 3.800V16.500h-3A1.500 1.500 0 0 1 3 15V6a1.500 1.500 0 0 1 1.500-1.500z"/><path d="M12 13.700l-2.900-2.800a1.800 1.800 0 0 1 2.900-2.100 1.800 1.800 0 0 1 2.900 2.100z" fill="currentColor"/>',
+  d:'Plans your unpaid Instagram and Facebook posts two weeks at a time, and drafts replies to comments.',o:'A two-week calendar with captions'},
+ ads:{n:'Ads manager',i:'<path d="M3.500 10v4H7l9 4.500v-13L7 10zM7.500 14.200l1.200 5H11l-1-3.700M19 9.300a4.200 4.200 0 0 1 0 5.400"/>',
+  d:'Plans your paid Facebook and Instagram ads: who sees them, the budget, what to test, and what to stop.',o:'An ads plan with every setting'},
+ outreach:{n:'Outreach',i:'<path d="M6.300 3.800l2.800-.3 1.700 4-2 1.700a12 12 0 0 0 6 6l1.700-2 4 1.700-.3 2.800a2 2 0 0 1-2 1.800A16 16 0 0 1 4.500 5.800a2 2 0 0 1 1.800-2z"/>',
+  d:'Writes call scripts, answers to objections, and personal texts and emails to shops. A person makes every call.',o:'Scripts and messages, ready to use'},
+ analyst:{n:'Analyst',i:'<path d="M3.500 20h17"/><rect x="5" y="12" width="3.400" height="5.500" fill="currentColor"/><rect x="10.300" y="8" width="3.400" height="9.500" fill="currentColor"/><rect x="15.600" y="4" width="3.400" height="13.500" fill="currentColor"/>',
+  d:'Follows each lead from the ad to a paying customer, and works out what it cost to get them.',o:'A one-page report, three actions at most'},
+ reviewer:{n:'Reviewer',i:'<circle cx="10.500" cy="10.500" r="6.800"/><path d="M15.600 15.600l5 5M7.600 10.700l2.100 2.100 3.700-4.100"/>',
+  d:'Tries to find what\'s wrong before customers do: facts, law, ad rules and quality. Can\'t change the work, only judge it.',o:'A verdict, with a list of must-fixes'},
+ out:{n:'Customers',i:'<circle cx="9" cy="8.700" r="3.200"/><path d="M3 18.700c.4-3.400 2.700-5.200 6-5.200s5.600 1.800 6 5.200M17.700 13.600c1.900.4 3.100 1.800 3.400 4.100"/><path d="M15.200 6.300a2.700 2.700 0 1 1 .9 4.900"/>',
+  d:'The people your marketing reaches: on Instagram and Facebook, in their inbox, on your website and on the phone.'}
+}
+export const R: string[] = ['strategist','copywriter','designer','video','email','web']
+export const L: string[] = ['reviewer','analyst','outreach','ads','social'];
+const check: Step = [[['dir','reviewer'],['reviewer','dir']],'check it','The reviewer opens the real files and looks for mistakes. The director gets every must-fix sorted before you see it.'];
+const start = (t: string): Step => [[['you','dir']],'your idea',t];
+export const JOBS: Record<string, [string, Step[]]> = {
+ campaign:['Full campaign',[
+  start('You say what you want, in your own words.'),
+  [[['dir','strategist']],'the job','The strategist studies the market, then picks who to target and the one message.'],
+  [[['strategist','copywriter']],'the brief','The copywriter reads the brief and writes the ad, the script, the email and the page.'],
+  [[['copywriter','designer'],['copywriter','video'],['copywriter','email'],['copywriter','web']],'the words','Four people build at the same time: the still ad, the reel, the email and the page.'],
+  [[['designer','dir'],['video','dir'],['email','dir'],['web','dir']],'finished pieces','The director looks at every piece. Weak work goes back with a note.'],
+  check,
+  [[['dir','you']],'finished pieces','You see the real thing, not a description, and get one question to answer.'],
+  [[['you','dir'],['dir','out']],'your yes','Only after your yes does the director send it or post it.']]],
+ reel:['Reel',[
+  start('Something like "make a reel for HVAC shops".'),
+  [[['dir','copywriter']],'the job','The copywriter plans what\'s said and what\'s on screen, beat by beat.'],
+  [[['copywriter','video']],'the script','The video producer records the voice, builds the scenes and times the captions to it.'],
+  [[['video','dir']],'finished video','The director looks through it and sends it back if it\'s weak.'],
+  check,
+  [[['dir','you']],'finished video','You play it with the sound on and say yes, or what to change.'],
+  [[['you','dir'],['dir','out']],'your yes','Only then does it go on Instagram and Facebook.']]],
+ ads:['Paid ads',[
+  start('You say what you want more of, and what you could spend.'),
+  [[['dir','ads'],['dir','web']],'the job','The ads manager plans who sees the ads and the budget. Web and search makes sure each lead shows which ad it came from.'],
+  [[['dir','copywriter']],'the job','The copywriter writes a few ads that are clearly different from each other.'],
+  [[['copywriter','designer'],['copywriter','video']],'the words','The designer makes the still ads while the video producer makes the video ones.'],
+  [[['designer','ads'],['video','ads']],'finished ads','The ads manager puts every image, headline, button and link into one plan.'],
+  [[['ads','dir']],'the ads plan','The director checks the plan and what the money buys.'],
+  check,
+  [[['dir','you']],'ads and budget','You see each ad and the daily budget.'],
+  [[['you','dir'],['dir','out']],'your yes','New campaigns are set up paused. Nothing spends until you say so.'],
+  [[['out','analyst'],['analyst','ads']],'results','The analyst works out the cost per lead. The ads manager says what to keep, stop or change.']]],
+ email:['Email',[
+  start('Something like "remind people who signed up to book a call".'),
+  [[['dir','copywriter']],'the job','The copywriter writes the subject line, the email and one button.'],
+  [[['copywriter','email']],'the words','The email marketer builds it, plans when it goes, and checks that everyone on the list agreed to get email.'],
+  [[['email','dir']],'finished email','The director opens it the way a customer would.'],
+  check,
+  [[['dir','you']],'the email','You see it first, with a plan to send you a test before anyone else.'],
+  [[['you','dir'],['dir','out']],'your yes','Only then does the director send it to the list, through Resend.']]],
+ social:['Social posts',[
+  start('Something like "plan our next two weeks of posts".'),
+  [[['dir','social']],'the job','The social manager plans two weeks of posts. At most one in four tries to sell.'],
+  [[['social','designer'],['social','video']],'what to make','The plan says who makes each picture and each clip.'],
+  [[['designer','social'],['video','social']],'finished visuals','The finished pictures and clips go with their captions.'],
+  [[['social','dir']],'the calendar','The director checks the two weeks as a whole.'],
+  check,
+  [[['dir','you']],'the calendar','You see every post before it goes up.'],
+  [[['you','dir'],['dir','out']],'your yes','Only the posts you said yes to go up.']]],
+ calls:['Calling shops',[
+  start('Something like "I want to call ten HVAC shops this week".'),
+  [[['dir','outreach']],'the job','Outreach writes the call script, answers to "I already have someone", and short personal messages.'],
+  [[['outreach','dir']],'call scripts','The director reads them the way a busy shop owner would hear them.'],
+  check,
+  [[['dir','you']],'call scripts','You get the script and the messages, ready to use with your call list.'],
+  [[['you','out']],'you call','You or someone on your side makes every call and sends every text. AI never cold-calls anyone.']]],
+ page:['Landing page',[
+  start('Something like "I need a page for plumbers".'),
+  [[['dir','copywriter']],'the job','The copywriter writes the page: one promise, one thing to do.'],
+  [[['copywriter','web']],'the words','Web and search builds it, then tests it on a phone and a desktop.'],
+  [[['web','dir']],'finished page','The director opens it at both sizes.'],
+  check,
+  [[['dir','you']],'finished page','You see the page before anyone else can.'],
+  [[['you','dir'],['dir','out']],'your yes','Only then does it go live on automateco.org.']]],
+ results:['Results',[
+  [[['you','dir']],'"is it working?"','You ask how things are going.'],
+  [[['dir','analyst']],'the job','The analyst gets the question and looks for the real numbers.'],
+  [[['out','analyst']],'the numbers','Customers, booked calls and leads count most. Views and likes only help explain them.'],
+  [[['analyst','dir']],'one-page report','What happened, why, how sure we are, and what to do next.'],
+  [[['dir','you']],'the report','You get the plain answer, good or bad.'],
+  [[['dir','strategist'],['dir','ads']],'lessons','What we learned shapes the next campaign and the next ads.']]]
+};
