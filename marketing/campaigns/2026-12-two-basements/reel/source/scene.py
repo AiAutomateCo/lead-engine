@@ -199,12 +199,22 @@ def furnace(x, y, lit, face="#8e949b", group="fire"):
         for q, p in zip(sp.bezier_points, P): q.co = p; q.handle_left_type = q.handle_right_type = "AUTO"
         link(D.objects.new("wire", cu)); cu.materials.append(principled("wm", c, .4))
     # plenum, duct and flue
-    b("plen", (W - .02, DP - .12, .40), (0, .03, 1.53), galv, .003); b("seam", (W + .01, DP - .09, .022), (0, .03, 1.62), galv, .002)
+    b("plen", (W - .04, .44, .40), (0, .12, 1.53), galv, .003); b("seam", (W - .01, .47, .022), (0, .12, 1.62), galv, .002)
     b("trunk", (2.2, .42, .26), (-.55, .10, 1.86), galv, .003)
     for i in range(4): b("tseam", (.022, .445, .285), (-1.5 + i * .55, .10, 1.86), galv, .002)
-    tube("flue", (x + .16, y - .10, 1.32), (x + .16, y - .10, 2.2), .055, galv)
+    tube("flue", (x + .15, y - .235, 1.31), (x + .15, y - .235, 2.2), .052, galv); tube("collar", (x + .15, y - .235, 1.315), (x + .15, y - .235, 1.35), .066, galv)
+    for z in (1.62, 1.98): tube("crimp", (x + .15, y - .235, z), (x + .15, y - .235, z + .022), .0555, galv)
     # the door that's been taken off, leaning on the side
     return b("doorleaf", (.50, .016, .42), (-.62, -.12, .245), steel, .006, (R(-14), 0, R(12)))
+
+def breaker_panel(x, y, z):
+    """The grey steel panel in every Chicago basement: tall, one door, conduit out of the top."""
+    g = worn_paint("panel", "#7b8187", .45, .3, 9); dk = principled("panel_dark", "#24272b", .5, .4)
+    box("panel", (.37, .10, .72), (x, y - .05, z), g, .004); box("cover", (.385, .012, .735), (x, y - .105, z), g, .005); box("door", (.29, .010, .56), (x, y - .114, z - .02), g, .004)
+    box("latch", (.022, .012, .055), (x + .12, y - .121, z - .02), dk, .003)
+    for sx in (-.165, .165):
+        for sz in (-.34, .34): tube("screw", (x + sx, y - .118, z + sz), (x + sx, y - .110, z + sz), .007, dk)
+    for dx in (-.09, .03): tube("conduit", (x + dx, y - .055, z + .36), (x + dx, y - .055, 2.2), .0135, worn_paint("emt", "#a4aab0", .35, .8, 20))
 
 def flame(loc, group, i):
     m = D.materials.get("flame") 
@@ -298,7 +308,7 @@ def build():
     prop("pipe_wrench", loc=(.36, 1.02, .02), rot=(R(90), 0, R(40))); prop("adjustable_wrench", loc=(-.06, .93, .15), rot=(R(78), 0, R(20))); prop("screwdriver", loc=(.04, .90, .15), rot=(R(72), 0, R(60)))
     prop("propane_torch", loc=(.30, .74, 0), rot=(0, 0, R(-50)))
     prop("plastic_crate_01", loc=(BX - 1.02, 2.0, 0), rot=(0, 0, R(12)))
-    prop("cardboard_box_01", loc=(BX - 1.0, 1.3, 0), rot=(0, 0, R(-10)), scale=.95); prop("power_box_01", loc=(-.1, 2.48, 1.42)); prop("power_box_01", loc=(BX - .1, 2.48, 1.42))
+    prop("cardboard_box_01", loc=(BX - 1.0, 1.3, 0), rot=(0, 0, R(-10)), scale=.95); breaker_panel(-.12, 2.5, 1.40); breaker_panel(BX - .12, 2.5, 1.40)
     # ground between and above the basements
     soil = textured("soil", "excavated_soil_wall", .42, "#cdb9a6", 1.7, 1., 1.)
     w, d = ROOM["w"], ROOM["d"]

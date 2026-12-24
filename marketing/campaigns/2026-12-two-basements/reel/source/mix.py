@@ -58,12 +58,12 @@ T["yes"] = t + .02
 t = say("caller", "c", 10, 11, t + .10, "Oh, yes."); t = say("caller", "c", 12, 13, t + .05, "Yes, please.")
 T["text"] = t + .18
 i0 = next(i for i, w in enumerate(W["n"]) if w[2].lower().startswith("that") and w[0] > 7.5)
-t = say("n", "n", i0, i0 + 3, T["text"] + .25, "That was our AI."); T["ding"] = t + .02
-t = say("n", "n", i0 + 4, i0 + 12, t + .30, "It booked the job, and texted you the details.")
+t = say("n", "n", i0, i0 + 4, T["text"] + .25, "That's what our AI does."); T["ding"] = t + .02
+t = say("n", "n", i0 + 5, i0 + 13, t + .30, "It books the job, and texts you the details.")
 T["end"] = t + .22
-t = say("n", "n", i0 + 13, i0 + 16, T["end"] + .12, "Hear it for yourself."); T["dial"] = t + .52                 # after the word "Call", so the tones never cover it
-t = say("n", "n", i0 + 17, i0 + 22, t + .22, "Call, and pretend your heat's out.")
-t = say("n", "n", i0 + 23, i0 + 28, t + .20, "The first two weeks are free.")
+t = say("n", "n", i0 + 14, i0 + 17, T["end"] + .12, "Hear it for yourself."); T["dial"] = t + .52                 # after the word "Call", so the tones never cover it
+t = say("n", "n", i0 + 18, i0 + 23, t + .22, "Call, and pretend your heat's out.")
+t = say("n", "n", i0 + 24, i0 + 29, t + .20, "The first two weeks are free.")
 T["stop"] = round(t + 1.7, 2); n = int(T["stop"] * SR)
 
 # ---- the world around the voices

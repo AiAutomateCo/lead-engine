@@ -26,5 +26,5 @@ for f in range(a, z, step):
         if o.get("flame") is not None:
             k = (d if o["group"] == "fireB" else 1.); g = .85 + .18 * noise(t, o["flame"] + (9 if o["group"] == "fireB" else 0)); o.scale = (.4 + .6 * k, max(.001, g * k), .4 + .6 * k); o.hide_render = k < .02
     L["fireglow"][0].data.energy = L["fireglow"][1] * (1 + .12 * noise(t, 1)); L["fireglowB"][0].data.energy = L["fireglowB"][1] * d * (1 + .12 * noise(t, 4))
-    L["lampB"][0].data.energy = L["lampB"][1] * (1 - S(t, 3.75, 4.45)); on = S(t, 4.75, 4.9); scr.default_value = 3.2 * on
+    L["lampB"][0].data.energy = L["lampB"][1] * (1 - S(t, 3.75, 4.45)); on = S(t, 4.75, 4.9); scr.default_value = 1.1 * on
     s.render.filepath = f"{OUT}/{f:04d}.png"; q = time.time(); bpy.ops.render.render(write_still=True); print("FRAME", f, round(time.time() - q, 1), flush=True)
