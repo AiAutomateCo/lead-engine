@@ -8,6 +8,7 @@ stop and tell the director.
 - Every claim must be in `brand.md`, on the live site, or have a source you link in your notes.
 - No made-up testimonials, reviews, customers, results, statistics or deadlines. No "limited spots" unless it's true.
 - Example calls and businesses are examples: label them ("Example call").
+- AI-made voices and realistic AI pictures: switch on Meta's AI label, in ads and in unpaid posts.
 - Money estimates come from the site's calculator and are always "if" statements, never promises.
 
 ## Approval

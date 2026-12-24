@@ -75,6 +75,8 @@ Why then: the day's jobs are done and the sound can be on (a guess). It works wi
 
 **Alt text:** A furnace tech has both hands in a furnace, power off, while his phone rings on the floor. He leaves it. A text says our AI booked the job. Example call.
 
+**Before posting:** switch on Instagram's and Facebook's AI label. The voice is AI, and Meta requires it.
+
 **Check the video:** it stops on him still working, with no number and no offer, and "Example call" can be read on a phone.
 
 **Look at on January 20:** how many are still watching at 3 seconds and at 7, when the text lands. Then shares, and what owners say they do. Save their words
