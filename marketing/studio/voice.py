@@ -55,9 +55,11 @@ def plain(text):
 
 def line_times(path, spoken, length):
     """Listens back to the take and finds where each line starts and ends."""
+    import numpy as np
     from faster_whisper import WhisperModel
 
-    parts, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(str(path), word_timestamps=True)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    parts, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(np.frombuffer(raw, np.float32), word_timestamps=True)
     heard = [(token, w.start, w.end) for part in parts for w in part.words for token in plain(w.word)]
     script = [(token, i) for i, line in enumerate(spoken) for token in plain(line)]
     found = [[] for _ in spoken]
@@ -65,8 +67,13 @@ def line_times(path, spoken, length):
     for a, b, n in match.get_matching_blocks():
         for k in range(n):
             found[script[a + k][1]].append(heard[b + k])
-    missing = [t for t, i in script if t not in {h[0] for h in heard}]
-    times = [(f[0][1], f[-1][2]) if f else None for f in found]
+    numbers = "oh zero one two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty sixty seventy eighty ninety hundred".split()
+    missing = [t for t, i in script if t not in {h[0] for h in heard} and t not in numbers]
+    starts = [f[0][1] for f in found if f] + [length]
+    times = []
+    for f in found:  # a line runs to the last word heard before the next line, because numbers come back as digits
+        later = min((s for s in starts if f and s > f[0][1]), default=length)
+        times.append((f[0][1], max(h[2] for h in heard if f[0][1] <= h[1] < later)) if f else None)
     for i, time in enumerate(times):  # a line that wasn't recognised sits between its neighbours
         if not time:
             before = times[i - 1][1] if i else 0.0
