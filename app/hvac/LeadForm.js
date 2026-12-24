@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { adTag } from "../ad-tag";
 
 export default function LeadForm() {
   const [status, setStatus] = useState("idle"); // idle | sending | done | error
@@ -11,6 +12,7 @@ export default function LeadForm() {
     setError("");
     const data = Object.fromEntries(new FormData(e.currentTarget));
     data.consent = data.consent === "on";
+    data.ad = adTag();
     if (!data.consent) {
       setError("Please check the box so we can call you.");
       return;

@@ -21,6 +21,7 @@ export async function POST(request) {
     email: clean(body.email),
     afterHours: clean(body.afterHours),
     missedCalls: clean(body.missedCalls),
+    ad: clean(body.ad).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40), // which ad they came from, if any
     consent: body.consent === true,
     receivedAt: new Date().toISOString(),
   };
