@@ -14,9 +14,9 @@ The director keeps this current. Newest first. No personal data, spend or result
 - Make this GitHub repository private, so plans, budgets and results can be kept here. Check the Vercel plan first: on the free plan,
   a private repository only deploys commits written by the Vercel account's owner, so Claude's website commits wouldn't go live
 - Meta Pixel ID, so the site can report sign-ups to Meta (without it, ads can't be judged or improved)
-- Connect the accounts in claude.ai, under Settings > Connectors: Resend (bulk email), Gmail (one-to-one email), Airtable (leads), and
-  Meta's own ads connection, added as a custom connector at https://mcp.facebook.com/ads. Name it "Meta Ads": the approval rules in
-  `.claude/settings.json` go by that name
+- Resend has no sending domain yet: add automateco.org in Resend and put the records it shows into the domain's DNS settings
+- Connect Meta's own ads connection in claude.ai, under Settings > Connectors, as a custom connector at https://mcp.facebook.com/ads.
+  Name it "Meta Ads": the approval rules in `.claude/settings.json` go by that name
 - A mailing address for marketing emails
 
 ## Next
@@ -27,7 +27,7 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 ## Done
 
-Nothing yet.
+- Resend, Gmail and Airtable connected, and the approval rules checked against their tools
 
 ## What we've learned
 
