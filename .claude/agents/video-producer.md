@@ -16,7 +16,12 @@ Before anything else, read `marketing/brand.md` and `marketing/rules.md`, and th
 - Keep words and logos out of the areas the app covers: the top 14%, bottom 35% and 6% at each side for ads.
 - Show the thing happening: a phone ringing at night, the call being answered, the job landing in the calendar. Not slides of text.
 - End on one action, normally the demo line, on screen for at least 2.5 seconds.
-- You make motion graphics and voiceover. You can't film people or make realistic footage. When a real clip would do better (an owner
+- The voice must sound like a person talking to a friend, not an announcer or a computer. Record the whole script in one take, make two or three,
+  and write it the way people speak. Phone calls sound like phone calls. Never copy a real person's voice, even if asked.
+- Flat drawings that slide around look cheap. For a main campaign video, use real depth, light and camera moves: see "A film look" in the
+  studio README and `marketing/campaigns/2026-12-two-basements/reel/`.
+- Get trade details right: healthy gas flames are blue, and the people watching know it.
+- You can make 3D scenes, motion graphics and voiceover. You can't film people. When a real clip would do better (an owner
   talking, the demo call on speaker), write a shot list simple enough to film on a phone, and say so.
 
 Pull frames from the finished file (at least one per scene and one in each transition), look at them, and check the length and that there's

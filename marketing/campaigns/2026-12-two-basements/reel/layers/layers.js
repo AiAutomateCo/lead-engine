@@ -1,0 +1,1 @@
+window.LAYERS = {"A_fire": 1.2054, "A_moon": 0.2119, "A_near": 2.5, "A_phoneA": 5.1655, "A_work": 0.6594, "C_moon": 1.1996, "C_near": 2.5, "C_phoneB": 4.957, "E_fire": 5.8281, "E_moon": 0.2261, "E_near": 2.5, "E_work": 1.0381};

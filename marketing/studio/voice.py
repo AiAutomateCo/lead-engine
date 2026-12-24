@@ -1,85 +1,122 @@
-"""Makes a voiceover from a text file, one spoken line per row.
+"""Makes a natural voiceover from a text file, one spoken line per row.
 
-    python3 marketing/studio/voice.py lines.txt --out voice.wav [--voice am_michael] [--speed 1.0]
+    python3 marketing/studio/voice.py lines.txt --out voice.wav [--voice warm] [--take 1]
 
 Writes voice.wav, and voice.js beside it with each line's start and end time for the captions.
-"[pause 0.8]" on its own row adds silence. "spoken words | shown words" lets the caption differ from what's
-said, for phone numbers: "seven oh eight, two eight six... | (708) 286-5133".
+"spoken words | shown words" lets the caption differ from what's said, for phone numbers:
+"seven oh eight, two eight six... | (708) 286-5133". A blank row makes a longer pause.
 
-The voice is Kokoro-82M (Apache 2.0 licence, fine for ads). It runs on this computer; the first run downloads
-about 340 MB. Voices to try: am_michael, am_fenrir, am_puck (male), af_heart, af_bella (female).
+The whole script is read in one take, so it flows the way a person talks. Every --take is a different reading, and
+sometimes a slightly different voice: make two or three and keep the best. Allow about ten minutes for each minute of speech.
+
+--voice is one of the names in VOICES below, or your own description of the speaker in plain English. Describe an age,
+a place, a mood and a way of talking. Never name or describe a real person: we don't copy anyone's voice.
+
+The voice is Qwen3-TTS (Apache 2.0 licence, fine for ads). It runs on this computer; the first run downloads about 6 GB.
 """
 
 import argparse
+import difflib
 import json
 import pathlib
 import re
 import subprocess
 import sys
-import urllib.request
 import venv
 
 CACHE = pathlib.Path.home() / ".cache" / "automateco-voice"
-FILES = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
-GAP = 0.22  # quiet between lines, in seconds
+NEEDS = ["qwen-tts==0.1.1", "torch==2.9.1", "torchaudio==2.9.1", "soundfile", "faster-whisper"]
+VOICES = {
+    "warm": "A man in his sixties with a deep, warm, slightly gravelly voice. American, Midwestern. Unhurried and relaxed, with a dry "
+            "sense of humor, like telling a friend a story late at night. Natural pauses, conversational, close to the microphone. Not an announcer.",
+    "trade": "A man in his late forties, a Chicago tradesman with a low, slightly rough voice. Plain spoken, wry and confident. Talks the way "
+             "a real person talks to a friend, relaxed, with a hint of a smile. Not an announcer.",
+    "desk": "A friendly woman in her thirties answering the phone at a small business. American. Calm, warm and helpful, natural and quick, not salesy.",
+    "caller": "A woman in her forties calling from a freezing house at night. American. Tired, cold and a little worried, speaking naturally on the phone.",
+}
 
 
 def set_up():
     """Installs the voice into its own folder once, then carries on there."""
     python = CACHE / "env" / "bin" / "python"
     if pathlib.Path(sys.prefix) != CACHE / "env":
-        if not (CACHE / "ready").exists():
-            print("Setting up the voice. This happens once.", flush=True)
+        if not (CACHE / "ready-qwen").exists():
+            print("Setting up the voice. This happens once and takes a few minutes.", flush=True)
             venv.create(CACHE / "env", with_pip=True, clear=True)
-            subprocess.run([python, "-m", "pip", "install", "-q", "--disable-pip-version-check", "kokoro-onnx==0.6.1", "soundfile"], check=True)
-            for name in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
-                urllib.request.urlretrieve(FILES + name, CACHE / name)
-            (CACHE / "ready").touch()
+            pip = [python, "-m", "pip", "install", "-q", "--disable-pip-version-check"]
+            subprocess.run([*pip, "--extra-index-url", "https://download.pytorch.org/whl/cpu", *NEEDS], check=True)
+            (CACHE / "ready-qwen").touch()
         sys.exit(subprocess.run([python, __file__, *sys.argv[1:]]).returncode)
+
+
+def plain(text):
+    return re.sub(r"[^a-z0-9' ]", " ", text.lower().replace("’", "'")).split()
+
+
+def line_times(path, spoken, length):
+    """Listens back to the take and finds where each line starts and ends."""
+    from faster_whisper import WhisperModel
+
+    parts, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(str(path), word_timestamps=True)
+    heard = [(token, w.start, w.end) for part in parts for w in part.words for token in plain(w.word)]
+    script = [(token, i) for i, line in enumerate(spoken) for token in plain(line)]
+    found = [[] for _ in spoken]
+    match = difflib.SequenceMatcher(None, [t for t, _ in script], [t for t, _, _ in heard], autojunk=False)
+    for a, b, n in match.get_matching_blocks():
+        for k in range(n):
+            found[script[a + k][1]].append(heard[b + k])
+    missing = [t for t, i in script if t not in {h[0] for h in heard}]
+    times = [(f[0][1], f[-1][2]) if f else None for f in found]
+    for i, time in enumerate(times):  # a line that wasn't recognised sits between its neighbours
+        if not time:
+            before = times[i - 1][1] if i else 0.0
+            times[i] = (before, next((t[0] for t in times[i + 1:] if t), length))
+    return times, missing, " ".join(h[0] for h in heard)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("lines", type=pathlib.Path)
     p.add_argument("--out", type=pathlib.Path, required=True)
-    p.add_argument("--voice", default="am_michael")
-    p.add_argument("--speed", type=float, default=1.0)
+    p.add_argument("--voice", default="warm")
+    p.add_argument("--take", type=int, default=1)
     a = p.parse_args()
     set_up()
 
-    import numpy as np
     import soundfile as sf
-    from kokoro_onnx import Kokoro
+    import torch
+    from qwen_tts import Qwen3TTSModel
 
-    kokoro = Kokoro(str(CACHE / "kokoro-v1.0.onnx"), str(CACHE / "voices-v1.0.bin"))
-    sound, timing, rate, at = [], [], 24000, 0.0
-
-    def add(samples):
-        nonlocal at
-        sound.append(samples)
-        at += len(samples) / rate
-
+    said, shown, script = [], [], ""
     for row in a.lines.read_text().splitlines():
         row = row.strip()
-        if not row or row.startswith("#"):
+        if row.startswith("#"):
             continue
-        if pause := re.fullmatch(r"\[pause ([\d.]+)\]", row):
-            add(np.zeros(int(float(pause[1]) * rate), dtype=np.float32))
+        if not row:
+            script = script.rstrip() + "\n\n" if script else ""
             continue
-        said, _, shown = (part.strip() for part in row.partition("|"))
-        samples, rate = kokoro.create(said, voice=a.voice, speed=a.speed, lang="en-us")
-        start = at
-        add(samples.astype(np.float32))
-        timing.append({"text": shown or said, "start": round(start, 3), "end": round(at, 3)})
-        add(np.zeros(int(GAP * rate), dtype=np.float32))
-
-    if not timing:
+        words, _, caption = (part.strip() for part in row.partition("|"))
+        said.append(words)
+        shown.append(caption or words)
+        script += words + " "
+    if not said:
         sys.exit(f"No lines to say in {a.lines}")
+
+    torch.manual_seed(a.take)
+    model = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.float32)
+    limit = int(12.5 * (len(script) / 9 + 4))  # stops a take that never finishes
+    sound, rate = model.generate_voice_design(text=script.strip(), language="English", instruct=VOICES.get(a.voice, a.voice), max_new_tokens=limit)
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    sf.write(a.out, np.concatenate(sound), rate)
+    sf.write(a.out, sound[0], rate)
+
+    times, missing, heard = line_times(a.out, said, len(sound[0]) / rate)
+    timing = [{"text": text, "start": round(float(s), 3), "end": round(float(e), 3)} for text, (s, e) in zip(shown, times)]
     a.out.with_suffix(".js").write_text(f"window.VOICE = {json.dumps(timing, indent=1)};\n")
     for i, line in enumerate(timing):
         print(f"{i}  {line['start']:5.1f}-{line['end']:5.1f}s  {line['text']}")
+    print(f"Heard: {heard}")
+    if missing:
+        print(f"Check by ear, not heard clearly: {', '.join(missing)}")
 
 
 main()

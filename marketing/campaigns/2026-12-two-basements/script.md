@@ -1,25 +1,30 @@
 # Two basements: reel script
 
-24.9 seconds, 1080x1920. Voice: Kokoro `am_michael`, speed 1.05. The words are in `lines.txt`; exact times are in `voice.js`.
+LENGTH seconds, 1080x1920, 24 frames a second. One 3D set, built for this ad: two houses on a snowy night, cut away to the basement.
 
-| Time | Voice | On screen |
+| Time | What you hear | What you see |
 | --- | --- | --- |
-| 0.0 | You can't be in two basements at once. | Snowy Chicago night, two houses cut away to the basement. The line is the headline from the first frame. |
-| 2.3 | You're working on one furnace. | Camera drops into the left basement. The owner works, his phone on the toolbox behind him. |
-| 4.2 | Across town, another one just quit. | Camera crosses town, past the van. The other furnace sputters, dies and ices over. The customer's phone lights up. |
-| 6.9 | Your phone rings. | A blue line runs over the roofs to the owner's phone. It rings (sound). |
-| 8.3 | You can't get to it. | Closer. It keeps ringing; he keeps working. Second ring. |
-| 10.6 | Our AI picks up in your shop's name. | The call goes up into the sky to the AutomateCo mark. "Example call · 9:14 PM", then three short messages. |
-| 13.7 | It books the job, and texts you the details. | The job slides into the open 10:30 PM slot, then a silver line drops to the owner's phone: "Job booked". |
-| 17.0 | Hear it yourself. | Camera pulls back to both houses. Logo. |
-| 18.5 | Call, and pretend your heat's out. | (708) 286-5133, then "Two weeks free". |
-| 20.5 | Seven oh eight, two eight six, fifty-one thirty-three. | Each part of the number turns blue as it's said. Held to the end. |
+| 0.0 | Narrator: You can't be in two basements at once. | Both houses in the snow. The line is the headline from the first frame |
+| 1.7 | So while you're fixing this furnace… | The camera flies down into the warm basement: tools out, burners lit |
+| 4.7 | that one just quit. | It slides through the wall into the other basement. The furnace sputters and dies, the light goes, a phone lights up |
+| 6.9 | And now your phone's ringing. | Close on his phone, buzzing on the stool |
+| 9.0 | *Phone call.* AI: Thanks for calling Maple Heating. What's going on? | Her phone in the cold. The call connects. "Example call" stays on screen for the whole call |
+| 13.3 | Caller: Hi, um… our furnace just quit. It's freezing in here. | Her phone, with the dead furnace behind it |
+| 18.5 | AI: Oh no. I can have someone there tonight, at 10:30. | Back in the warm basement. The job goes on; nobody touches the phone |
+| 21.5 | Caller: Oh, yes. Yes, please. | Her phone |
+| 24.1 | Narrator: That was our AI. It booked the job, and texted you the details. | His phone lights up: "Job booked. No heat, furnace quit. Tonight, 10:30 PM" |
+| 28.6 | Hear it for yourself. Call, and pretend your heat's out. The first two weeks are free. | Both houses again. Her windows come back on. The number, dialled digit by digit, then "First two weeks free" |
 
-Blue is the customer, silver is AutomateCo. The call, address and times are made up and labelled "Example call" the whole time they show.
+The call, the shop, the (312) 555 number and the times are made up, and labelled "Example call".
 
-**Sound:** our own, made with ffmpeg in `make-audio.sh`: phone bell, wind, the furnace stopping, three soft ticks. No music.
+**Voices:** made on our own computer with Qwen3-TTS (Apache 2.0, fine for ads) from written descriptions of the speaker. They're original voices.
+They don't copy a real person, and we never should. The narrator is one continuous take, a Midwestern man in his sixties.
+**Sound:** all made by us in `reel/source/sfx.py`: ringtone, buzz, furnace, wind, keypad tones, a quiet chord. No licensed music.
+**Pictures:** the set is ours. Props and surfaces are from Poly Haven (CC0, free for ads).
 
-**Remake it** (from this folder): `bash make-audio.sh`, then
-`node ../../studio/render.mjs reel.html --out reel.mp4 --audio mix.wav`
+## Change it
 
-The picture in `reel.html` is a copy of `houses.svg`. If the still's drawing changes, the reel doesn't change by itself.
+- Words on screen, phone screens, colours: `reel.html` and `reel/reel.js`, then render from the top of the repository:
+  `node marketing/studio/render.mjs marketing/campaigns/2026-12-two-basements/reel.html --out reel.mp4 --fps 24 --audio reel/mix.wav`
+- What's said, or the sounds: `reel/source/`, in this order: `voices.py`, `words.py`, `mix.py`. It writes `mix.wav` and `timeline.js`; the picture follows the new times
+- The set, lights or camera: `reel/source/README.md`
