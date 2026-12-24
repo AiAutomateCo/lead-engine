@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Starter for a reel. Copy it into the campaign folder beside voice.wav and voice.js.
+     Each scene lasts as long as its voice lines. Inside a scene, animation time 0 is when that scene starts. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="/marketing/studio/brand.css">
+<style>
+  .safe { display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+  h1 { font-size: 132px; }
+  .in { animation: in .45s cubic-bezier(.2, .8, .2, 1) both; }
+  .late { animation-delay: .5s; }
+  @keyframes in { from { opacity: 0; transform: translateY(60px); } }
+  .number { font: 760 88px/1 Display; white-space: nowrap; }
+  .logo { height: 60px; align-self: flex-start; }
+  [data-captions] { position: absolute; left: 6%; right: 6%; bottom: 37%; font-size: 52px; font-weight: 650; text-align: center; text-wrap: balance; }
+</style>
+<section class="scene" data-lines="0-1"><div class="safe"><h1 class="in">9:14 PM. The furnace just quit.</h1></div></section>
+<section class="scene" data-lines="2" data-hold="2.5"><div class="safe">
+  <h1 class="in">Hear it answer.</h1><p class="number in late">(708) 286-5133</p>
+  <img class="logo in late" src="/marketing/studio/logo.svg" alt="">
+</div></section>
+<p data-captions></p>
+<script src="voice.js"></script>
+<script src="/marketing/studio/studio.js"></script>
