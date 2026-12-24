@@ -1,7 +1,7 @@
 """Cuts the takes, adds the sounds and writes the finished soundtrack plus timeline.js for the picture."""
 import numpy as np, json, subprocess, sys, wave
 import sfx; from sfx import SR, filt, fade, room, norm
-NARR = sys.argv[1] if len(sys.argv) > 1 else "takes/narr_warm_12"; OUT = sys.argv[2] if len(sys.argv) > 2 else ".."
+NARR = sys.argv[1] if len(sys.argv) > 1 else "takes/n2_warm_12"; OUT = sys.argv[2] if len(sys.argv) > 2 else ".."
 def load(p, tempo=1.):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", p + ".wav", "-af", f"atempo={tempo}", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
     return np.frombuffer(r, np.float32).astype(np.float64)
@@ -18,13 +18,26 @@ def edge(x, t, limit, way):
         if run >= 7: return max(0., t - way * .04)
         t += way * hop
     return quiet(x, limit, .12, .12) if 0 < limit < len(x) / SR else limit
+def tighten(y, ts, quiet_level, most=.30):
+    """Shortens long pauses inside a line, so the reel keeps moving. The rhythm of the words stays as spoken."""
+    hop = int(.01 * SR); q = [np.abs(y[i:i + hop]).max() < quiet_level for i in range(0, len(y), hop)] + [False]; out = []; at = 0; i = 0; moved = [0.] * len(ts)
+    while i < len(q):
+        j = i
+        while q[j]: j += 1
+        if (j - i) * .01 > most:
+            a, b = int((i * .01 + most / 2) * SR), int((j * .01 - most / 2) * SR); out.append(fade(y[at:a], .004, .012)); at = b
+            for n, t in enumerate(ts):
+                if t * SR > a: moved[n] += (b - a) / SR
+        i = j + 1
+    return np.concatenate(out + [fade(y[at:], .012, .004)]), [t - m for t, m in zip(ts, moved)]
 def clip(k, first, last, shown=None):
     """Words first..last of a take, with clean edges. Returns sound and word times from 0."""
     w = W[k][first:last + 1]; x = SRC[k]; before = W[k][first - 1][1] if first else 0.; after = W[k][last + 1][0] if last + 1 < len(W[k]) else len(x) / SR
     s = edge(x, w[0][0] + .08, max(0., before - .05), -1); e = edge(x, max(w[-1][1], w[-1][0] + .2) - .05, min(len(x) / SR, after + .05), 1)
     names = shown.split() if shown else [t for _, _, t in w]; ts = [max(0, a - s) for a, _, _ in w]
     if len(names) != len(w): ts = list(np.interp(np.linspace(0, len(w) - 1, len(names)), range(len(w)), ts))
-    return fade(x[int(s * SR):int(e * SR)], .006, .05), list(zip(ts, names)), e - s
+    y, ts = tighten(x[int(s * SR):int(e * SR)], ts, np.abs(x).max() * .03)
+    return fade(y, .006, .05), list(zip(ts, names)), len(y) / SR
 mix = np.zeros(int(40 * SR)); lines = []; duck = np.zeros_like(mix); env = {}
 def put(x, at, gain=1., pan=None):
     i = int(at * SR); mix[i:i + len(x)] += x * gain
@@ -44,12 +57,12 @@ def say(who, k, first, last, at, text=None, speed=1.):
 
 T = {}
 T["dolly"] = 1.70                                     # when the camera starts to move
-say("n", "n", 0, 7, .30, "You can't be in two basements at once.")
-say("n", "n", 8, 13, 2.72, "So while you're fixing this furnace…")
-say("n", "n", 14, 17, 4.72, "that one just quit.")
+t = say("n", "n", 0, 7, .30, "You can't be in two basements at once.")
+t = say("n", "n", 8, 13, max(2.60, t + .06), "So while you're fixing this furnace…")
+say("n", "n", 14, 17, max(4.72, t + .10), "that one just quit.")
 T["ring"] = 6.92
-say("n", "n", 18, 22, 7.46, "And now your phone's ringing.")
-T["call"] = 9.05; T["pickup"] = t = 9.95
+t = say("n", "n", 18, 22, 7.40, "And now your phone's ringing.")
+T["call"] = max(9.05, round(t + .08, 2)); T["pickup"] = t = T["call"] + .9
 t = say("ai", "a", 0, 7, t + .12, "Thanks for calling Maple Heating. What's going on?")
 t = say("caller", "c", 0, 1, t + .12, "Hi, um…"); T["cold0"] = t - .05; t = say("caller", "c", 2, 5, t - .02, "our furnace just quit."); T["cold1"] = t + .05; t = say("caller", "c", 6, 9, t + .10, "It's freezing in here.")
 T["flames"] = t + .05
