@@ -15,11 +15,9 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 ## Waiting for the owner
 
-- The most you'd pay for one lead. Without it, the budget watcher can't tell whether an ad is losing money
+- The most you'd pay for one lead. Not decided yet; look again once the first test has run. Without it, the budget watcher can't tell whether an ad is losing money
 - A Google Business Profile link, if there is one, so customers have somewhere to leave a review
-- Call the demo line, (708) 286-5133, as if your heat were out: does it say early that it's a demo? Every ad, post and call script waits on this
-- Two things people will ask that we can't answer: is the call recorded, and does it work with Housecall Pro or other booking software?
-- A yes to save which ad each sign-up came from. It's a small change to the website form, needed before the first test on January 11
+- The demo line works (the owner, December 24). Still to confirm: does it say early in the call that it's a demo? Every ad, post and call script waits on this
 - First test: a yes or no to the two ads and the spend, by January 8. Then set it up in Ads Manager, or connect Meta's ads first
 - The call list (`lib/callList.js`) is in this public repository, and our own rules say it shouldn't be
 - Two basements: a yes or changes on the ad, reel and email. Before any go out: play the reel with sound, and give the name and mailing address for the email
@@ -33,6 +31,7 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 ## Next
 
+- Before the first shop that uses Housecall Pro signs up: find out its plan, and try booking a test job through Housecall Pro's connection. It needs their Max plan
 - Test the reel against a plain phone recording of someone calling the demo line. Bring the AI's voice in sooner than 9 seconds
 - A cold night is the time to push Two basements. AHR Expo, the HVAC trade show, is in Chicago January 25 to 27
 - Ad tracking on `/hvac` and the home page
@@ -43,6 +42,7 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 ## Done
 
+- Both sign-up forms save which ad a person came from, as "ad: ..." in the Angle note. Live since December 24, with the owner's yes. Calendly bookings don't carry it
 - First practice run of all eighteen specialists. It caught a money check that let one losing ad hide behind the others, and it's fixed
 - Reply desk, budget watcher and review collector added, with a daily spend check and rules for asking for reviews
 - Research team and numbers team added, with a playbook and a calculator that says when a winner is real

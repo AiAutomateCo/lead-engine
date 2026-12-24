@@ -17,9 +17,19 @@ It doesn't guess. It only uses your prices, your hours and your open slots. If i
 **Do I have to change my number?**
 No, you keep it. Calls you can't pick up forward to the receptionist. We set it up on your number in one 15-minute call.
 
+**Is the call recorded?**
+No, calls aren't recorded. The shop owner gets a written summary of each one.
+
+**Does it work with Housecall Pro?**
+Not yet, but we can look at connecting it when we set you up. It depends on your plan: Housecall Pro only lets outside tools connect directly on Max.
+Which plan are you on?
+
+*For us:* never say it works today, and don't promise it before we know the plan. Housecall Pro's own help page says
+[the connection is "available only to Pros on a MAX plan"](https://help.housecallpro.com/en/articles/8505035-api-overview). We haven't built one yet, and couldn't confirm it can
+book a job into their schedule. Checked December 24, 2026.
+
 ## Don't answer these yet
 
 Say "I'll find out" and tell the director.
 
-- Is my call recorded? We don't know yet, and people who try the demo line will ask.
-- Does it work with the software I book jobs in, such as Housecall Pro? The site only says it books into your calendar.
+- Does it work with other job software, such as ServiceTitan or Jobber? The site only says it books into your calendar.

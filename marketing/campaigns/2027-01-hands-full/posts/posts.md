@@ -58,8 +58,8 @@ doesn't, or it falls apart, hold the post until after January 26.
 **Look at on January 16:** demo calls per day, against the days before. A call can't be matched to a post, so this is a hint. Then read every "here's how I
 tripped it up": that's a free list of things to fix.
 
-**Likely questions:** "Is my call recorded?" "What does it cost?" "What if a real customer needs a person?" "I broke it, now what?" We don't have the
-recording answer in `brand.md`; get it before posting. Never share a caller's recording without their written yes.
+**Likely questions:** "Is my call recorded?" "What does it cost?" "What if a real customer needs a person?" "I broke it, now what?" The answers
+are in `replies.md`. Never share a caller's recording without their written yes.
 
 ## Post 1, the video: Wednesday January 13, 7:00 PM
 

@@ -21,6 +21,11 @@ your heat's out." Use it wherever a call to action fits.
 
 To reach us: (773) 319-4029 or (773) 931-8079. Booking and sign-up: https://www.automateco.org/#book
 
+**Calls aren't recorded.** The shop gets a written summary. (The owner, December 24, 2026)
+
+**Housecall Pro** (software many HVAC shops book jobs in): not connected today. The owner plans to connect it for a shop when setting them up. What to say is in
+`replies.md`.
+
 ## Who we sell to
 
 1. **Chicago HVAC shops** (first focus, landing page: https://www.automateco.org/hvac). The owner is often on a job. Calls come in at

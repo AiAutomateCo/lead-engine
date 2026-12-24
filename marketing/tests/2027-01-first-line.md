@@ -30,7 +30,7 @@ businesses of any size (Census 2023: [with staff](https://www.census.gov/program
 - Done: C's picture, `campaigns/2026-12-two-basements/ad-c.png`. It's `ad.html` with only the big line changed
 - Someone calls (708) 286-5133 as if their heat were really out, and hears early that it's a demo and nobody is coming. If they don't, fix that first: the
   test runs in Chicago's coldest weeks, and a real family could call
-- A tag on each link (`?utm_content=b`) that the form saves with a sign-up. It doesn't yet
+- A tag on each link (`?utm_content=b`) that the form saves with a sign-up. Live since December 24, 2026. Before the start, check that a real tagged sign-up shows "ad: b" in Airtable
 - In Ads Manager: the audience set as a hard limit, not a suggestion. If Meta won't allow that, don't start
 - Also there: Meta's text and picture changes off, feeds only (a square crop cuts the number off), no other ad to the same people, and an estimated audience of
   10,000 or more (our rule of thumb). If it's smaller, don't start
