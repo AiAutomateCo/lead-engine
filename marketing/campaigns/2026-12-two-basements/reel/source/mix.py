@@ -10,10 +10,18 @@ SRC = dict(n=load(NARR), a=load("takes/ai_31"), c=load("takes/caller_41"))
 def quiet(x, t, lo, hi):
     """The quietest moment near t, so cuts never clip a word."""
     a, b = int(max(0, t - lo) * SR), int((t + hi) * SR); e = np.convolve(x[a:b] ** 2, np.ones(480) / 480, "same"); return (a + int(e[240:-240].argmin()) + 240) / SR if b - a > 1000 else t
+def edge(x, t, limit, way):
+    """Walks from inside a word to where the voice really starts or stops. Word times alone can be a quarter second off."""
+    loud = np.abs(x).max() * .012; hop = .01; run = 0
+    while (t - limit) * way < 0:
+        i = int(t * SR); run = run + 1 if np.abs(x[max(0, i):i + int(hop * SR)]).max(initial=0) < loud else 0
+        if run >= 7: return max(0., t - way * .04)
+        t += way * hop
+    return quiet(x, limit, .12, .12) if 0 < limit < len(x) / SR else limit
 def clip(k, first, last, shown=None):
     """Words first..last of a take, with clean edges. Returns sound and word times from 0."""
-    w = W[k][first:last + 1]; x = SRC[k]; s = 0. if first == 0 else quiet(x, w[0][0], .16, .04)
-    nxt = W[k][last + 1][0] if last + 1 < len(W[k]) else len(x) / SR; e = quiet(x, max(w[-1][1], w[-1][0] + .25), .02, max(.06, min(.5, nxt - w[-1][1] + .03))) if nxt < len(x) / SR else len(x) / SR
+    w = W[k][first:last + 1]; x = SRC[k]; before = W[k][first - 1][1] if first else 0.; after = W[k][last + 1][0] if last + 1 < len(W[k]) else len(x) / SR
+    s = edge(x, w[0][0] + .08, max(0., before - .05), -1); e = edge(x, max(w[-1][1], w[-1][0] + .2) - .05, min(len(x) / SR, after + .05), 1)
     names = shown.split() if shown else [t for _, _, t in w]; ts = [max(0, a - s) for a, _, _ in w]
     if len(names) != len(w): ts = list(np.interp(np.linspace(0, len(w) - 1, len(names)), range(len(w)), ts))
     return fade(x[int(s * SR):int(e * SR)], .006, .05), list(zip(ts, names)), e - s
@@ -40,7 +48,7 @@ say("n", "n", 0, 7, .30, "You can't be in two basements at once.")
 say("n", "n", 8, 13, 2.72, "So while you're fixing this furnace…")
 say("n", "n", 14, 17, 4.72, "that one just quit.")
 T["ring"] = 6.92
-say("n", "n", 18, 22, 7.30, "And now your phone's ringing.")
+say("n", "n", 18, 22, 7.46, "And now your phone's ringing.")
 T["call"] = 9.05; T["pickup"] = t = 9.95
 t = say("ai", "a", 0, 7, t + .12, "Thanks for calling Maple Heating. What's going on?")
 t = say("caller", "c", 0, 1, t + .12, "Hi, um…"); T["cold0"] = t - .05; t = say("caller", "c", 2, 5, t - .02, "our furnace just quit."); T["cold1"] = t + .05; t = say("caller", "c", 6, 9, t + .10, "It's freezing in here.")
@@ -53,7 +61,7 @@ i0 = next(i for i, w in enumerate(W["n"]) if w[2].lower().startswith("that") and
 t = say("n", "n", i0, i0 + 3, T["text"] + .25, "That was our AI."); T["ding"] = t + .02
 t = say("n", "n", i0 + 4, i0 + 12, t + .30, "It booked the job, and texted you the details.")
 T["end"] = t + .22
-t = say("n", "n", i0 + 13, i0 + 16, T["end"] + .12, "Hear it for yourself."); T["dial"] = t + .10
+t = say("n", "n", i0 + 13, i0 + 16, T["end"] + .12, "Hear it for yourself."); T["dial"] = t + .52                 # after the word "Call", so the tones never cover it
 t = say("n", "n", i0 + 17, i0 + 22, t + .22, "Call, and pretend your heat's out.")
 t = say("n", "n", i0 + 23, i0 + 28, t + .20, "The first two weeks are free.")
 T["stop"] = round(t + 1.7, 2); n = int(T["stop"] * SR)
@@ -65,13 +73,13 @@ wind = sfx.wind(40); fire = sfx.furnace(40); D = T["dolly"]
 bed(wind, 0, D + 1.0, .55, .15, .9); bed(fire, D + .1, D + 3.4, .55, .8, .9); put(sfx.whoosh(1.2), D - .1, .55); put(sfx.whoosh(1.5), D + 2.25, .42)
 put(room(sfx.die()), D + 3.30, .62); bed(wind, D + 3.3, T["ring"], .42, .9, .05)
 bed(fire, T["ring"], T["call"], .42, .03, .03)
-for at in (T["ring"] + .03, T["ring"] + 1.28): put(room(sfx.buzz(.55), .25, .2), at, .33)
-put(room(sfx.ringtone(), .3, .22), T["ring"] + .05, .42)
+for at in (T["ring"] + .03, T["ring"] + 1.28): put(room(sfx.buzz(.55), .25, .2), at, .24)
+put(room(sfx.ringtone(), .3, .22), T["ring"] + .05, .27)
 bed(wind, T["call"], T["flames"], .5, .03, .03); put(sfx.ringback(.62), T["call"] + .08, .34)
 bed(fire, T["flames"], T["yes"], .55, .03, .03); bed(wind, T["yes"], T["text"], .5, .03, .03)
 bed(fire, T["text"], T["stop"], .38, .03, 1.2); put(room(sfx.buzz(.22), .2, .15), T["ding"], .24); put(room(sfx.message(), .3, .25), T["ding"] + .02, .42)
 digits = "7082865133"; T["keys"] = [round(T["dial"] + .15 + i * .165 + (.12 if i > 2 else 0) + (.12 if i > 5 else 0), 3) for i in range(10)]
-for d, at in zip(digits, T["keys"]): put(sfx.key(d), at, .16)
+for d, at in zip(digits, T["keys"]): put(sfx.key(d), at, .085)
 pad = np.concatenate([sfx.pad(T["text"] - .3, (45, 52, 57, 60)), sfx.pad(41 - T["text"], (41, 53, 57, 60, 64))]); bed(pad, .2, T["ring"], .5, 1.5, .6); bed(pad[int(T["text"] * SR):], T["text"], T["stop"], .85, .8, 1.6)
 mix = mix[:n]; mix = np.tanh(mix / np.abs(mix).max() * 1.25) / np.tanh(1.25) * .89
 with wave.open(f"{OUT}/mix.wav", "wb") as f:

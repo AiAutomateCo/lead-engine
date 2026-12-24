@@ -46,7 +46,7 @@ void main() {
     c = agx(c);
   } else { vec2 s = zoomAt + (q - zoomAt) / zoom; vec4 t = cubic(s); c = mix(agx(sky(q)), t.rgb, t.a); }
   vec2 v = (q - .5) * vec2(.9, 1.); c *= 1. - vig * smoothstep(.12, .62, dot(v, v) * 1.7);
-  float g = hash(vec3(gl_FragCoord.xy, frame)) + hash(vec3(gl_FragCoord.yx + 7., frame + 3.)) - 1.; c += g * .020 * (1. - .6 * dot(c, vec3(.333)));
+  float g = hash(vec3(gl_FragCoord.xy, frame)) + hash(vec3(gl_FragCoord.yx + 7., frame + 3.)) - 1.; c += g * .011 * (1. - .6 * dot(c, vec3(.333)));
   o = vec4(c * tint, 1.);
 }`;
 const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };

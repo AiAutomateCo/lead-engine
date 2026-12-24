@@ -5,7 +5,7 @@ The director keeps this current. Newest first. No personal data, spend or result
 ## Doing now
 
 - **Two basements**, winter campaign for HVAC shops: still ad, reel and one follow-up email made and reviewed.
-  Nothing is sent or live. Files: `campaigns/2026-12-two-basements/`
+  The reel was rebuilt in 3D with natural voices. Nothing is sent or live. Files: `campaigns/2026-12-two-basements/`
 
 ## Waiting for the owner
 
@@ -28,6 +28,11 @@ The director keeps this current. Newest first. No personal data, spend or result
 ## Done
 
 - Resend, Gmail and Airtable connected, and the approval rules checked against their tools
+
+## What the owner likes
+
+- Voices that sound like a person talking. The first reel "sounds too AI"
+- Animation with real depth and light, not flat drawings that slide around
 
 ## What we've learned
 

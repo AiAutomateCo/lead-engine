@@ -1,9 +1,10 @@
 // Turns an HTML file into a finished PNG or MP4.
 //
 //   node marketing/studio/render.mjs <file.html> --out ad.png  [--size 1080x1350]
-//   node marketing/studio/render.mjs <file.html> --out reel.mp4 [--size 1080x1920] [--audio voice.wav] [--fps 30] [--guides]
+//   node marketing/studio/render.mjs <file.html> --out reel.mp4 [--size 1080x1920] [--audio voice.wav] [--fps 30] [--crf 18] [--guides]
 //
 // Links starting with / in the HTML point at the top of this repository.
+// --crf sets the file size of a video: a higher number is a smaller file.
 // --guides draws the areas the app covers on a Reels ad, for checking only.
 
 import { spawn } from "node:child_process";
@@ -75,7 +76,7 @@ if (!video) {
   const ffmpeg = spawn("ffmpeg", [
     "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "-",
     ...(audio ? ["-i", audio, "-af", "loudnorm=I=-16:TP=-1.5,apad", "-c:a", "aac", "-b:a", "192k", "-ar", "48000"] : []),
-    "-t", String(frames / fps), "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+    "-t", String(frames / fps), "-c:v", "libx264", "-preset", "medium", "-crf", opt("crf", "18"), "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out,
   ], { stdio: ["pipe", "inherit", "inherit"] });
   const done = new Promise((ok, no) => {

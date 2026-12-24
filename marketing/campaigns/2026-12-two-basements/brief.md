@@ -19,7 +19,8 @@
 
 1. **Still ad**, 1080x1350: `ad.html`, `ad.png`. Picture carries the headline: two houses on a snowy night, cut away to the basement.
    The owner is busy in one; the furnace is out in the other and the phone is ringing.
-2. **Reel**, 1080x1920, 18 to 25 seconds: `reel.html`, `reel.mp4`, `script.md`. Same two houses, same words.
+2. **Reel**, 1080x1920, about 34 seconds: `reel.html`, `reel.mp4`, `script.md`. Same story, now as a 3D film with natural voices
+   and a labelled example call, after the owner found the first version too computer-made.
 3. **One email** to people who sent the sign-up form but haven't booked the setup call: `emails/`.
    One job: pick a time for the 15-minute call at https://www.automateco.org/#book
 4. **Ad text** for Meta: `ad-text.md`.
