@@ -27,6 +27,7 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 ## Done
 
+- Research team and numbers team added, with a playbook and a calculator that says when a winner is real
 - Resend, Gmail and Airtable connected, and the approval rules checked against their tools
 
 ## What the owner likes
@@ -36,4 +37,4 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 ## What we've learned
 
-Only things that results have shown. The analyst adds to this.
+It's in `playbook.md`, marked by how sure we are.

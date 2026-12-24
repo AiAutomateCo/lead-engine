@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Marketing team map</title>
-<meta name="claude:search" content="An interactive map of AutomateCo's marketing team: the director in the middle, eleven specialists around them, the owner above and customers below. Pick a job such as a campaign, reel, email or landing page and watch the work move from one specialist to the next, step by step, or tap a specialist to see who they work with. Black page with metallic blue and silver. Also: agent org chart, workflow diagram.">
+<meta name="claude:search" content="An interactive map of AutomateCo's marketing team: the director in the middle, the research and numbers teams on one side and the makers on the other, the owner above and customers below. Pick a job such as a campaign, a test of what works, a reel or an email and watch the work move from one specialist to the next, step by step, or tap a specialist to see who they work with. Black page with metallic blue and silver. Also: agent org chart, workflow diagram.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Zalando+Sans+Expanded:wght@600;700&display=swap">
-<!-- The team comes from .claude/agents/ and the order of work from CLAUDE.md. When either changes, change WHO and JOBS below. -->
+<!-- The team and the order of work are in team.json beside this page. They come from .claude/agents/ and CLAUDE.md: when either changes, change team.json. -->
 <style>
 :root{color-scheme:dark;--bg:#000;--ink:#f3f5f8;--soft:#b9c2cf;--line:#2a313c;--blue:#7eabff;--deep:#0a2f92;--silver:#a5afbc}
 *{box-sizing:border-box;min-width:0}
@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #jobs [aria-pressed=true]{background:linear-gradient(150deg,#3f7dff,#1746c0);border-color:#7eabff;color:#fff}
 
 #work{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:32px}@media(max-width:900px){#work{padding-bottom:0}}
-#map{position:sticky;top:12px;height:660px}
+#map{position:sticky;top:12px;height:750px}
 #map svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .lines path{fill:none;stroke-linecap:round}
 .rest{stroke:#a5afbc;stroke-opacity:.17;stroke-width:1.5}
@@ -37,6 +37,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .back{stroke:#7d8898;stroke-opacity:.6;stroke-width:6}
 @keyframes go{to{stroke-dashoffset:-21.1}}
 
+.cap{position:absolute;transform:translate(-50%,-50%);font-weight:600;font-size:14px;color:var(--blue);white-space:nowrap;text-shadow:0 0 6px #000}
 .who{position:absolute;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%}
 .who i{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;
  background:linear-gradient(150deg,#39424f,#141a23 55%,#232b37);box-shadow:inset 0 0 0 1.5px #7d8898,inset 0 9px 14px -8px #dfe6ef99,0 10px 22px #000a;color:#dfe5ec;transition:background .3s,color .3s,box-shadow .3s}
@@ -79,7 +80,8 @@ ol{list-style:none;margin:0;padding:0}
 #one .row{display:flex;flex-wrap:wrap;gap:8px}
 [hidden]{display:none!important}
 
-.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:26px}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:14px}
+.group{font-size:22px;color:var(--blue);margin-top:34px}
 .team article{display:grid;grid-template-columns:56px 1fr;gap:0 16px;padding:22px 0;border-top:1px solid var(--line);align-content:start}
 .team i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;grid-row:span 3;color:#dfe5ec;background:linear-gradient(150deg,#39424f,#141a23 55%,#232b37);box-shadow:inset 0 0 0 1.5px #7d8898,inset 0 8px 12px -8px #dfe6ef99}
 .team p{color:var(--soft);margin-top:6px}
@@ -92,7 +94,7 @@ ol{list-style:none;margin:0;padding:0}
 
 @media(max-width:1000px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){
- #work{display:block}#map{position:relative;top:0;height:600px}
+ #work{display:block}#map{position:relative;top:0;height:720px}
  #side{position:sticky;bottom:0;z-index:2;margin:10px calc(-1*max(16px,4vw)) 0;padding:12px max(16px,4vw) 8px;background:#070b13;border-top:1px solid #3d4653;border-radius:20px 20px 0 0;max-height:52vh;overflow-y:auto}
  #side header{margin-bottom:10px}
  #steps{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
@@ -100,7 +102,7 @@ ol{list-style:none;margin:0;padding:0}
  #steps button:not([aria-current]){background:#121925}#steps button{align-content:start}
 }
 @media(max-width:620px){
- #map{height:548px}
+ #map{height:690px}
  #jobs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px}#jobs button{flex:none}
  .team,#rules>div{grid-template-columns:minmax(0,1fr)}
 }
@@ -130,7 +132,7 @@ ol{list-style:none;margin:0;padding:0}
 
 <section class="band">
   <h2>What each one does</h2>
-  <div class="team" id="team"></div>
+  <div id="team"></div>
 </section>
 
 <section id="rules" class="band"><div>
@@ -151,126 +153,31 @@ ol{list-style:none;margin:0;padding:0}
 </div></section>
 
 <script>
-{
-const WHO = {
- you:{n:'You',i:'<circle cx="12" cy="8" r="3.7"/><path d="M4.8 20c.6-4 3.3-6.1 7.2-6.1s6.6 2.1 7.2 6.1"/>',
-  d:'You say what you want and give the final yes. You only ever talk to the director.'},
- dir:{n:'Director',i:'<g transform="translate(-1.5 -1) scale(.27)" stroke-width="8"><path d="M12 94L47 18Q54 3 61 18L86 74A11 11 0 0 1 66 83L59 68L34 68"/><path d="M20 57L31 68L20 79L9 68Z" fill="#10151d" stroke-width="4"/></g>',
-  d:'The one you talk to. Picks the smallest team that can do the job well, hands out the work, looks at everything and sends weak work back.',o:'Finished work, and one question for you'},
- strategist:{n:'Strategist',i:'<circle cx="12" cy="12" r="9"/><path d="M16 8l-2.4 5.6L8 16l2.4-5.6z" fill="currentColor"/>',
-  d:'Studies the market, the competition and how shop owners really talk. Picks who to target, the offer and the one message.',o:'The brief, and the research behind it'},
- copywriter:{n:'Copywriter',i:'<path d="M4 20l1.2-4.7L15.7 4.8a1.9 1.9 0 0 1 2.7 0l.8.8a1.9 1.9 0 0 1 0 2.7L8.7 18.8zM13.7 6.8l3.5 3.5"/>',
-  d:'Writes every word a customer reads or hears: ads, video scripts, pages, emails and captions.',o:'Headlines, ad text and scripts'},
- designer:{n:'Designer',i:'<rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.3" cy="9.3" r="1.6"/><path d="M3.5 17l5.2-4.6 3.6 3.1 3.4-3.9 5 4.6"/>',
-  d:'Makes still ads, carousels and story images, and checks they read at phone size.',o:'Finished images'},
- video:{n:'Video producer',i:'<rect x="2.5" y="7" width="12.5" height="10" rx="2"/><path d="M15 11l6-3.6v9.2L15 13z" fill="currentColor"/>',
-  d:'Makes reels and video ads start to finish: voice, scenes, sound and captions. Can\'t film people, so writes you a shot list when a real clip is better.',o:'Finished videos'},
- email:{n:'Email marketer',i:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 7l8.4 6.4L20.4 7"/>',
-  d:'Builds promotions, newsletters and follow-ups. Checks that everyone on the list agreed to get email.',o:'Ready-to-send emails and a send plan'},
- web:{n:'Web and search',i:'<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M6 6.8h.01M8.4 6.8h.01M13.9 15.7l2 1.8"/><circle cx="12" cy="13.8" r="2.4"/>',
-  d:'Builds landing pages, forms and ad tracking, and helps people find you on Google.',o:'Working pages, tested on phone and desktop'},
- social:{n:'Social manager',i:'<path d="M4.5 4.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.500H12l-4.500 3.800V16.500h-3A1.500 1.500 0 0 1 3 15V6a1.500 1.500 0 0 1 1.500-1.500z"/><path d="M12 13.700l-2.900-2.800a1.800 1.800 0 0 1 2.900-2.100 1.800 1.800 0 0 1 2.900 2.100z" fill="currentColor"/>',
-  d:'Plans your unpaid Instagram and Facebook posts two weeks at a time, and drafts replies to comments.',o:'A two-week calendar with captions'},
- ads:{n:'Ads manager',i:'<path d="M3.500 10v4H7l9 4.500v-13L7 10zM7.500 14.200l1.200 5H11l-1-3.700M19 9.300a4.200 4.200 0 0 1 0 5.400"/>',
-  d:'Plans your paid Facebook and Instagram ads: who sees them, the budget, what to test, and what to stop.',o:'An ads plan with every setting'},
- outreach:{n:'Outreach',i:'<path d="M6.300 3.800l2.800-.3 1.700 4-2 1.700a12 12 0 0 0 6 6l1.700-2 4 1.700-.3 2.800a2 2 0 0 1-2 1.800A16 16 0 0 1 4.500 5.800a2 2 0 0 1 1.800-2z"/>',
-  d:'Writes call scripts, answers to objections, and personal texts and emails to shops. A person makes every call.',o:'Scripts and messages, ready to use'},
- analyst:{n:'Analyst',i:'<path d="M3.500 20h17"/><rect x="5" y="12" width="3.400" height="5.500" fill="currentColor"/><rect x="10.300" y="8" width="3.400" height="9.500" fill="currentColor"/><rect x="15.600" y="4" width="3.400" height="13.500" fill="currentColor"/>',
-  d:'Follows each lead from the ad to a paying customer, and works out what it cost to get them.',o:'A one-page report, three actions at most'},
- reviewer:{n:'Reviewer',i:'<circle cx="10.500" cy="10.500" r="6.800"/><path d="M15.600 15.600l5 5M7.600 10.700l2.100 2.100 3.700-4.100"/>',
-  d:'Tries to find what\'s wrong before customers do: facts, law, ad rules and quality. Can\'t change the work, only judge it.',o:'A verdict, with a list of must-fixes'},
- out:{n:'Customers',i:'<circle cx="9" cy="8.700" r="3.200"/><path d="M3 18.700c.4-3.400 2.700-5.200 6-5.200s5.600 1.800 6 5.200M17.700 13.600c1.900.4 3.100 1.800 3.400 4.100"/><path d="M15.200 6.300a2.700 2.700 0 1 1 .9 4.900"/>',
-  d:'The people your marketing reaches: on Instagram and Facebook, in their inbox, on your website and on the phone.'}
-};
-const R = ['strategist','copywriter','designer','video','email','web'], L = ['reviewer','analyst','outreach','ads','social'];
-const check = [[['dir','reviewer'],['reviewer','dir']],'check it','The reviewer opens the real files and looks for mistakes. The director gets every must-fix sorted before you see it.'];
-const start = t => [[['you','dir']],'your idea',t];
-const JOBS = {
- campaign:['Full campaign',[
-  start('You say what you want, in your own words.'),
-  [[['dir','strategist']],'the job','The strategist studies the market, then picks who to target and the one message.'],
-  [[['strategist','copywriter']],'the brief','The copywriter reads the brief and writes the ad, the script, the email and the page.'],
-  [[['copywriter','designer'],['copywriter','video'],['copywriter','email'],['copywriter','web']],'the words','Four people build at the same time: the still ad, the reel, the email and the page.'],
-  [[['designer','dir'],['video','dir'],['email','dir'],['web','dir']],'finished pieces','The director looks at every piece. Weak work goes back with a note.'],
-  check,
-  [[['dir','you']],'finished pieces','You see the real thing, not a description, and get one question to answer.'],
-  [[['you','dir'],['dir','out']],'your yes','Only after your yes does the director send it or post it.']]],
- reel:['Reel',[
-  start('Something like "make a reel for HVAC shops".'),
-  [[['dir','copywriter']],'the job','The copywriter plans what\'s said and what\'s on screen, beat by beat.'],
-  [[['copywriter','video']],'the script','The video producer records the voice, builds the scenes and times the captions to it.'],
-  [[['video','dir']],'finished video','The director looks through it and sends it back if it\'s weak.'],
-  check,
-  [[['dir','you']],'finished video','You play it with the sound on and say yes, or what to change.'],
-  [[['you','dir'],['dir','out']],'your yes','Only then does it go on Instagram and Facebook.']]],
- ads:['Paid ads',[
-  start('You say what you want more of, and what you could spend.'),
-  [[['dir','ads'],['dir','web']],'the job','The ads manager plans who sees the ads and the budget. Web and search makes sure each lead shows which ad it came from.'],
-  [[['dir','copywriter']],'the job','The copywriter writes a few ads that are clearly different from each other.'],
-  [[['copywriter','designer'],['copywriter','video']],'the words','The designer makes the still ads while the video producer makes the video ones.'],
-  [[['designer','ads'],['video','ads']],'finished ads','The ads manager puts every image, headline, button and link into one plan.'],
-  [[['ads','dir']],'the ads plan','The director checks the plan and what the money buys.'],
-  check,
-  [[['dir','you']],'ads and budget','You see each ad and the daily budget.'],
-  [[['you','dir'],['dir','out']],'your yes','New campaigns are set up paused. Nothing spends until you say so.'],
-  [[['out','analyst'],['analyst','ads']],'results','The analyst works out the cost per lead. The ads manager says what to keep, stop or change.']]],
- email:['Email',[
-  start('Something like "remind people who signed up to book a call".'),
-  [[['dir','copywriter']],'the job','The copywriter writes the subject line, the email and one button.'],
-  [[['copywriter','email']],'the words','The email marketer builds it, plans when it goes, and checks that everyone on the list agreed to get email.'],
-  [[['email','dir']],'finished email','The director opens it the way a customer would.'],
-  check,
-  [[['dir','you']],'the email','You see it first, with a plan to send you a test before anyone else.'],
-  [[['you','dir'],['dir','out']],'your yes','Only then does the director send it to the list, through Resend.']]],
- social:['Social posts',[
-  start('Something like "plan our next two weeks of posts".'),
-  [[['dir','social']],'the job','The social manager plans two weeks of posts. At most one in four tries to sell.'],
-  [[['social','designer'],['social','video']],'what to make','The plan says who makes each picture and each clip.'],
-  [[['designer','social'],['video','social']],'finished visuals','The finished pictures and clips go with their captions.'],
-  [[['social','dir']],'the calendar','The director checks the two weeks as a whole.'],
-  check,
-  [[['dir','you']],'the calendar','You see every post before it goes up.'],
-  [[['you','dir'],['dir','out']],'your yes','Only the posts you said yes to go up.']]],
- calls:['Calling shops',[
-  start('Something like "I want to call ten HVAC shops this week".'),
-  [[['dir','outreach']],'the job','Outreach writes the call script, answers to "I already have someone", and short personal messages.'],
-  [[['outreach','dir']],'call scripts','The director reads them the way a busy shop owner would hear them.'],
-  check,
-  [[['dir','you']],'call scripts','You get the script and the messages, ready to use with your call list.'],
-  [[['you','out']],'you call','You or someone on your side makes every call and sends every text. AI never cold-calls anyone.']]],
- page:['Landing page',[
-  start('Something like "I need a page for plumbers".'),
-  [[['dir','copywriter']],'the job','The copywriter writes the page: one promise, one thing to do.'],
-  [[['copywriter','web']],'the words','Web and search builds it, then tests it on a phone and a desktop.'],
-  [[['web','dir']],'finished page','The director opens it at both sizes.'],
-  check,
-  [[['dir','you']],'finished page','You see the page before anyone else can.'],
-  [[['you','dir'],['dir','out']],'your yes','Only then does it go live on automateco.org.']]],
- results:['Results',[
-  [[['you','dir']],'"is it working?"','You ask how things are going.'],
-  [[['dir','analyst']],'the job','The analyst gets the question and looks for the real numbers.'],
-  [[['out','analyst']],'the numbers','Customers, booked calls and leads count most. Views and likes only help explain them.'],
-  [[['analyst','dir']],'one-page report','What happened, why, how sure we are, and what to do next.'],
-  [[['dir','you']],'the report','You get the plain answer, good or bad.'],
-  [[['dir','strategist'],['dir','ads']],'lessons','What we learned shapes the next campaign and the next ads.']]]
-};
+(async () => {
+const {left: LEFT, right: RIGHT, who: WHO, jobs: JOBS} = await fetch('team.json').then(r => r.json());
 const $ = id => document.getElementById(id), map = $('map'), svg = map.querySelector('svg'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${WHO[k].i}</svg>`, list = a => a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
 const uniq = a => [...new Set(a)];
 let job = 'campaign', at = 0, playing = !still, timer = 0, sel = '', P = {}, C;
 
 for (const k in WHO) map.insertAdjacentHTML('beforeend', `<button class="who ${k}" data-k="${k}"><i>${icon(k)}</i><b>${WHO[k].n}</b></button>`);
+for (const c of [...LEFT, ...RIGHT]) if (c[0] === '#') map.insertAdjacentHTML('beforeend', `<span class="cap" data-c="${c}">${c.slice(1)}</span>`);
 $('jobs').innerHTML = Object.entries(JOBS).map(([k, j]) => `<button data-j="${k}">${j[0]}</button>`).join('');
-$('team').innerHTML = ['dir', ...R, 'social', 'ads', 'outreach', 'analyst', 'reviewer'].map(k => `<article><i>${icon(k)}</i><h3>${WHO[k].n}</h3><p>${WHO[k].d}</p><p class="out">Hands over: ${WHO[k].o[0].toLowerCase() + WHO[k].o.slice(1)}</p></article>`).join('');
+const card = k => `<article><i>${icon(k)}</i><h3>${WHO[k].n}</h3><p>${WHO[k].d}</p><p class="out">Hands over: ${WHO[k].o[0].toLowerCase() + WHO[k].o.slice(1)}</p></article>`, teams = [['In charge', ['dir', 'reviewer']]];
+for (const k of [...LEFT, ...RIGHT]) k[0] === '#' ? teams.push([k.slice(1), []]) : k !== 'reviewer' && teams.at(-1)[1].push(k);
+$('team').innerHTML = teams.map(([n, a]) => `<h3 class="group">${n}</h3><div class="team">${a.map(card).join('')}</div>`).join('');
 
 function place() {
-  const W = map.clientWidth, H = map.clientHeight, small = W < 600, r = small ? 26 : 32, side = small ? W / 2 - 46 : Math.min(W / 2 - r - 116, 300);
+  const W = map.clientWidth, H = map.clientHeight, small = W < 600, r = small ? 24 : 30, side = small ? W / 2 - 46 : Math.min(W / 2 - r - 116, 300);
   C = {x: W / 2, y: H / 2}; P = {};
   P.dir = {...C, r: small ? 46 : 60}; P.you = {x: C.x, y: small ? 48 : 54, r: small ? 29 : 36}; P.out = {x: C.x, y: H - (small ? 62 : 70), r: small ? 29 : 36};
-  for (const [a, s] of [[R, 1], [L, -1]]) a.forEach((k, i) => {
-    const v = a.length > 1 ? i / (a.length - 1) * 2 - 1 : 0, y = C.y + v * (H / 2 - (small ? 58 : 66)) - (small ? 10 : 0);
-    P[k] = {x: C.x + s * side * (small ? 1 : .74 + .26 * Math.cos(v * 1.45)), y, r, s};
-  });
+  for (const [a, s] of [[RIGHT, 1], [LEFT, -1]]) {
+    const size = k => k[0] === '#' ? .42 : 1, unit = (H - (small ? 14 : 8)) / a.reduce((n, k) => n + size(k), 0); let y = small ? 2 : 4;
+    for (const k of a) {
+      const h = size(k) * unit, mid = y + h / 2 - (small && k[0] !== '#' ? 9 : 0), v = (mid - C.y) / (H / 2), x = C.x + s * side * (small ? 1 : .74 + .26 * Math.cos(v * 1.45)); y += h;
+      if (k[0] === '#') { const c = map.querySelector(`[data-c="${k}"]`); c.style.left = x + 'px'; c.style.top = mid + (small ? 4 : 6) + 'px'; } else P[k] = {x, y: mid, r, s};
+    }
+  }
   for (const el of map.querySelectorAll('.who')) {
     const k = el.dataset.k, p = P[k];
     el.style.cssText = `left:${p.x}px;top:${p.y}px;--d:${p.r * 2}px`;
@@ -298,7 +205,7 @@ function curve(f, t) {
 // Puts the label on a moving line, at the spot that covers the least of the people and their names.
 function tagAt(lines, text) {
   const T = $('tag'), W = map.clientWidth, o = map.getBoundingClientRect(); T.textContent = text;
-  const w = T.offsetWidth / 2, h = T.offsetHeight / 2, boxes = [...map.querySelectorAll('.who i,.who b')].map(e => e.getBoundingClientRect());
+  const w = T.offsetWidth / 2, h = T.offsetHeight / 2, boxes = [...map.querySelectorAll('.who i,.who b,.cap')].map(e => e.getBoundingClientRect());
   let best = {cost: 1e9};
   for (const l of lines) for (let u = .14; u < .9; u += .04) {
     const p = l.at(u);
@@ -369,7 +276,7 @@ addEventListener('hashchange', fromHash);
 show(true); fromHash();
 const sizes = new ResizeObserver(place); sizes.observe(map);
 document.fonts?.ready.then(place);
-}
+})().catch(() => { document.getElementById('jobs').textContent = "The team didn't load. Reload the page to try again."; });
 </script>
 </body>
 </html>
