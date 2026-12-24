@@ -1,0 +1,26 @@
+/* The all-black look: builds on black.css, and turns its blue surfaces to black metal with silver edges.
+   Blue is left only where it means the visitor: their hours, their words, small marks. */
+
+:root:has(.look-onyx) {
+  --bg-2: #050506;
+  --rule: rgba(170, 178, 190, .22);
+  --solid: linear-gradient(102deg, #000, #08090a 30%, #010101 58%, #0a0b0d 84%, #000);
+  --plate: linear-gradient(150deg, #23262b, #0d0f11 22%, #040505 52%, #08090b 72%, #1a1d21); --plate-solid: #0a0b0d;
+  --plate-edge: linear-gradient(170deg, rgba(226, 231, 238, .8), rgba(130, 138, 150, .2) 32%, rgba(130, 138, 150, .12) 70%, rgba(170, 178, 190, .5));
+  --plate-shadow: 0 10px 0 #15171a, 0 -14px 60px -30px rgba(200, 210, 225, .22), 0 50px 90px -40px rgba(0, 0, 0, .9);
+  --chip-hover: rgba(170, 180, 195, .2);
+  --on: linear-gradient(180deg, #eef1f5, #b7bfca 46%, #8c96a4); --on-text: #000;
+  --btn: linear-gradient(180deg, #f4f6f8, #c3cad3 46%, #949eab); --btn-text: #000;
+  --btn-side: #3c434c; --sheet-side: #15171a;
+  --spot: rgba(215, 225, 240, .13); --fill: #c9d0d9;
+  --line-btn: linear-gradient(180deg, rgba(42, 44, 48, .94), rgba(7, 8, 9, .94));
+  --out-bg: linear-gradient(180deg, #343a43, #1d2126); --in-bg: rgba(150, 160, 175, .16);
+}
+.look-onyx .calc { box-shadow: inset 0 1px 0 rgba(226, 231, 238, .5), var(--plate-shadow); --btn: linear-gradient(180deg, #f4f6f8, #c3cad3 46%, #949eab); --btn-side: #3c434c; }
+.look-onyx .calc-in { background: linear-gradient(120deg, #000, rgba(4, 4, 5, .9)); }
+.look-onyx .lever[aria-checked=true] { background: linear-gradient(100deg, #3b424c, #1b1f24); }
+.look-onyx .calendar { background: #050506; }
+
+/* the still pictures used when 3D isn't available */
+.stage-off:has(.look-onyx) .stage { filter: grayscale(1) brightness(.8); }
+.stage-off .look-onyx :is(.hero-ring, .book-ring) { filter: grayscale(1) brightness(.5) contrast(1.25); }

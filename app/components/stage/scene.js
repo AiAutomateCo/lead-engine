@@ -38,8 +38,8 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const outExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const bump = (x, w) => Math.exp(-(x * x) / (w * w));
 
-// A photo studio for the metal to reflect: soft boxes in a dark blue room.
-function studio(renderer) {
+// A photo studio for the metal to reflect: soft boxes in a dark blue room, or a black one.
+function studio(renderer, mono) {
   const room = new Scene();
   room.add(
     new Mesh(
@@ -47,8 +47,9 @@ function studio(renderer) {
       new ShaderMaterial({
         side: BackSide,
         vertexShader: "varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }",
-        fragmentShader:
-          "varying vec3 p; void main(){ float h = p.y*.5+.5; vec3 c = mix(vec3(.012,.022,.045), vec3(.055,.115,.215), smoothstep(.2,.6,h)); c = mix(c, vec3(.30,.44,.66), smoothstep(.6,1.,h)); gl_FragColor = vec4(c,1.); }",
+        fragmentShader: mono
+          ? "varying vec3 p; void main(){ float h = p.y*.5+.5; gl_FragColor = vec4(vec3(.94,.98,1.05)*(mix(.012,.10,smoothstep(.2,.6,h)) + .34*smoothstep(.6,1.,h)),1.); }"
+          : "varying vec3 p; void main(){ float h = p.y*.5+.5; vec3 c = mix(vec3(.012,.022,.045), vec3(.055,.115,.215), smoothstep(.2,.6,h)); c = mix(c, vec3(.30,.44,.66), smoothstep(.6,1.,h)); gl_FragColor = vec4(c,1.); }",
       }),
     ),
   );
@@ -62,7 +63,7 @@ function studio(renderer) {
   box("#ffffff", 13, 3.2, 12, [-9, 4, 7]);
   box("#dcebff", 9, 9, 2, [2, 11, 4]);
   box("#ffffff", 7, 1.2, 14, [10, 1, 5]);
-  box("#6ea6f5", 4, 8, 4, [5, -9, 6]);
+  box(mono ? "#c3cad4" : "#6ea6f5", 4, 8, 4, [5, -9, 6]);
   box("#cfe3ff", 2.4, 1.6, 9, [-2.5, 1, 14]);
   box("#cfe3ff", 1.6, 1, 9, [3.5, 0, 14]);
   const pmrem = new PMREMGenerator(renderer);
@@ -104,7 +105,7 @@ const CITY = {
   vertexShader: BACKDROP.vertexShader,
   fragmentShader: `
     precision highp float;
-    varying vec2 v; uniform vec2 uRes; uniform float uNight; uniform sampler2D uCity; uniform sampler2D uDepth; uniform float uOn; uniform vec2 uShift; uniform vec2 uFocus; uniform float uImg;
+    varying vec2 v; uniform vec2 uRes; uniform float uNight; uniform sampler2D uCity; uniform sampler2D uDepth; uniform float uOn; uniform vec2 uShift; uniform vec2 uFocus; uniform float uImg; uniform float uMono;
     void main(){
       float a = uRes.x/uRes.y;
       vec2 s = (a > uImg ? vec2(1., uImg/a) : vec2(a/uImg, 1.))*.94;
@@ -113,11 +114,15 @@ const CITY = {
       for (int i=0;i<4;i++) q = p - uShift*(texture2D(uDepth, q).r - .35);
       vec3 c = texture2D(uCity, q).rgb*mix(1.22, .36, uNight)*uOn;
       c *= mix(.34, 1., smoothstep(.40, .55, v.y)); // the lake stays dark behind the words, without dimming the ring
+      float g = dot(c, vec3(.34, .46, .20)); // black and white, with the glow in the sky taken down to black
+      c = mix(c, vec3(.94, .98, 1.05)*max(0., g - .018)*1.25, uMono);
       gl_FragColor = vec4(c, 1.);
     }`,
 };
 const LOOKS = {
   black: { steel: "#2a62ea", silver: "#5f6978", black: "#12151b", shine: 1.75 },
+  // black chrome in place of the blue, and one band of blue in place of the black
+  onyx: { steel: "#26272a", silver: "#8d97a5", black: "#1c50d8", shine: 1.9, mono: true },
 };
 
 export function createStage(canvas, { reduced = false, look } = {}) {
@@ -131,14 +136,14 @@ export function createStage(canvas, { reduced = false, look } = {}) {
 
   const uLight = { value: bus.light ? 1 : 0 };
   const scene = new Scene();
-  scene.environment = studio(renderer);
+  scene.environment = studio(renderer, skin?.mono);
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 100);
 
   const back = new Mesh(
     new PlaneGeometry(2, 2),
     new ShaderMaterial({
       ...(skin ? CITY : BACKDROP), depthTest: false, depthWrite: false,
-      uniforms: { uCity: { value: null }, uDepth: { value: null }, uOn: { value: 0 }, uShift: { value: new Vector2() }, uFocus: { value: new Vector2(0.5, 0.5) }, uImg: { value: 16 / 9 }, uRes: { value: new Vector2(1, 1) }, uX: { value: 0.6 }, uNight: { value: 0 }, uWarm: { value: 0 }, uLight },
+      uniforms: { uCity: { value: null }, uDepth: { value: null }, uOn: { value: 0 }, uShift: { value: new Vector2() }, uFocus: { value: new Vector2(0.5, 0.5) }, uImg: { value: 16 / 9 }, uMono: { value: skin?.mono ? 1 : 0 }, uRes: { value: new Vector2(1, 1) }, uX: { value: 0.6 }, uNight: { value: 0 }, uWarm: { value: 0 }, uLight },
     }),
   );
   back.renderOrder = -10;
@@ -386,9 +391,9 @@ export function createStage(canvas, { reduced = false, look } = {}) {
         z += Math.sin(clamp01(flip[i]) * Math.PI) * sy * 0.6 * ud + lit[i] * 0.05 * ud;
 
         const hearth = Math.exp(-(((rn - 0.2) / 0.22) ** 4)) * (0.7 + pulse * 0.55);
-        const sh = calling ? 1 : lerp(closing ? 0.6 + 0.4 * light : 1, 0.36 - lit[i] * 0.34, ud);
+        const sh = calling ? 1 : lerp(closing ? 0.6 + 0.4 * light : 1, (skin?.mono ? 1.3 : 0.36) * (1 - lit[i] * 0.94), ud);
         let g = lerp(hearth + pulse * 0.2 + (closing ? 0.12 + 0.05 * wob : 0), lit[i], ud);
-        let tn = lerp(rn < 0.4 ? 1 : 0, who[i], ud);
+        let tn = lerp(rn < 0.4 || skin?.mono ? 1 : 0, who[i], ud); // the all-black ring glows silver
 
         // which metal: blue steel is yours. AutomateCo is silver in the dark theme and black chrome in the light one.
         // The ring wears all three: blue outside, one band of black, a silver core.

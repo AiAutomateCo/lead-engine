@@ -23,7 +23,7 @@ export const CONTACT = [["(773) 319-4029", "tel:+17733194029"], ["(773) 931-8079
 // Runs before the page is drawn, so there's no flash of the wrong theme.
 const THEME = `(()=>{let t;try{t=localStorage.getItem("theme")}catch{}document.documentElement.dataset.theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"})()`;
 
-// The black look has no light version.
+// The black looks have no light version.
 const DARK_ONLY = `document.documentElement.dataset.theme="dark"`;
 
 const QUESTIONS = [
@@ -34,10 +34,11 @@ const QUESTIONS = [
   ["What does a website cost?", "It depends on what you need, so we'll quote it on your call."],
 ];
 
-// `look` picks a colour version: "black" is the live home page, none is the silver version at /silver.
+// `look` picks a colour version: "black" is the live home page, "onyx" is the all-black one at /all-black
+// (it builds on "black"), none is the silver version at /silver.
 export default function HomePage({ look, credit }) {
   return (
-    <div className={look ? `site look-${look}` : "site"}>
+    <div className={!look ? "site" : look === "onyx" ? "site look-black look-onyx" : `site look-${look}`}>
       <script dangerouslySetInnerHTML={{ __html: look ? DARK_ONLY : THEME }} />
       <noscript><style>{".hero h1{visibility:visible!important}"}</style></noscript>
       <a className="skip" href="#main">Skip to content</a>

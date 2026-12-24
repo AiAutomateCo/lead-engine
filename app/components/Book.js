@@ -11,6 +11,7 @@ const COLORS = {
   dark: "background_color=0a1630&text_color=f2f5f9&primary_color=8fb4f5",
   light: "background_color=c8cfd8&text_color=05080f&primary_color=0f3585",
   black: "background_color=05070b&text_color=f2f5f9&primary_color=6f9dff",
+  onyx: "background_color=050506&text_color=f2f5f9&primary_color=c9d0d9",
 };
 
 // The calendar is a page from Calendly, so it's only loaded once the visitor is nearly there.
