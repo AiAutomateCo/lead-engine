@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Hands full: still ad, 1080x1350</title>
+<!-- One ad, three big lines: ad.html?line=a, b or c. Words come from words.md, section 1.
+     The picture is scene.jpg (source/ shows how it's made). The incoming call is drawn here and fitted to the phone with scene-phone.json's corners.
+     To make the three PNGs: bash marketing/campaigns/2027-01-hands-full/source/ads.sh -->
+<link rel="stylesheet" href="/marketing/studio/brand.css">
+<style>
+  body { background: #000; }
+  .scene-pic { position: absolute; left: 0; top: -142px; width: 1080px; height: 1920px; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .62), rgba(0, 0, 0, .40) 24%, transparent 36%), linear-gradient(transparent 77%, rgba(0, 0, 0, .74) 80%, #000 90%); }
+  .logo { position: absolute; left: 56px; top: 46px; height: 44px; filter: brightness(1.3); }
+  .who { position: absolute; right: 56px; top: 40px; padding: 12px 24px 13px; border-radius: 99px; background: #1d57d8; color: #fff; font: 700 28px/1 Display; }
+  h1 { position: absolute; left: 51px; top: 116px; font-size: 101px; line-height: .99; white-space: nowrap; letter-spacing: -.025em; text-shadow: 0 2px 30px rgba(0, 0, 0, .55); }
+  h1 em { font-style: normal; color: #8fb6ff; }
+  .line, .ask, .free { position: absolute; left: 56px; line-height: 1; white-space: nowrap; }
+  .line { top: 1073px; font-size: 47px; font-weight: 700; }
+  .ask { top: 1138px; font-size: 38px; font-weight: 550; color: #dbe2ec; }
+  .number { position: absolute; left: 50px; top: 1180px; font: 780 100px/1 Display; letter-spacing: -.025em; white-space: nowrap; }
+  .free { top: 1285px; font-size: 32px; font-weight: 600; color: #c2cad4; }
+
+  /* the call: 400 x 850, squeezed onto the phone's glass */
+  .phone { position: absolute; left: 0; top: 0; width: 400px; height: 850px; transform-origin: 0 0; border-radius: 61px; background: radial-gradient(120% 62% at 50% 0, #3f7dff, #1747b4 46%, #0a2160); text-align: center; color: #fff; font-family: Body; }
+  .phone { box-shadow: 0 0 150px 10px rgba(58, 120, 247, .34), 0 0 40px rgba(58, 120, 247, .30); }
+  .phone::after { border-radius: 61px; content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, rgba(200, 220, 255, .16), rgba(200, 220, 255, .04) 40%, transparent 41%); }
+  .phone small { display: block; margin: 0 auto; font-size: 38px; font-weight: 700; line-height: 1; }
+  .eg { position: absolute; left: 50%; top: 62px; transform: translateX(-50%); padding: 13px 26px 15px; border-radius: 40px; background: #fff; color: #0a2f92; font-size: 38px; font-weight: 760; line-height: 1; white-space: nowrap; }
+  .phone b { position: absolute; left: 0; right: 0; top: 176px; font: 760 78px/1.02 Body; letter-spacing: -.02em; }
+  .phone p { position: absolute; left: 0; right: 0; top: 352px; font-size: 40px; font-weight: 600; line-height: 1; color: #d5e3ff; }
+  .btn { position: absolute; bottom: 112px; width: 118px; height: 118px; border-radius: 50%; display: grid; place-items: center; }
+  .btn svg { width: 64px; height: 64px; fill: #fff; } .no { left: 50px; background: #e5392f; } .no svg { transform: rotate(135deg); } .yes { right: 50px; background: #2fbf57; }
+  .yes::before, .yes::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 5px solid rgba(120, 240, 155, .75); } .yes::after { inset: -30px; border-color: rgba(120, 240, 155, .35); }
+</style>
+<img class="scene-pic" src="scene.jpg" alt="">
+<div class="phone"><span class="eg">Example call</span><b>(312)<br>555-0147</b><p>Incoming call</p>
+  <span class="btn no"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.3 1z"/></svg></span>
+  <span class="btn yes"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.3 1z"/></svg></span></div>
+<div class="shade"></div>
+<img class="logo" src="/marketing/studio/logo.svg" alt="AutomateCo">
+<p class="who">For Chicago HVAC shops</p>
+<h1></h1>
+<p class="line">Our AI answers, books the job and texts you.</p>
+<p class="ask">Call it and pretend your heat’s out.</p>
+<p class="number">(708) 286-5133</p>
+<p class="free">Two weeks free. No contract, no card.</p>
+<script>
+  const LINES = {
+    a: "Both hands in a<br>furnace. <em>Guess<br>what’s ringing.</em>",
+    b: "Could be your<br>next job. <em>Or the<br>next shop’s.</em>",
+    c: "Let it ring.<br><em>Finish the<br>furnace.</em>",
+  };
+  document.querySelector("h1").innerHTML = LINES[new URLSearchParams(location.search).get("line") || "a"];
+
+  // Fit the drawn screen to the four corners of the phone in the picture.
+  const TOP = -142, phone = document.querySelector(".phone"), W = 400, H = 850;
+  function fit(q) {
+    const [a, b, c, d] = q, sx = a[0] - b[0] + c[0] - d[0], sy = a[1] - b[1] + c[1] - d[1], dx1 = b[0] - c[0], dx2 = d[0] - c[0], dy1 = b[1] - c[1], dy2 = d[1] - c[1];
+    const k = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / k, h = (dx1 * sy - sx * dy1) / k;
+    const m = [b[0] - a[0] + g * b[0], d[0] - a[0] + h * d[0], a[0], b[1] - a[1] + g * b[1], d[1] - a[1] + h * d[1], a[1], g, h];
+    phone.style.transform = `matrix3d(${m[0] / W},${m[3] / W},0,${m[6] / W},${m[1] / H},${m[4] / H},0,${m[7] / H},0,0,1,0,${m[2]},${m[5]},0,1)`;
+  }
+  fetch("scene-phone.json").then((r) => r.json()).then((s) => fit(["topLeft", "topRight", "bottomRight", "bottomLeft"].map((n) => [s[n][0], s[n][1] + TOP])));
+</script>
+</html>
