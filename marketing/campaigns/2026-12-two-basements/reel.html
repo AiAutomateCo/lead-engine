@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="/marketing/studio/brand.css">
 <style>
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #snow { filter: blur(1.1px); }
   .phone { position: absolute; left: 0; top: 0; width: 390px; height: 830px; transform-origin: 0 0; border-radius: 58px; overflow: hidden; color: #fff; font: 500 20px/1.25 Body, sans-serif; visibility: hidden; will-change: transform; }
   .phone::after { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, rgba(190, 215, 255, .13), rgba(190, 215, 255, .03) 34%, transparent 35%); }
   .phone .in { position: absolute; inset: 0; }
@@ -35,12 +36,12 @@
   .cap span { display: inline-block; white-space: pre; }
   .cap .tag { display: block; font: 700 32px/1 Body, sans-serif; letter-spacing: 0; margin-bottom: 14px; }
   .ai { color: #dfe5ec; } .ai .tag { color: #c2cad4; } .caller .tag { color: #8fb4ff; } .caller { color: #d5e3ff; }
-  #head { top: 14.6%; font-size: 85px; line-height: 1.05; }
+  #head { top: 15%; font-size: 68px; line-height: 1.12; white-space: nowrap; }
   #eg { position: absolute; right: 6%; top: 14.6%; padding: 12px 22px 13px; border-radius: 40px; font: 650 30px/1 Body, sans-serif; background: rgba(4, 8, 16, .66); border: 2px solid rgba(190, 205, 228, .5); }
   #end { position: absolute; left: 5%; right: 5%; top: 14.4%; text-align: center; }
-  #end img { width: 330px; display: block; margin: 0 auto 26px; }
-  #end h1 { font-size: 62px; } #num { display: flex; justify-content: center; font: 800 108px/1 Display, sans-serif; letter-spacing: -.045em; margin: 16px 0 18px; font-variant-numeric: tabular-nums; }
-  #num span { white-space: pre; } #end p { font: 650 43px/1.2 Body, sans-serif; } #free { display: inline-block; margin-top: 20px; padding: 13px 34px 15px; border-radius: 60px; font: 760 42px/1 Display, sans-serif; letter-spacing: -.02em; background: var(--silver-metal); color: #070a10; }
+  #end img { width: 350px; filter: brightness(1.3); display: block; margin: 0 auto 22px; }
+  #end h1 { font-size: 62px; } #num { display: flex; justify-content: center; font: 800 98px/1 Display, sans-serif; letter-spacing: -.05em; margin: 16px 0 16px; }
+  #num .gap { width: .22em; } #end p { font: 650 43px/1.2 Body, sans-serif; } #free { display: inline-block; margin-top: 18px; padding: 13px 32px 15px; border-radius: 60px; font: 760 40px/1 Display, sans-serif; letter-spacing: -.02em; background: var(--silver-metal); color: #070a10; }
   #shade { position: absolute; inset: 0 0 58%; background: linear-gradient(rgba(1, 3, 8, .74) 40%, transparent); opacity: 0; }
   #dim { position: absolute; inset: 0; background: #000; opacity: 0; }
 </style>

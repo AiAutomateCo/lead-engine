@@ -18,7 +18,7 @@ const VS = `#version 300 es
 in vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }`;
 const FS = `#version 300 es
 precision highp float; out vec4 o;
-uniform sampler2D a0, a1, a2, a3, a4, nearMap, alphaMap, pic; uniform float w[5], frame, near0, skyOn, vig; uniform int mode; uniform vec3 move, tint; uniform vec2 picSize, shake; uniform vec4 box; uniform float zoom; uniform vec2 zoomAt;
+uniform sampler2D a0, a1, a2, a3, a4, nearMap, alphaMap, pic; uniform float w[5], frame, near0, skyOn, vig; uniform int mode; uniform vec3 move, tint; uniform vec2 picSize, shake; uniform vec4 box; uniform float zoom, drop; uniform vec2 zoomAt;
 const mat3 IN = mat3(.842479062253094, .0423282422610123, .0423756549057051, .0784335999999992, .878468636469772, .0784336, .0792237451477643, .0791661274605434, .879142973793104);
 const mat3 OUT = mat3(1.19687900512017, -.0528968517574562, -.0529716355144438, -.0980208811401368, 1.15190312990417, -.0980434501171241, -.0990297440797205, -.0989611768448433, 1.15107367264116);
 vec3 agx(vec3 v) {
@@ -39,7 +39,7 @@ vec4 cubic(vec2 q) {                                   // a sharper enlargement 
 void main() {
   vec2 q = vec2(gl_FragCoord.x / 1080., 1. - gl_FragCoord.y / 1920.); vec3 c;
   if (mode == 0) {                                     // light layers, with near things moving more than far ones
-    vec2 s = q; for (int i = 0; i < 5; i++) { float n = texture(nearMap, s).r * 2.5; s = .5 + (q - .5 - move.xy * (n - near0)) / (1. + move.z * n); }
+    vec2 s = q; for (int i = 0; i < 5; i++) { float n = texture(nearMap, s).r * 2.5; s = .5 + (q - vec2(0., drop) - .5 - move.xy * (n - near0)) / (1. + move.z * n); }
     vec2 e = smoothstep(box.xy - .012, box.xy, s) * smoothstep(box.zw + .012, box.zw, s); s -= shake * e.x * e.y;
     c = lin(a0, s) * w[0] + lin(a1, s) * w[1] + lin(a2, s) * w[2] + lin(a3, s) * w[3] + lin(a4, s) * w[4];
     if (skyOn > 0.) c += sky(q) * (1. - texture(alphaMap, s).r);
@@ -74,7 +74,7 @@ function lit(shot, weights, move, frame, { shake = [0, 0], vig = .5, light = 1 }
   const s = SHOTS[shot], names = Object.keys(weights); common(frame, vig, light); gl.uniform1i(U("mode"), 0);
   for (let i = 0; i < 5; i++) bind(i, `a${i}`, tex[`${shot}_${names[i]}`]);
   gl.uniform1fv(U("w"), [0, 1, 2, 3, 4].map((i) => (names[i] ? weights[names[i]] * (window.LAYERS[`${shot}_${names[i]}`] ?? 0) : 0)));
-  bind(5, "nearMap", tex[`${shot}_near`]); bind(6, "alphaMap", tex[`${shot}_alpha`]); bind(7, "pic"); gl.uniform1f(U("skyOn"), shot === "Z" ? 1 : 0); gl.uniform1f(U("near0"), s.near0); gl.uniform3fv(U("move"), move); gl.uniform2fv(U("shake"), shake);
+  bind(5, "nearMap", tex[`${shot}_near`]); bind(6, "alphaMap", tex[`${shot}_alpha`]); bind(7, "pic"); gl.uniform1f(U("skyOn"), shot === "Z" ? 1 : 0); gl.uniform1f(U("near0"), s.near0); gl.uniform1f(U("drop"), shot === "Z" ? .032 : 0); gl.uniform3fv(U("move"), move); gl.uniform2fv(U("shake"), shake);
   const q = s.quad; gl.uniform4fv(U("box"), q ? [q[0][0] - .012, q[0][1] - .008, q[2][0] + .012, q[3][1] + .008] : [2, 2, 2, 2]); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 function still(name, frame, { zoom = 1, at = [.5, .5], vig = .5, light = 1 } = {}) {
@@ -107,19 +107,21 @@ const HOME = [1.85, -14.9, 1.95], BX = 3.7;
 const cam = (t) => [HOME[0] - 1.75 * ease(t, 0, 1) + .08 * ease(t, .8, 2.6) + BX * ease(t, 2.3, 3.75), HOME[1] + 10.7 * ease(t, 0, 1.15) + .55 * ease(t, .7, 2.7) - .15 * ease(t, 2.3, 3) + .6 * ease(t, 3.1, 5.9), HOME[2] - .33 * ease(t, 0, 1.1) - .12 * ease(t, 3.1, 5.9)];
 const sn = $("#snow").getContext("2d"), rnd = (() => { let s = 11; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
 const flakes = Array.from({ length: 1500 }, () => ({ x: rnd() * 18 - 7, y: -14.6 + rnd() * 14.2, z: rnd() * 9, v: .55 + rnd() * .5, s: .009 + rnd() * .014, p: rnd() * 6.28 }));
-function snow(t, at, was, amount = 1) {
+function snow(t, at, was, { amount = 1, ground = 1e9 } = {}) {
   const f = H / 2 / (18 / 40), pr = (k, c, tt) => { const z = 2.35 + ((k.z - k.v * tt) % 9 + 9) % 9, x = k.x + .22 * Math.sin(tt * .9 + k.p) + .12 * tt, d = k.y - c[1]; return d < .5 ? null : [W / 2 + (((x + 7) % 18) - 7 - c[0]) * f / d, H / 2 - (z - c[2]) * f / d, d]; };
   sn.lineCap = "round";
   for (const k of flakes) {
     const b = pr(k, at, t), a = pr(k, was, t - .02); if (!a || !b || b[0] < -60 || b[0] > W + 60 || b[1] < -60 || b[1] > H + 60) continue;
     if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 260) continue;
-    const r = Math.max(1.1, k.s * f / b[2]), soft = clamp((r - 5) / 14); sn.strokeStyle = `rgba(214,228,255,${(amount * mix(.62, .10, soft)).toFixed(3)})`; sn.lineWidth = Math.min(r * 2, 34); sn.beginPath(); sn.moveTo(a[0], a[1]); sn.lineTo(b[0] + .01, b[1]); sn.stroke();
+    const r = Math.max(1.3, k.s * f / b[2]), low = clamp((ground - b[1]) / 90), o = amount * low; if (o <= 0) continue;
+    if (r > 6) { const R = Math.min(r * 1.8, 46), g = sn.createRadialGradient(b[0], b[1], 0, b[0], b[1], R); g.addColorStop(0, `rgba(205,222,255,${.26 * o})`); g.addColorStop(.45, `rgba(205,222,255,${.13 * o})`); g.addColorStop(1, "rgba(205,222,255,0)"); sn.fillStyle = g; sn.fillRect(b[0] - R, b[1] - R, 2 * R, 2 * R); continue; }
+    sn.strokeStyle = `rgba(222,233,255,${(o * mix(.78, .4, clamp((r - 1.3) / 5))).toFixed(3)})`; sn.lineWidth = r * 2; sn.beginPath(); sn.moveTo(a[0], a[1]); sn.lineTo(b[0] + .01, b[1]); sn.stroke();
   }
 }
 
 // ---------- the film
 const wave = $(".wave"); wave.innerHTML = "<i></i>".repeat(17); const bars = [...wave.children];
-const digits = "(708) 286-5133"; $("#num").innerHTML = [...digits].map((d) => `<span>${d}</span>`).join(""); const numEls = [...$("#num").children];
+const digits = "(708) 286-5133"; $("#num").innerHTML = [...digits].map((d) => (d === " " ? `<span class="gap"></span>` : `<span>${d}</span>`)).join(""); const numEls = [...$("#num").children];
 const show = (el, on, o = 1) => { el.style.visibility = on ? "visible" : "hidden"; el.style.opacity = o; };
 const lineAt = (t) => T.lines.find((l, i) => t >= l.start - .08 && t < Math.max(l.end + .12, Math.min(l.end + .7, (T.lines[i + 1]?.start ?? 1e9) - .08)));
 const buzzing = (t) => (t > T.ring + .03 && t < T.ring + .58) || (t > T.ring + 1.28 && t < T.ring + 1.83);
@@ -134,7 +136,7 @@ function draw(t) {
   const f = Math.round(t * FPS), cap = $("#cap"), l = lineAt(t); for (const p of document.querySelectorAll(".phone")) p.style.visibility = "hidden";
   sn.clearRect(0, 0, W, H); show($("#head"), t < T.dolly + .75, 1 - ease(t, T.dolly + .1, T.dolly + .7)); show($("#end"), t >= T.end); show($("#eg"), t >= T.call && t < T.text); cap.style.opacity = 1; let place = "55.5%", size = 58, top = 0; const high = () => { place = "19.5%"; size = 66; top = 1; };
   if (t < T.ring) {                                                     // one night, two basements, one move
-    const u = t - T.dolly, i = clamp(Math.round(u * FPS), 0, DOLLY - 1); u < .02 ? still("wide", f) : still(`d${i}`, f); snow(t, cam(Math.max(0, u)), cam(Math.max(0, u - .02)), 1 - ease(u, 2.6, 3.4) * .0);
+    const u = t - T.dolly, i = clamp(Math.round(u * FPS), 0, DOLLY - 1); u < .02 ? still("wide", f) : still(`d${i}`, f); snow(t, cam(Math.max(0, u)), cam(Math.max(0, u - .02)), { ground: mix(H * .47, H * 2, ease(u, .1, .8)) });
     if (t < T.dolly + .75) say($("#head"), T.lines[0], t, { all: true }); $("#head").style.transform = `scale(${1 + .5 * ease(t, T.dolly, T.dolly + .8)})`; place = "26.5%"; size = 66;
   } else if (t < T.call || (t >= T.text && t < T.end)) {                // his phone, on the stool
     const ringing = t < T.call, t0 = ringing ? T.ring : T.text, u = t - t0, m = ringing ? [-.012 + .010 * u, .002, .010 * u] : [.012 - .006 * u, .001, .004 + .006 * u];
@@ -156,7 +158,7 @@ function draw(t) {
     }
   } else {                                                              // the end card: her windows come back on
     const u = t - T.end, on = ease(u, .85, 1.25) * (u < 1.3 ? .8 + .2 * Math.sin(u * 40) : 1), heat = ease(u, .75, 1.7), m = [0, 0, .35 + .5 * ease(u, -2, 10)];
-    lit("Z", { work: 1, fire: 1 + .12 * flick(t, 1), moon: 1.05, fireB: heat * (1 + .12 * flick(t, 4)), lampB: on }, m, f, { vig: .35 }); snow(t, [1.85, -14.9 + .3 * u * .15, 3.55], [1.85, -14.9 + .3 * (u - .02) * .15, 3.55]);
+    lit("Z", { work: 1, fire: 1 + .12 * flick(t, 1), moon: 1.05, fireB: heat * (1 + .12 * flick(t, 4)), lampB: on }, m, f, { vig: .35 }); snow(t, [1.85, -14.9 + .3 * u * .15, 3.55], [1.85, -14.9 + .3 * (u - .02) * .15, 3.55], { ground: H * .61 });
     const pop = (el, at, d = .3) => { const k = 1 - (1 - clamp((t - at) / d)) ** 3; el.style.opacity = k; el.style.transform = `translateY(${((1 - k) * 22).toFixed(1)}px)`; }, L = T.lines.slice(-3);
     pop($("#end img"), T.end + .02); pop($("#end h1"), L[0].start - .05); pop($("#num"), T.end + .5); pop($("#end p"), L[1].start - .05); pop($("#free"), L[2].start - .05);
     let k = 0; numEls.forEach((el, i) => { const d = /\d/.test(digits[i]), at = T.keys[Math.min(k, 9)]; if (d) k++; const q = clamp((t - at + .02) / .08), glow = clamp(1 - (t - at) / .5); el.style.opacity = mix(.34, 1, q); el.style.color = q && glow > 0 ? `rgb(${mix(255, 143, glow)},${mix(255, 180, glow)},255)` : "#fff"; });

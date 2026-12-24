@@ -9,6 +9,7 @@ def load(p):
     return (c[k[0]].pixels[..., :3] if k else np.stack([c[n].pixels for n in "RGB"], -1)).astype(np.float32)
 for p in sorted(glob.glob(src + "/*.exr")):
     n = os.path.basename(p)[:-4]; a = np.nan_to_num(load(p)).clip(0)
+    if n.endswith("moon"): a = a * np.float32([.80, 1.03, 1.])   # the page's film look turns blue a little purple; this puts it back
     if n.endswith("near"): a = a[..., :1].repeat(3, -1); m = 2.5; e = (a / m).clip(0, 1)
     else: m = float(min(12, max(.05, np.percentile(a, 99.97)))); e = (a / m).clip(0, 1) ** (1 / 2.2)
     q = (e * 255 + rng.random(e.shape[:2] + (1,)) - .5).round().clip(0, 255).astype(np.uint8)
