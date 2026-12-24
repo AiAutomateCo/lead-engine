@@ -5,11 +5,14 @@ AutomateCo's website (AI receptionist and websites) and its sign-up form (Next.j
 ## The marketing team
 
 Open this folder in Claude Code and say what you want, in plain words. You're talking to the marketing director, who runs a team of
-fifteen: a research team that finds what's working, a numbers team that tests and compares, the makers, and a final reviewer.
+eighteen: a research team that finds what's working, a numbers team that tests ads and guards the budget, the makers, a customer team that
+answers people and collects reviews, and a final reviewer.
 
 > Make three ads and a reel for HVAC shops before the next cold snap.
 
 > Find out what gets HVAC owners to stop and watch, then plan a test.
+
+> Who do I need to get back to today?
 
 > Write a welcome email for people who sign up.
 
@@ -22,7 +25,7 @@ Nothing is sent, posted or paid for until you say yes.
 - `marketing/rules.md`: truth, approval, email, calls and ad rules
 - `marketing/playbook.md`: what works, and how sure we are: proven by our own numbers, preferred in a comparison, or only seen elsewhere
 - `marketing/research/`: what the research team found. `marketing/tests/`: the test plans
-- `marketing/numbers/compare.py`: says which version won, or that it's too early to say
+- `marketing/numbers/compare.py`: says which version won, or that it's too early to say. `spend.py`: says if the ad money is safe today
 - `marketing/board.md`: what's being made and what's waiting for you
 - `marketing/campaigns/`: the work, one folder per campaign
 - `marketing/studio/`: the tools that make images, videos and voiceovers

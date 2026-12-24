@@ -1,6 +1,6 @@
 {
   "name": "marketing-team",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Opens a map of the AutomateCo marketing team beside the chat: who does what, and how each job moves between them",
   "types": "./types/index.d.ts"
 }

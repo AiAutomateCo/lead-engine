@@ -5,8 +5,8 @@ export type Person = { n: string; i: string; d: string; o?: string }
 export type Team = { left: string[]; right: string[]; who: Record<string, Person>; jobs: Record<string, [string, Step[]]> }
 
 export const TEAM = {
- "left": ["reviewer","#Research team","trends","adres","strategist","#Numbers team","tester","scorer","analyst"],
- "right": ["#Makers","copywriter","designer","video","email","web","social","ads","outreach"],
+ "left": ["reviewer","#Research team","trends","adres","strategist","#Numbers team","tester","scorer","analyst","ads","budget"],
+ "right": ["#Makers","copywriter","designer","video","email","web","social","#Customer team","outreach","replies","reviews"],
  "who": {
   "you": {"n":"You","i":"<circle cx=\"12\" cy=\"8\" r=\"3.7\"/><path d=\"M4.8 20c.6-4 3.3-6.1 7.2-6.1s6.6 2.1 7.2 6.1\"/>","d":"You say what you want and give the final yes. You only ever talk to the director."},
   "dir": {"n":"Director","i":"<g transform=\"translate(-1.5 -1) scale(.27)\" stroke-width=\"8\"><path d=\"M12 94L47 18Q54 3 61 18L86 74A11 11 0 0 1 66 83L59 68L34 68\"/><path d=\"M20 57L31 68L20 79L9 68Z\" fill=\"#10151d\" stroke-width=\"4\"/></g>","d":"The one you talk to. Picks the smallest team that can do the job well, hands out the work, looks at everything and sends weak work back.","o":"Finished work, and one question for you"},
@@ -25,7 +25,10 @@ export const TEAM = {
   "trends": {"n":"Trend scout","i":"<path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/>","d":"Finds what's getting attention right now on Instagram, TikTok, YouTube and in the trades, and how our version would go.","o":"Five ideas at most, ranked, with links"},
   "adres": {"n":"Ad researcher","i":"<path d=\"M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"currentColor\"/>","d":"Looks at which ads and offers others keep paying for, and what published numbers say works.","o":"Five lessons at most, and how sure we are"},
   "tester": {"n":"Test lead","i":"<path d=\"M9 3h6M10 3v6L4.600 18.400A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.400-2.600L14 9V3\"/><path d=\"M7.700 14.500h8.600L18.700 19H5.300z\" fill=\"currentColor\"/>","d":"Turns ideas into fair tests: versions that differ in one thing, the number that decides, and the day we read it.","o":"A test plan"},
-  "scorer": {"n":"Scorekeeper","i":"<path d=\"M12 4v16M7.500 20h9M5 7h14\"/><path d=\"M5 7l-2.600 6a2.700 2.700 0 0 0 5.200 0zM19 7l-2.600 6a2.700 2.700 0 0 0 5.200 0z\" fill=\"currentColor\"/>","d":"Compares versions side by side before they cost money, without knowing who made them, and drops the weak ones.","o":"A ranking, and the best mix to make"}
+  "scorer": {"n":"Scorekeeper","i":"<path d=\"M12 4v16M7.500 20h9M5 7h14\"/><path d=\"M5 7l-2.600 6a2.700 2.700 0 0 0 5.200 0zM19 7l-2.600 6a2.700 2.700 0 0 0 5.200 0z\" fill=\"currentColor\"/>","d":"Compares versions side by side before they cost money, without knowing who made them, and drops the weak ones.","o":"A ranking, and the best mix to make"},
+  "replies": {"n":"Reply desk","i":"<path d=\"M4 5h16v11H11l-4.500 4v-4H4z\"/><path d=\"M12.500 7.800L9 10.500l3.500 2.700v-1.700c1.800 0 2.900.5 3.700 1.500-.2-2.200-1.500-3.500-3.700-3.600z\" fill=\"currentColor\"/>","d":"Gets back to everyone who contacts you: sign-ups, comments, messages and demo callers. Follows up until they say yes or no.","o":"A list of who to answer, with the reply written"},
+  "budget": {"n":"Budget watcher","i":"<path d=\"M12 3l7.500 3v5.500c0 4.600-3.100 8-7.500 9.500-4.400-1.500-7.500-4.900-7.500-9.500V6z\"/><path d=\"M14.600 9.300c-.5-.8-1.400-1.200-2.600-1.200-1.500 0-2.500.7-2.500 1.800 0 2.600 5.200 1.300 5.200 4 0 1.200-1.100 1.900-2.700 1.900-1.300 0-2.300-.5-2.800-1.400M12 6.800v10.400\"/>","d":"Checks ad spending every day ads run. Says when money is going too fast, being wasted or not bringing leads.","o":"Keep, look or pause, and why"},
+  "reviews": {"n":"Review collector","i":"<path fill=\"currentColor\" d=\"M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z\"/>","d":"Asks every customer for an honest review, and turns the best stories into testimonials, with their permission.","o":"Real reviews and approved quotes"}
  },
  "jobs": {
   "campaign": ["Full campaign", [
@@ -39,6 +42,7 @@ export const TEAM = {
    [[["dir","reviewer"],["reviewer","dir"]],"check it","The reviewer opens the real files and looks for mistakes. The director gets every must-fix sorted before you see it."],
    [[["dir","you"]],"finished pieces","You see the real thing, not a description, and get one question to answer."],
    [[["you","dir"],["dir","out"]],"your yes","Only after your yes does the director send it or post it."],
+   [[["out","replies"],["out","budget"]],"what comes back","The reply desk gets back to everyone who answers. The budget watcher checks the ad money every day."],
    [[["out","analyst"],["analyst","strategist"]],"real numbers","The analyst sees what worked. What won goes in the playbook, so the next campaign starts from it."]
   ]],
   "test": ["Find what works", [
@@ -72,10 +76,12 @@ export const TEAM = {
    [[["copywriter","designer"],["copywriter","video"]],"the words","The designer makes the still ads while the video producer makes the video ones."],
    [[["designer","scorer"],["video","scorer"]],"every version","The scorekeeper compares them side by side and drops the weak ones."],
    [[["scorer","ads"]],"the strongest","The ads manager puts every image, headline, button and link into one plan."],
-   [[["ads","dir"]],"the ads plan","The director checks the plan and what the money buys."],
+   [[["ads","budget"]],"the ads plan","The budget watcher sets the most it can spend, the day it ends, and what would make us stop it."],
+   [[["budget","dir"]],"plan and limits","The director checks the plan and what the money buys."],
    [[["dir","reviewer"],["reviewer","dir"]],"check it","The reviewer opens the real files and looks for mistakes. The director gets every must-fix sorted before you see it."],
-   [[["dir","you"]],"ads and budget","You see each ad and the daily budget."],
+   [[["dir","you"]],"ads and budget","You see each ad, the limit and the stop rule, and say yes to all of it at once."],
    [[["you","dir"],["dir","out"]],"your yes","New campaigns are set up paused. Nothing spends until you say so."],
+   [[["out","budget"],["budget","dir"]],"today's spend","Checked every day the ads run: keep, look or pause. Pausing is your call, unless you already said yes to the stop rule."],
    [[["out","analyst"],["analyst","ads"]],"results","The analyst works out the cost per lead. The ads manager says what to keep, stop or change."]
   ]],
   "email": ["Email", [
@@ -97,6 +103,7 @@ export const TEAM = {
    [[["dir","reviewer"],["reviewer","dir"]],"check it","The reviewer opens the real files and looks for mistakes. The director gets every must-fix sorted before you see it."],
    [[["dir","you"]],"the calendar","You see every post before it goes up."],
    [[["you","dir"],["dir","out"]],"your yes","Only the posts you said yes to go up."],
+   [[["out","replies"]],"comments and messages","The reply desk writes an answer to each one, starting with the people closest to buying."],
    [[["out","analyst"],["analyst","social"]],"what people watched","The analyst shows which posts held attention, and the next two weeks have more of those."]
   ]],
   "calls": ["Calling shops", [
@@ -105,7 +112,25 @@ export const TEAM = {
    [[["outreach","dir"]],"call scripts","The director reads them the way a busy shop owner would hear them."],
    [[["dir","reviewer"],["reviewer","dir"]],"check it","The reviewer opens the real files and looks for mistakes. The director gets every must-fix sorted before you see it."],
    [[["dir","you"]],"call scripts","You get the script and the messages, ready to use with your call list."],
-   [[["you","out"]],"you call","You or someone on your side makes every call and sends every text. AI never cold-calls anyone."]
+   [[["you","out"]],"you call","You or someone on your side makes every call and sends every text. AI never cold-calls anyone."],
+   [[["out","replies"]],"who's interested","Anyone who shows interest goes to the reply desk, with a next step and a date."]
+  ]],
+  "replies": ["Answer people", [
+   [[["out","replies"]],"they reach out","Someone signs up, comments, sends a message or calls the demo line."],
+   [[["replies","dir"]],"who to answer","People closest to buying come first. Each one has a reply written and a next step."],
+   [[["dir","you"]],"today's list","You see who's waiting and exactly what to say."],
+   [[["you","out"]],"you answer","You make the call, or say yes and the reply goes out."],
+   [[["out","replies"],["replies","out"]],"follow-up","Up to four follow-ups, each with a new reason, until they say yes or no. \"Stop\" ends it for good."],
+   [[["replies","reviews"]],"a new customer","After their first job is booked, every customer gets asked how it went."]
+  ]],
+  "reviews": ["Get reviews", [
+   [[["dir","reviews"]],"the job","A customer has had their first job booked, or their two free weeks are nearly up."],
+   [[["reviews","dir"]],"what to ask","Every customer gets the same words, happy or not. Nothing is offered for a review: Google bans it."],
+   [[["dir","reviewer"],["reviewer","dir"]],"check it","The reviewer opens the real files and looks for mistakes. The director gets every must-fix sorted before you see it."],
+   [[["dir","you"]],"what to ask","You see the message and who it's for."],
+   [[["you","dir"],["dir","out"]],"your yes","Then it goes out, with one reminder at most."],
+   [[["out","reviews"]],"what they said","For an ad, they say yes in writing to the exact words, their name and any picture. Bad feedback goes straight to you."],
+   [[["reviews","dir"],["dir","copywriter"],["dir","video"]],"real proof","The approved words go into new ads and videos."]
   ]],
   "page": ["Landing page", [
    [[["you","dir"]],"your idea","Something like \"I need a page for plumbers\"."],

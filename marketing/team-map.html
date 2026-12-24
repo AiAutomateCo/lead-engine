@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Marketing team map</title>
-<meta name="claude:search" content="An interactive map of AutomateCo's marketing team: the director in the middle, the research and numbers teams on one side and the makers on the other, the owner above and customers below. Pick a job such as a campaign, a test of what works, a reel or an email and watch the work move from one specialist to the next, step by step, or tap a specialist to see who they work with. Black page with metallic blue and silver. Also: agent org chart, workflow diagram.">
+<meta name="claude:search" content="An interactive map of AutomateCo's marketing team: the director in the middle, the research and numbers teams on one side, the makers and the customer team on the other, the owner above and customers below. Pick a job such as a campaign, a test of what works, a reel, answering people or getting reviews and watch the work move from one specialist to the next, step by step, or tap a specialist to see who they work with. Black page with metallic blue and silver. Also: agent org chart, workflow diagram.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Zalando+Sans+Expanded:wght@600;700&display=swap">
@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #jobs [aria-pressed=true]{background:linear-gradient(150deg,#3f7dff,#1746c0);border-color:#7eabff;color:#fff}
 
 #work{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:32px}@media(max-width:900px){#work{padding-bottom:0}}
-#map{position:sticky;top:12px;height:750px}
+#map{position:sticky;top:12px;height:800px}
 #map svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .lines path{fill:none;stroke-linecap:round}
 .rest{stroke:#a5afbc;stroke-opacity:.17;stroke-width:1.5}
@@ -94,7 +94,7 @@ ol{list-style:none;margin:0;padding:0}
 
 @media(max-width:1000px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){
- #work{display:block}#map{position:relative;top:0;height:720px}
+ #work{display:block}#map{position:relative;top:0;height:770px}
  #side{position:sticky;bottom:0;z-index:2;margin:10px calc(-1*max(16px,4vw)) 0;padding:12px max(16px,4vw) 8px;background:#070b13;border-top:1px solid #3d4653;border-radius:20px 20px 0 0;max-height:52vh;overflow-y:auto}
  #side header{margin-bottom:10px}
  #steps{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
@@ -102,7 +102,7 @@ ol{list-style:none;margin:0;padding:0}
  #steps button:not([aria-current]){background:#121925}#steps button{align-content:start}
 }
 @media(max-width:620px){
- #map{height:690px}
+ #map{height:760px}
  #jobs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px}#jobs button{flex:none}
  .team,#rules>div{grid-template-columns:minmax(0,1fr)}
 }

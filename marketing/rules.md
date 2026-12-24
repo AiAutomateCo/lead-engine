@@ -47,6 +47,17 @@ stop and tell the director.
   aren't cleared for business ads.
 - No fake screenshots of real apps, no other company's logo, no fake people presented as customers.
 
+## Reviews and testimonials
+
+- Ask every customer for a Google review, not only the happy ones, and never offer anything for it. Google bans both
+  ([policy](https://support.google.com/contributionpolicy/answer/7400114)). Never tell anyone what to write.
+- Never write, buy or edit a review, or pay to have one changed or removed
+  ([FTC](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers)). Staff, family and friends don't review us.
+- A testimonial needs a written yes to the exact words, the name, the picture and where it runs. If they got anything free beyond the two weeks everyone gets,
+  the ad says so.
+- A result in a testimonial makes people expect the same. Use one only if it's true, we can show it, and it's normal for our customers. Otherwise leave the
+  number out. "Results not typical" doesn't fix it ([FTC](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking)).
+
 ## Quality
 
 - One message per piece. If it needs explaining, it isn't done.

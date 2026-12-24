@@ -12,6 +12,8 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 ## Waiting for the owner
 
+- The most you'd pay for one lead. Without it, the budget watcher can't tell whether an ad is losing money
+- A Google Business Profile link, if there is one, so customers have somewhere to leave a review
 - First test: a yes or no to the two ads and the spend, by January 8. Then set it up in Ads Manager, or connect Meta's ads first
 - The call list (`lib/callList.js`) is in this public repository, and our own rules say it shouldn't be
 - Two basements: a yes or changes on the ad, reel and email. Before any go out: call the demo line as if your heat were
@@ -35,6 +37,7 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 ## Done
 
+- Reply desk, budget watcher and review collector added, with a daily spend check and rules for asking for reviews
 - Research team and numbers team added, with a playbook and a calculator that says when a winner is real
 - Resend, Gmail and Airtable connected, and the approval rules checked against their tools
 

@@ -30,6 +30,10 @@
       "mcp__*Meta*__*write*",
       "mcp__*Meta*__*activate*",
       "mcp__*Meta*__*delete*",
+      "mcp__*Meta*__*pause*",
+      "mcp__*Meta*__*send*",
+      "mcp__*Meta*__*reply*",
+      "mcp__*Meta*__*publish*",
       "Bash(*api.resend.com*)",
       "Bash(*graph.facebook.com*)"
     ]

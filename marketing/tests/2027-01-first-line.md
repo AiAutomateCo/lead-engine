@@ -26,7 +26,7 @@ businesses of any size (Census 2023: [with staff](https://www.census.gov/program
 
 **Ready by January 8**
 
-- The owner's yes to the ad and the spend
+- The owner's yes to the ad, the spending limit and the stop rule, agreed with `budget-watcher` and set in Meta too
 - Done: C's picture, `campaigns/2026-12-two-basements/ad-c.png`. It's `ad.html` with only the big line changed
 - Someone calls (708) 286-5133 as if their heat were really out, and hears early that it's a demo and nobody is coming. If they don't, fix that first: the
   test runs in Chicago's coldest weeks, and a real family could call
