@@ -26,3 +26,11 @@ Nothing yet.
 - **Polished or phone-shot doesn't matter much.** Both reached about 19 times. Same source.
 - **Story first, AI second.** Eleven of twelve fresh Shorts about missed calls or AI answering had 50 views or fewer. The one that took off opened on a
   customer's gripe about a bill. A small sample. ([trends, December 24, 2026](research/2026-12-24-trends.md))
+- **An angle nobody we checked is using: you already paid for that call.** Google charges shops that buy its Local Services Ads for a call missed in business
+  hours once the caller has stayed on more than 20 seconds. Only those shops, only those hours. Answering doesn't avoid the charge, so never say it does.
+  ([Google](https://support.google.com/localservices/answer/7195435?hl=en), read December 24, 2026)
+- **Don't lead with price or "free trial".** Rivals start near $49 a month and most offer a free week. ([ads, December 24, 2026](research/2026-12-24-ads.md))
+- **Show the product in the first two seconds, and make it work with the sound off.** Meta's study of 500+ ads, 2022; Meta sells ads.
+  ([Social Media Today](https://www.socialmediatoday.com/news/Meta-Shares-Key-Video-Ad-Tips/638814/))
+- **Simple text and picture ads often beat expensive ones.** 550,000 Meta ads, late 2025; the source sells ad software.
+  ([Motion](https://runneth.com/library/talk/we-analyzed-500k-in-meta-ads-to-find-hooks-formats-that-always-win/))
