@@ -134,9 +134,11 @@ window.DURATION = T.stop;
 
 function draw(t) {
   const f = Math.round(t * FPS), cap = $("#cap"), l = lineAt(t); for (const p of document.querySelectorAll(".phone")) p.style.visibility = "hidden";
-  sn.clearRect(0, 0, W, H); show($("#head"), t < T.dolly + .75, 1 - ease(t, T.dolly, T.dolly + .5)); show($("#end"), t >= T.end); show($("#eg"), t >= T.call && t < T.text); cap.style.opacity = 1; let place = "55.5%", size = 58, top = 0; const high = () => { place = "19.5%"; size = 66; top = 1; };
+  sn.clearRect(0, 0, W, H); $("#out").style.opacity = 0; show($("#head"), t < T.dolly + .75, 1 - ease(t, T.dolly, T.dolly + .5)); show($("#end"), t >= T.end); show($("#eg"), t >= T.call && t < T.text); cap.style.opacity = 1; let place = "55.5%", size = 58, top = 0; const high = () => { place = "19.5%"; size = 66; top = 1; };
   if (t < T.ring) {                                                     // one night, two basements, one move
     const u = t - T.dolly, i = clamp(Math.round(u * FPS), 0, DOLLY - 1); u < .02 ? still("wide", f) : still(`d${i}`, f); snow(t, cam(Math.max(0, u)), cam(Math.max(0, u - .02)), { ground: mix(H * .47, H * 2, ease(u, .1, .8)) });
+    // her upstairs windows go dark with the furnace: shade everything above the window sill (3.17 m up in the set)
+    const c = cam(Math.max(0, u)); $("#out").style.height = `${(100 * (.5 - (3.133 - c[2]) / (1.41 - c[1]) / .9)).toFixed(2)}%`; $("#out").style.opacity = .97 * ease(u, 3.72, 4.4);
     if (t < T.dolly + .75) say($("#head"), T.lines[0], t, { all: true }); $("#head").style.transform = `scale(${1 + .3 * ease(t, T.dolly, T.dolly + .8)})`; place = "29%"; size = 64;
   } else if (t < T.call || (t >= T.text && t < T.end)) {                // his phone, on the stool
     const ringing = t < T.call, t0 = ringing ? T.ring : T.text, u = t - t0, m = ringing ? [-.012 + .010 * u, .002, .010 * u] : [.012 - .006 * u, .001, .004 + .006 * u];

@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="/marketing/studio/brand.css">
 <style>
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #out { position: absolute; left: 0; right: 0; top: 0; background: rgb(9, 15, 34); mix-blend-mode: multiply; opacity: 0; }
   #snow { filter: blur(1.1px); }
   .phone { position: absolute; left: 0; top: 0; width: 390px; height: 830px; transform-origin: 0 0; border-radius: 58px; overflow: hidden; color: #fff; font: 500 20px/1.25 Body, sans-serif; visibility: hidden; will-change: transform; }
   .phone::after { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, rgba(190, 215, 255, .13), rgba(190, 215, 255, .03) 34%, transparent 35%); }
@@ -46,6 +47,7 @@
   #dim { position: absolute; inset: 0; background: #000; opacity: 0; }
 </style>
 <canvas id="gl" width="1080" height="1920"></canvas>
+<div id="out"></div>
 <canvas id="snow" width="1080" height="1920"></canvas>
 
 <div class="phone" id="ring"><div class="in"><div class="island"></div><div class="bar"><span>9:14</span><span>5G</span></div>
