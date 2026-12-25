@@ -5,25 +5,49 @@ import "./hvac-draft.css";
 import LeadForm from "../LeadForm";
 import Calculator from "../components/Calculator";
 import Cta from "../components/Cta";
-import Depth from "../components/Depth";
 import Footer from "../components/Footer";
-import How from "../components/How";
-import Nav from "../components/Nav";
-import RingLink from "../components/RingLink";
-import Run from "../components/Run";
-import SmoothScroll from "../components/SmoothScroll";
-import Stage from "../components/Stage";
+import Logo from "../components/Logo";
 import CREDIT from "../components/credit";
 import { DEMO_NUMBER, DEMO_TEL } from "../components/demo-line";
-import SpotlightCard from "../components/react-bits/SpotlightCard";
+import Burner from "./Burner";
+import HeroScene from "./HeroScene";
 import PhoneBar from "./PhoneBar";
-import { NO_HEAT } from "./call";
 
-// A draft of the HVAC ad page in the home page's look. It shows on preview links and locally, and is a 404 on the live site.
+// A draft of the HVAC ad page: the website's theme, with its own picture (a cold night and a furnace burner).
+// It shows on preview links and locally, and is a 404 on the live site.
 export const viewport = { themeColor: "#000000" };
 export const metadata = { title: "AutomateCo | AI receptionist for Chicago HVAC shops (draft)", robots: { index: false, follow: false } };
 
-const PLANS = [
+// Runs before the page is drawn: the hero starts at the ringing phone if it can play, and is the finished picture if it can't.
+const PLAY = `if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&window.WebGLRenderingContext)document.documentElement.dataset.hero="play"`;
+
+// The example call. The names are made up and the number uses the reserved 555-01xx range.
+const AI = "AutomateCo", CALLER = "Caller";
+const CALL = [
+  ["9:42 PM", null, [[null, "Your phone rings. You're still on a job."]]],
+  ["9:42 PM", "It picks up", [
+    [AI, "Thanks for calling Maple Heating. We're closed, but I can get you booked. What's going on?"],
+    [CALLER, "The furnace quit and the house is freezing."],
+  ]],
+  ["9:43 PM", "It checks for gas", [
+    [AI, "Sorry to hear that. Do you smell any gas?"],
+    [CALLER, "No, it just stopped."],
+  ]],
+  ["9:44 PM", "It books the job", [
+    [AI, "Okay. The first opening is 7:30 tomorrow morning. Want it?"],
+    [CALLER, "Yes please. It's Nina Cole."],
+    [AI, "You're booked for 7:30, Nina. If you smell gas before then, leave the house and call 911."],
+  ]],
+];
+const TEXT = "Nina Cole, tomorrow, 7:30 AM. Furnace out, house is cold. No gas smell. ";
+
+const STEPS = [
+  ["15 minutes", "We set it up together", "It goes on the number you already have, with your prices, your hours and your open slots."],
+  ["14 days", "It takes real calls, free", "It only picks up when you can't. You get a summary of every call, so you can judge it on your own customers."],
+  ["After that", "You decide", "Leave it on and pay by the month, starting at $250. Cancel any time. Switch it off and you owe nothing."],
+];
+
+const PRICES = [
   ["AI receptionist", "$450", "Answers after hours and when you're busy, books the job, and texts you the details. Includes text-back."],
   ["Missed-call text-back", "$250", "Every missed call gets a text within seconds, from your own number."],
 ];
@@ -47,66 +71,83 @@ export default function HvacDraft() {
   if (process.env.VERCEL_ENV === "production") notFound();
   return (
     <div className="site look-black hvac-ad">
+      <script dangerouslySetInnerHTML={{ __html: PLAY }} />
       <a className="skip" href="#main">Skip to content</a>
-      <SmoothScroll />
-      <Stage look="black" later />
-      <Nav bare />
-      <Depth />
+      <header className="nav">
+        <div className="wrap nav-in">
+          <span className="logo"><Logo id="nav" /></span>
+          <Cta className="btn btn-sm">Try it free</Cta>
+        </div>
+      </header>
 
       <main id="main">
-        <section className="hero" id="top">
-          <div className="hero-ring" data-anchor="hero" />
-          <div className="wrap hero-in">
-            <p className="hero-for">For Chicago HVAC shops</p>
-            {/* plain text with a CSS flip, so it shows before any script has loaded */}
-            <h1>
-              <span><b>It&apos;s 9pm.</b> <b>The heat&apos;s out.</b></span>{" "}
-              <span><b>Who&apos;s answering</b> <b>your phone?</b></span>
-            </h1>
-            <p>
-              Our AI receptionist picks up when you can&apos;t, books the job on your schedule, and texts you the details.
-            </p>
-            <div className="actions">
-              <Cta>Start two free weeks</Cta>
-              <RingLink className="btn btn-line" href={DEMO_TEL}>Hear it now: {DEMO_NUMBER}</RingLink>
+        <section className="night" id="top">
+          <div className="sky" aria-hidden="true"><i /><i /></div>
+          <div className="wrap night-in">
+            <div className="night-words">
+              <p className="for">For Chicago HVAC shops</p>
+              <h1>
+                <span><b>It&apos;s 9pm.</b> <b>The heat&apos;s out.</b></span>{" "}
+                <span><b>Who&apos;s answering</b> <b>your phone?</b></span>
+              </h1>
+              <p>Our AI receptionist picks up when you can&apos;t, books the job on your schedule, and texts you the details.</p>
+              <div className="actions">
+                <Cta>Start two free weeks</Cta>
+                <a className="btn btn-line" href={DEMO_TEL}>Hear it now: {DEMO_NUMBER}</a>
+              </div>
+              <p className="terms">No contract. No card. Keep your number.</p>
             </div>
-            <p className="terms">No contract. No card. Keep your number.</p>
+            <HeroScene />
           </div>
         </section>
 
-        <section className="demo" id="demo" data-stage="call">
-          <div className="demo-wave" data-anchor="wave" />
-          <div className="wrap">
-            <Run call={NO_HEAT} title="Watch it take a no-heat call" ringing="Your phone rings. You're still on a job." />
-          </div>
-        </section>
+        <div className="solid">
+          <section className="log-call wrap" id="call">
+            <header>
+              <h2>Here&apos;s that call, start to finish</h2>
+              <p className="tag">Example call</p>
+            </header>
+            <div>
+              <ol className="line">
+                {CALL.map(([time, title, words], i) => (
+                  <li key={i}>
+                    <time>{time}</time>
+                    <div>
+                      {title && <h3>{title}</h3>}
+                      {words.map(([who, text]) => (who
+                        ? <p key={text} className={who === AI ? "said ai" : "said"}><b>{who}</b><span>{text}</span></p>
+                        : <p key={text} className="rings">{text}</p>
+                      ))}
+                    </div>
+                  </li>
+                ))}
+                <li className="you-get">
+                  <time>9:44 PM</time>
+                  <div><h3>You get a text</h3><p className="owner-text">{TEXT}<span>(312) 555-0147</span></p></div>
+                </li>
+              </ol>
+              <a className="btn btn-line" href={DEMO_TEL}>Call it yourself: {DEMO_NUMBER}</a>
+            </div>
+          </section>
 
-        <div className="solid" data-solid>
           <section className="cost wrap" id="cost">
             <header className="head"><h2>What do missed calls cost you?</h2></header>
             <Calculator start={450} unit="job" />
           </section>
-          <How />
-          <section className="wrap" id="prices">
-            <header className="head"><h2>Pick what fits your shop</h2></header>
-            <ul className="plans">
-              {PLANS.map(([name, price, text]) => (
-                <li key={name}>
-                  <SpotlightCard
-                    className="plate" data-tilt="" theme="dark" proximity={0} spotlightSize={420} spotlightColor="#8fc4ff" intensity={0.24} borderGlow={1}
-                    style={{ "--spotlight-card-surface": null, "--spotlight-card-border": null, "--spotlight-card-shadow": null }}
-                  >
-                    <div className="plate-copy" data-depth="-14">
-                      <h3>{name}</h3>
-                      <p className="price"><b>{price}</b> a month</p>
-                      <p>{text}</p>
-                    </div>
-                  </SpotlightCard>
-                </li>
+
+          <section className="wrap" id="how">
+            <header className="head"><h2>One short call, then two free weeks</h2></header>
+            <ol className="three">
+              {STEPS.map(([when, title, text]) => <li key={title}><p className="when">{when}</p><h3>{title}</h3><p>{text}</p></li>)}
+            </ol>
+            <ul className="price-list">
+              {PRICES.map(([name, price, text]) => (
+                <li key={name}><h3>{name}</h3><p>{text}</p><p className="much"><b>{price}</b> a month</p></li>
               ))}
             </ul>
-            <p className="plans-more">Add-ons from $100: Google review requests, past-customer campaigns, website chat.</p>
+            <p className="more">Add-ons from $100: Google review requests, past-customer campaigns, website chat.</p>
           </section>
+
           <section className="faq wrap" id="faq">
             <h2>Questions owners ask</h2>
             <div>
@@ -117,19 +158,15 @@ export default function HvacDraft() {
           </section>
         </div>
 
-        <section className="end" id="book">
-          <div className="wrap">
-            <div className="book">
-              <h2 className="book-offer">Two weeks free. <span>Then you decide.</span></h2>
-              <div className="book-copy">
-                <ul className="points">{POINTS.map((p) => <li key={p}>{p}</li>)}</ul>
-                <div className="book-ring" data-anchor="close" />
-              </div>
-              <div className="book-panel" data-rise=""><LeadForm short /></div>
-            </div>
+        <section className="signup" id="book">
+          <div className="wrap book">
+            <h2 className="book-offer">Two weeks free. <span>Then you decide.</span></h2>
+            <ul className="points">{POINTS.map((p) => <li key={p}>{p}</li>)}</ul>
+            <div className="book-panel"><LeadForm short /></div>
           </div>
-          <Footer credit={CREDIT} />
+          <Burner />
         </section>
+        <Footer credit={CREDIT} />
       </main>
       <PhoneBar />
     </div>

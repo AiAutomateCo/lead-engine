@@ -10,8 +10,7 @@ import { SERVICES, serviceTop } from "./services-data";
 
 const LINKS = [["#problem", "The problem"], ["#how", "How it works"], ["#demo", "Demo"], ["#faq", "Questions"], ["#contact", "Contact"]];
 
-// `bare` is for ad pages: the logo and one button, nothing that leads away.
-export default function Nav({ bare }) {
+export default function Nav() {
   const ref = useRef(null);
   const lenis = useLenis();
   const [open, setOpen] = useState(null); // null | "services" | "all" (the phone menu)
@@ -46,17 +45,6 @@ export default function Nav({ bare }) {
     setOpen(null);
     lenis?.scrollTo(serviceTop(id));
   };
-
-  if (bare) {
-    return (
-      <header className="nav" ref={ref}>
-        <div className="wrap nav-in">
-          <span className="logo"><Logo id="nav" /></span>
-          <Cta className="btn btn-sm">Try it free</Cta>
-        </div>
-      </header>
-    );
-  }
 
   const services = SERVICES.map((s) => (
     <a key={s.id} className="menu-item" href={`#${s.id}`} onClick={go(s.id)}>

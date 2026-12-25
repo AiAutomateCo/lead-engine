@@ -42,7 +42,10 @@ Nothing is sent, posted or paid for until you say yes.
 - `app/silver/`: the earlier silver version with dark and light mode. It only shows on previews and locally; the live site returns a 404
 - `app/components/Logo.js`: the logo (the Loop mark and lettering). `app/icon.svg` is the browser-tab version
 - `app/hvac/`: the HVAC landing page for ads (`/hvac`), with its own styles
-- `app/hvac-draft/`: a draft of that page in the home page's look, built from the home page's parts (`Run`, `Calculator`, `How` and so on, with a few settings). Like the silver version, it's a 404 on the live site
+- `app/hvac-draft/`: a draft of a new HVAC ad page: the site's black, blue and silver, with its own picture (a cold night and a furnace burner) and no 3D. Like the silver version, it's a 404 on the live site
+  - `flame.js` draws the burner and its flames (one small WebGL shader), `Burner.js` runs it, `HeroScene.js` plays the call and then lights it
+  - `public/burner-lit.webp` and `burner-dark.webp` are the same drawing saved as pictures, for phones that can't run it or have motion turned off. If you change `flame.js`, save them again
+  - `public/chicago-cold*.webp`: the skyline, darker and colder. It needs the same credit
 - `app/LeadForm.js`: the "Have us call you" form. `short` is the version for ad pages
 - `app/components/Book.js`: the Calendly booking calendar (the link is at the top of the file)
 - `app/components/services-data.js`: service names, prices and descriptions

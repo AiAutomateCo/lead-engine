@@ -15,7 +15,8 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 ## Waiting for the owner
 
-- The new HVAC page, a draft at `/hvac-draft` that matches the home page (previews only; the live site returns a 404): a yes, or changes. To go live, the reviewer checks it,
+- The new HVAC page, a draft at `/hvac-draft` (previews only; the live site returns a 404): a yes, or changes. The owner wanted the website's theme but its own look, with no
+  ring, so the second version has a snowy night, an example call and a row of blue furnace flames. To go live, the reviewer checks it,
   then it replaces `/hvac`. That has to happen before January 11 or after the first test is read, because the page can't change while the test runs
 - The most you'd pay for one lead. Not decided yet; look again once the first test has run. Without it, the budget watcher can't tell whether an ad is losing money
 - A Google Business Profile link, if there is one, so customers have somewhere to leave a review

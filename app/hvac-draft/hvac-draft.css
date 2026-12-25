@@ -1,39 +1,98 @@
-/* The HVAC ad page. Everything here is what site.css and black.css don't cover. */
+/* The HVAC ad page: the website's black, blue and silver, with its own picture and layouts.
+   Everything here is what site.css and black.css don't cover. */
 
-/* hero: a longer headline than the home page's, so it's smaller and breaks between phrases */
-.hvac-ad .hero .hero-for { margin: 0 0 16px; font-size: 17px; font-weight: 600; color: var(--you); }
-@media (min-width: 1101px) { .hvac-ad .hero-ring { right: -20vw; } } /* clear of the headline */
-.hvac-ad .hero h1 { font-size: clamp(34px, 3.15vw, 60px); white-space: normal !important; }
-.hvac-ad .hero h1 span { display: block; perspective: 420px; }
-.hvac-ad .hero h1 b { display: inline-block; font-weight: inherit; transform-origin: 50% 100%; }
-@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-  .hvac-ad .hero h1 b { animation: flip-up .8s var(--out) backwards; }
-  .hvac-ad .hero h1 b + b { animation-delay: .12s; }
-  .hvac-ad .hero h1 span + span b { animation-delay: .24s; }
-  .hvac-ad .hero h1 span + span b + b { animation-delay: .36s; }
-}
-@keyframes flip-up { from { opacity: 0; transform: rotateX(-90deg); } }
+.hvac-ad .nav { background: rgba(0, 0, 0, .9); }
+.hvac-ad .night, .signup { scroll-margin-top: 0; }
 
-/* the same skyline picture the 3D scene uses, so slow phones never show an empty black top while it loads */
-.hvac-ad .stage { background: #000 url(/chicago.webp) center / cover no-repeat; }
-@media (max-width: 760px) { .hvac-ad .stage { background-image: url(/chicago-tall.webp); } }
+/* hero: words on one side, a cold night on the other */
+.night { position: relative; min-height: 100svh; display: grid; align-items: center; overflow: hidden; background: #000; }
+.sky { position: absolute; inset: 0; overflow: hidden; background: url(/chicago-cold.webp) 100% 40% / cover no-repeat; }
+.sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .62) 20%, rgba(0, 0, 0, .3) 46%, transparent 62%), linear-gradient(transparent 38%, rgba(0, 0, 0, .5) 56%, rgba(0, 0, 0, .5) 66%, rgba(0, 0, 0, .8) 88%, #000); } /* the city is darkest behind the flames and the words */
+/* snow: two repeating pictures of flakes, tipped a little and each moved by exactly one repeat */
+.sky i { position: absolute; inset: -900px -160px -160px; transform: rotate(5deg); animation: snow 34s linear infinite; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='620' height='760' stroke='%23dfe9f7' stroke-linecap='round'%3E%3Cpath stroke-width='1.5' opacity='0.45' d='M467 577h0M480 466h0M524 605h0M198 193h0M528 491h0M194 100h0M461 314h0M149 96h0M555 714h0M46 613h0M409 467h0M165 642h0M19 545h0M68 64h0M40 198h0M251 618h0M34 479h0M338 455h0M609 204h0M535 243h0M305 515h0M8 682h0M91 472h0M288 420h0M568 89h0M264 326h0M239 529h0M299 34h0M75 580h0M114 414h0'/%3E%3Cpath stroke-width='2.1' opacity='0.6' d='M114 301h0M399 72h0M21 705h0M4 222h0M218 57h0M485 388h0M410 433h0M78 583h0M207 695h0M280 348h0M93 322h0M344 19h0M423 124h0M141 256h0M107 15h0M65 480h0M502 185h0M576 196h0M462 525h0M199 753h0'/%3E%3Cpath stroke-width='2.8' opacity='0.65' d='M138 433h0M396 123h0M408 434h0M221 4h0M280 610h0M315 24h0M219 195h0'/%3E%3C/svg%3E"); --down: 760px; --tip: 5deg; }
+.sky i + i { transform: rotate(9deg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='540' height='640' stroke='%23dfe9f7' stroke-linecap='round'%3E%3Cpath stroke-width='2.8' opacity='0.55' d='M407 620h0M106 47h0M153 222h0M456 268h0M13 628h0M340 307h0M399 79h0M80 96h0M217 600h0'/%3E%3Cpath stroke-width='3.6' opacity='0.6' d='M252 19h0M381 384h0M468 134h0M499 592h0M142 399h0M191 161h0'/%3E%3Cpath stroke-width='4.6' opacity='0.5' d='M322 237h0M259 198h0M166 571h0'/%3E%3C/svg%3E"); --down: 640px; --tip: 9deg; animation-duration: 22s; }
+@keyframes snow { from { transform: rotate(var(--tip)); } to { transform: rotate(var(--tip)) translate3d(0, var(--down), 0); } }
 
-/* the example call */
-.hvac-ad .run-tag { display: none; }
-.stage-off .hvac-ad .demo-wave { display: none; } /* nothing to draw in it without the 3D scene */
-.stage-off .hvac-ad .demo { background: rgba(0, 0, 0, .6); }
+.night-in { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: 96px 0 48px; }
+.night .for { font-size: 17px; font-weight: 600; color: var(--you); margin-bottom: 18px; }
+.night h1 { font-size: clamp(38px, 4.2vw, 78px); line-height: 1.02; letter-spacing: -.045em; }
+.night h1 span { display: block; }
+.night h1 b { display: inline-block; font-weight: inherit; }
+.night h1 + p { max-width: 25em; margin: 26px 0 30px; font-size: clamp(18px, 1.45vw, 21px); }
 
-/* prices */
-.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-.plans > li { display: grid; }
-.site .plans .plate { grid-template-columns: minmax(0, 1fr); height: auto; }
-.site .plans-more { margin-top: 44px; font-size: 20px; color: var(--soft); }
+/* the picture: the call, over the burner */
+.scene { --lit: 1; position: relative; }
+html[data-hero=play] .scene:not([data-step="2"]) { --lit: 0; }
+.scene::before { content: ""; position: absolute; inset: 20% -30% -34% -14%; background: radial-gradient(closest-side, rgba(24, 84, 255, .34), rgba(14, 50, 190, .14) 55%, transparent); opacity: var(--lit); transition: opacity 1.6s .3s; }
+.call-card { position: relative; z-index: 1; width: min(100%, 480px); margin-left: 7%; padding: 22px 26px 30px; border-radius: 10px; background: linear-gradient(170deg, #12161d, #06080c 46%, #0a0d13);
+  box-shadow: inset 0 0 0 1px rgba(150, 163, 182, .5), inset 0 2px 0 rgba(206, 216, 230, .55), 0 10px 0 #0b0e13, 0 40px 60px -20px #000; }
+.call-card::after { content: ""; position: absolute; inset: 0 0 -10px; border-radius: inherit; pointer-events: none; opacity: var(--lit); transition: opacity 1.4s .5s;
+  background: linear-gradient(transparent 38%, rgba(26, 88, 255, .16) 72%, rgba(46, 116, 255, .42)); box-shadow: inset 0 -2px 0 rgba(120, 178, 255, .85); }
+.call-top { display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; color: var(--soft); }
+.call-card ol { display: grid; margin-top: 14px !important; }
+.call-card li { grid-area: 1 / 1; opacity: 0; transition: opacity .35s; }
+.call-card li b { display: block; font: 500 clamp(30px, 2.9vw, 46px)/1.08 var(--font-display), system-ui, sans-serif; letter-spacing: -.04em; margin-bottom: 10px; }
+.call-card li:nth-child(2) b { font-size: clamp(24px, 2.35vw, 37px); white-space: nowrap; }
+.call-card li span { display: block; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; }
+.call-card li:last-child { opacity: 1; }
+html[data-hero=play] .scene:not([data-step="2"]) li:last-child { opacity: 0; }
+html[data-hero=play] .scene[data-step="0"] li:nth-child(1), html[data-hero=play] .scene[data-step="1"] li:nth-child(2) { opacity: 1; }
+html[data-hero=play] .scene[data-step="0"] li:nth-child(1) b { animation: ringing 1.1s .1s 2; }
+@keyframes ringing { 0%, 40%, 100% { transform: none; } 5%, 15%, 25%, 35% { transform: translateX(-2px); } 10%, 20%, 30% { transform: translateX(2px); } }
+.call-bar { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; height: 4px; overflow: hidden; border-radius: 0 0 10px 10px; }
+.call-bar i { background: linear-gradient(90deg, #2461e6, #7fa6ff); transition: opacity .4s; }
+html[data-hero=play] .scene[data-step="0"] .call-bar i + i, html[data-hero=play] .scene[data-step="1"] .call-bar i:last-child { opacity: .16; }
 
-/* sign-up */
-.points { display: grid; gap: 16px; font-size: 20px; line-height: 1.4; }
+/* the burner. The still pictures are the same drawing, saved: see flame.js */
+.burner { --tall: clamp(200px, 21vw, 380px); position: relative; height: var(--tall); background: url(/burner-lit.webp) 0 0 / auto 100% repeat-x; }
+html[data-hero=play] .scene .burner { background-image: url(/burner-dark.webp); }
+.burner.is-live, html[data-hero=play] .scene .burner.is-live { background: none; }
+.burner canvas { display: block; width: 100%; height: 100%; }
+.scene .burner { margin-top: calc(var(--tall) * -.17); margin-right: calc((min(1280px, 100vw - 2 * clamp(20px, 4vw, 56px)) - 100vw) / 2); }
+/* the steel plate that closes its left end */
+.scene .burner::before { content: ""; position: absolute; left: -10px; bottom: 9%; width: 12px; height: 27%; border-radius: 2px; background: linear-gradient(90deg, #232a34, #8c97a6 40%, #39424f 70%, #12161c); }
+
+/* the call: times down a steel line */
+.log-call { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(32px, 5vw, 80px); align-items: start; }
+.log-call > header { position: sticky; top: 112px; }
+.tag { width: fit-content; margin-top: 22px !important; padding: 7px 14px; font-size: 16px; font-weight: 600; color: var(--soft); border-radius: 6px; box-shadow: inset 0 0 0 1px var(--rule); }
+.line > li { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 56px; padding-bottom: 46px; }
+.line time { font: 500 21px/1.3 var(--font-display), system-ui, sans-serif; letter-spacing: -.03em; color: var(--us); white-space: nowrap; }
+.line > li::before { content: ""; position: absolute; left: 131px; top: 8px; bottom: -8px; width: 2px; background: rgba(150, 163, 182, .34); }
+.line > li::after { content: ""; position: absolute; left: 126px; top: 8px; width: 12px; height: 12px; border-radius: 2px; background: #8d98a7; transform: rotate(45deg); }
+.line > li:nth-last-child(2)::before { background: linear-gradient(rgba(150, 163, 182, .34) 30%, #2f74ff); }
+.line > .you-get { padding-bottom: 0; }
+.line > .you-get::before { display: none; }
+.line > .you-get::after { background: #5b93ff; box-shadow: 0 0 18px 2px rgba(60, 125, 255, .8); }
+.line h3 { font-size: 26px; margin-bottom: 14px; }
+.line .rings { font-size: 24px; line-height: 1.3; }
+.said { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 16px; font-size: 19px; line-height: 1.5; }
+.said + .said { margin-top: 10px !important; }
+.said b { font-weight: 600; color: var(--you); }
+.said.ai b { color: var(--us); }
+.site .owner-text { padding: clamp(22px, 2.8vw, 38px) clamp(20px, 3vw, 42px); font-size: clamp(23px, 2.35vw, 34px); line-height: 1.32; font-weight: 500; letter-spacing: -.015em; color: #fff; border-radius: 18px 18px 18px 4px; background: linear-gradient(160deg, #2a68ef, #1149cb 52%, #0c3aa8); box-shadow: inset 0 1px 0 rgba(190, 212, 255, .8), 0 8px 0 #051a56, 0 40px 80px -30px rgba(30, 95, 255, .75); }
+.log-call .btn { margin: 52px 0 6px 160px; }
+
+.owner-text span { white-space: nowrap; }
+
+/* the offer: three steps in plain words, then a price list */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(28px, 4vw, 60px); }
+.three .when { font-weight: 600; color: var(--you); margin-bottom: 8px; }
+.three h3 { font-size: clamp(23px, 2vw, 30px); margin-bottom: 12px; }
+.price-list { margin-top: clamp(48px, 5vw, 76px) !important; border-top: 2px solid rgba(150, 163, 182, .55); }
+.price-list li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 8px clamp(24px, 4vw, 56px); align-items: baseline; padding: 30px 0; border-bottom: 1px solid var(--rule); }
+.price-list h3 { font-size: clamp(24px, 2.2vw, 32px); }
+.much { text-align: right; color: var(--soft); }
+.much b { font: 500 clamp(38px, 4vw, 58px)/1 var(--font-display), system-ui, sans-serif; letter-spacing: -.045em; color: var(--text); margin-right: 6px; }
+.more { padding-top: 26px; font-size: 19px; color: var(--soft); }
+
+/* sign-up, lit from below by the burner */
+.signup { position: relative; padding-top: clamp(96px, 10vw, 150px); overflow: hidden; background: linear-gradient(#000 30%, #020817 72%, #051746 92%, #041038); }
+.points { display: grid; align-content: start; gap: 22px; padding-top: 14px !important; font-size: clamp(20px, 1.7vw, 25px); line-height: 1.35; text-wrap: balance; }
 .points li { position: relative; padding-left: 32px; }
-.points li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 12px; height: 12px; border-radius: 2px; transform: rotate(45deg); background: var(--lamp); }
-.hvac-ad .book-ring { margin-top: 28px; }
+.points li::before { content: ""; position: absolute; left: 3px; top: .45em; width: 12px; height: 12px; border-radius: 2px; transform: rotate(45deg); background: var(--lamp); }
+.signup .burner { --tall: 190px; margin-top: 6px; margin-bottom: -20px; }
+.hvac-ad footer { padding-top: clamp(56px, 6vw, 90px); }
 
 /* easy to hit with a thumb */
 .site.hvac-ad input[type=range] { height: 44px; }
@@ -42,22 +101,47 @@
 
 .phone-bar { display: none; }
 
+@media (max-width: 960px) {
+  /* one column: the picture is a band above the words */
+  .night { align-items: end; }
+  .sky { inset: 0 0 auto; height: 430px; background: url(/chicago-cold-small.webp) 60% 0 / auto 420px no-repeat; }
+  .sky::after { background: linear-gradient(transparent 120px, rgba(0, 0, 0, .64) 236px, rgba(0, 0, 0, .7) 320px, #000 410px); }
+  .night-in { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 78px 0 26px; }
+  .scene { order: -1; }
+  .scene::before { inset: 10% -20% -10%; }
+  .call-card { width: 100%; margin-left: 0; padding: 14px 18px 18px; }
+  .call-top { font-size: 15px; }
+  .call-card ol { margin-top: 5px !important; }
+  .call-card li b, .call-card li:nth-child(2) b { font-size: 25px; margin-bottom: 4px; }
+  .call-card li span { font-size: 16.5px; line-height: 1.32; }
+  .scene .burner { --tall: 136px; margin-inline: calc(-1 * clamp(20px, 4vw, 56px)); }
+  .scene .burner::before { display: none; }
+  .night .for { margin-bottom: 10px; }
+  .night h1 { font-size: clamp(27px, 9.2vw, 64px); }
+  .night h1 + p { margin: 16px 0 20px; }
+  .log-call { grid-template-columns: minmax(0, 1fr); }
+  .log-call > header { position: static; }
+  .three { grid-template-columns: minmax(0, 1fr); }
+  .price-list li { grid-template-columns: minmax(0, 1fr); padding: 26px 0; gap: 10px; }
+  .much { text-align: left; }
+}
 @media (max-width: 760px) {
-  /* words first: on a phone nothing in the hero waits for an animation */
-  .hvac-ad .hero :is(p, .actions) { animation: none; }
-  .hvac-ad .hero h1 { font-size: clamp(27px, 9.2vw, 58px); }
-  .hvac-ad .hero .hero-for { margin-bottom: 12px; }
-  .hvac-ad .hero::after { inset: 0; background: linear-gradient(transparent 33%, rgba(0, 0, 0, .82) 41%, rgba(0, 0, 0, .5)); } /* keeps the city lights off the words */
-  .hvac-ad .hero-ring { width: 84vw; right: -8vw; top: -5vw; } /* the words start below it */
-  .hvac-ad [data-rise] { transform: none !important; } /* tall cards tipping up leave a screen of empty space above them */
-  /* the call comes before its button, and its label stays in view while it plays */
-  .hvac-ad .run-setup { display: contents; }
-  .hvac-ad .run-setup .btn { order: 3; margin-top: 0; }
-  .hvac-ad .run-tag { display: block; position: sticky; top: 64px; z-index: 1; margin-inline: -4px; padding: 12px 4px 8px; font-size: 16px; font-weight: 600; color: var(--soft); background: #030407; }
-  .hvac-ad .controls { grid-template-columns: 46px 1fr; }
-  .hvac-ad .controls span { display: none; } /* it's at the top of the call instead, where it stays in view */
-  .plans { grid-template-columns: minmax(0, 1fr); gap: 34px; }
-  .hvac-ad .plate-copy { padding-bottom: 28px; }
+  .night .btn { width: 100%; }
+  .signup { padding-top: 90px; }
+  .signup .points { margin-bottom: 0; }
+  .signup .burner { --tall: 130px; margin-top: 0; margin-bottom: -14px; }
+  /* the label stays in view while the call is read */
+  .log-call > header { display: contents; }
+  .log-call > header h2 { margin-bottom: -8px; }
+  .log-call .tag { position: sticky; top: 64px; z-index: 2; width: auto; margin: 0 calc(-1 * clamp(20px, 4vw, 56px)) !important; padding: 10px clamp(20px, 4vw, 56px); border-radius: 0; background: #06080c; box-shadow: 0 1px 0 var(--rule); }
+  .line > li { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 0 0 38px 30px; }
+  .line > li::before { left: 6px; }
+  .line > li::after { left: 1px; }
+  .line time { font-size: 18px; }
+  .line h3 { font-size: 24px; margin-bottom: 10px; }
+  .said { grid-template-columns: minmax(0, 1fr); font-size: 18px; }
+  .site .owner-text { margin-left: -4px; }
+  .log-call .btn { width: 100%; margin: 40px 0 0; }
   .phone-bar { display: block; position: fixed; inset: auto 0 0; z-index: 18; padding: 10px 20px calc(18px + env(safe-area-inset-bottom)); background: var(--nav); box-shadow: 0 -1px 0 var(--rule);
     visibility: hidden; transform: translateY(100%); transition: transform .35s var(--out), visibility 0s .35s; }
   .phone-bar.is-on { visibility: visible; transform: none; transition-delay: 0s; }
@@ -65,7 +149,13 @@
 }
 /* short phones, and phones inside the Facebook and Instagram apps: the buttons matter more than the picture */
 @media (max-width: 760px) and (max-height: 760px) and (orientation: portrait) {
-  .hvac-ad .hero-ring { width: 62vw; right: -14vw; top: -6vw; }
-  .hvac-ad .hero-in { padding-top: 45vw; }
+  .night-in { gap: 4px; padding-top: 70px; }
+  .call-card { padding: 9px 16px 12px; }
+  .call-card li b, .call-card li:nth-child(2) b { font-size: 21px; margin-bottom: 1px; }
+  .call-card li span { font-size: 15.5px; line-height: 1.25; }
+  .scene .burner { --tall: 92px; }
+  .night h1 { font-size: clamp(26px, 8.2vw, 40px); }
+  .night h1 + p { margin: 12px 0 14px; font-size: 16.5px; line-height: 1.45; }
 }
 @media (max-width: 369px) { .hvac-ad .nav .logo-word { display: block; } } /* there's no menu here, so the name fits */
+@media (prefers-reduced-motion: no-preference) { html:has(.hvac-ad) { scroll-behavior: smooth; } }
