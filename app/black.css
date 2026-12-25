@@ -47,3 +47,8 @@
 .credit { font-size: 14px; color: var(--soft); padding: 0 48px 26px 0; max-width: 78ch; }
 .credit summary { cursor: pointer; width: fit-content; min-height: 24px; }
 .credit p { margin-top: 10px; }
+
+/* phones held upright: the ring is small and sits in the sky, clear of the tower and the rooftops */
+@media (max-width: 760px) and (orientation: portrait) {
+  .look-black .hero-ring { width: min(42vw, 20svh); right: 6vw; top: 78px; transform: none; }
+}
