@@ -1,5 +1,7 @@
 # Second test: which Hands full line gets HVAC people to click
 
+**On hold since December 25, 2026:** the owner wants videos, not pictures. The next test comes out of the [January videos](2027-01-videos.md).
+
 Planned December 24, 2026, as a practice run. Nothing is running. It comes after the [January test](2027-01-first-line.md) and copies its setup, so
 only what's new is here. Campaign: [Hands full](../campaigns/2027-01-hands-full/brief.md).
 

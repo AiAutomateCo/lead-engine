@@ -1,5 +1,7 @@
 # First test: which first line gets HVAC people to click
 
+**Replaced on December 25, 2026** by the [video test](2027-01-videos.md): the owner wants to run videos, not pictures. The pictures stay as a backup.
+
 Planned December 24, 2026. Nothing is running. The lines and how they compared: [`2027-01-first-line-versions.md`](2027-01-first-line-versions.md).
 
 **What it can tell us:** whether one line gets about twice the clicks of the other, among people in heating and plumbing. **What it can't:** which line

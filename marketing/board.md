@@ -10,8 +10,8 @@ The director keeps this current. Newest first. No personal data, spend or result
 - **Two basements**, winter campaign for HVAC shops: still ad, reel and one follow-up email made and reviewed.
   The reel was rebuilt in 3D with natural voices, then given a livelier narrator and music on December 25 (32 seconds). The still ad keeps the older flat drawing. Nothing is sent or live. Files: `campaigns/2026-12-two-basements/`
 
-- **First test**: which first line gets clicks, "two basements" or "answered the phone with your nose". Both ads and the plan are made.
-  Would run January 11 to 24. Nothing is live. Files: `tests/2027-01-first-line.md`
+- **First test, now with videos**: the owner wants to run videos, not pictures (December 25). Hands full (15 seconds) against Two basements (32 seconds), January 11 to 24, in
+  Reels and Stories. The picture tests are on hold. Nothing is live. Files: `tests/2027-01-videos.md`
 
 ## Waiting for the owner
 
@@ -24,7 +24,7 @@ The director keeps this current. Newest first. No personal data, spend or result
 - The most you'd pay for one lead. Not decided yet; look again once the first test has run. Without it, the budget watcher can't tell whether an ad is losing money
 - A Google Business Profile link, if there is one, so customers have somewhere to leave a review
 - The demo line works (the owner, December 24). Still to confirm: does it say early in the call that it's a demo? Every ad, post and call script waits on this
-- First test: a yes or no to the two ads and the spend, by January 8. Then set it up in Ads Manager, or connect Meta's ads first
+- First test: a yes or no to the two videos and the spend, by January 8. Then set it up in Ads Manager, or connect Meta's ads first
 - The call list (`lib/callList.js`) is in this public repository, and our own rules say it shouldn't be
 - Two basements: a yes or changes on the ad, reel and email. Before any go out: play the reel with sound, and give the name and mailing address for the email
 - Make this GitHub repository private, so plans, budgets and results can be kept here. Check the Vercel plan first: on the free plan,
