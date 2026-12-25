@@ -1,9 +1,10 @@
 """Cuts the takes, adds the sounds and writes the finished soundtrack plus timeline.js for the picture."""
-import numpy as np, json, subprocess, sys, wave
-import sfx; from sfx import SR, filt, fade, room, norm
-NARR = sys.argv[1] if len(sys.argv) > 1 else "takes/n2_warm_12"; OUT = sys.argv[2] if len(sys.argv) > 2 else ".."
+import numpy as np, json, pathlib, subprocess, sys, wave
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4] / "studio/music"))
+import sfx; from sfx import SR, filt, fade, room, norm; from bed import bed as song
+NARR = sys.argv[1] if len(sys.argv) > 1 else "takes/narrator_spark_12"; OUT = sys.argv[2] if len(sys.argv) > 2 else ".."
 def load(p, tempo=1.):
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", p + ".wav", "-af", f"atempo={tempo}", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", p + ".flac", "-af", f"atempo={tempo}", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
     return np.frombuffer(r, np.float32).astype(np.float64)
 W = {k: json.load(open(f"{v}.json")) for k, v in dict(n=NARR, a="takes/ai_31", c="takes/caller_41").items()}
 SRC = dict(n=load(NARR), a=load("takes/ai_31"), c=load("takes/caller_41"))
@@ -70,7 +71,7 @@ t = say("ai", "a", 8, 9, t + .15, "Oh no."); t = say("ai", "a", 10, 18, t + .04,
 T["yes"] = t + .02
 t = say("caller", "c", 10, 11, t + .10, "Oh, yes."); t = say("caller", "c", 12, 13, t + .05, "Yes, please.")
 T["text"] = t + .18
-i0 = next(i for i, w in enumerate(W["n"]) if w[2].lower().startswith("that") and w[0] > 7.5)
+i0 = 23; assert len(W["n"]) == 53 and W["n"][i0][2].lower().startswith("that"), [w[2] for w in W["n"]]
 t = say("n", "n", i0, i0 + 4, T["text"] + .25, "That's what our AI does."); T["ding"] = t + .02
 t = say("n", "n", i0 + 5, i0 + 13, t + .30, "It books the job, and texts you the details.")
 T["end"] = t + .22
@@ -93,7 +94,11 @@ bed(fire, T["flames"], T["yes"], .55, .03, .03); bed(wind, T["yes"], T["text"], 
 bed(fire, T["text"], T["stop"], .38, .03, 1.2); put(room(sfx.buzz(.22), .2, .15), T["ding"], .24); put(room(sfx.message(), .3, .25), T["ding"] + .02, .42)
 digits = "7082865133"; T["keys"] = [round(T["dial"] + .15 + i * .165 + (.12 if i > 2 else 0) + (.12 if i > 5 else 0), 3) for i in range(10)]
 for d, at in zip(digits, T["keys"]): put(sfx.key(d), at, .085)
-pad = np.concatenate([sfx.pad(T["text"] - .3, (45, 52, 57, 60)), sfx.pad(41 - T["text"], (41, 53, 57, 60, 64))]); bed(pad, .2, T["ring"], .5, 1.5, .6); bed(pad[int(T["text"] * SR):], T["text"], T["stop"], .85, .8, 1.6)
+# music: the band plays until her furnace dies, stays out of the way on the phone call, and comes back in full on "That's what our AI does"
+off = D + 3.32; drop = T["text"] + .25; lev = lambda x, *p: x * np.interp(np.arange(len(x)) / SR, *zip(*p)); TUNE = "downtown-boogie.mp3"      # 105 beats a minute; bars start at .06 + 2.2857 n
+intro = lev(song(TUNE, 42, SR, (18.346, .04), [(0, 1), (off, 1), (off + .3, 0), (42, 0)], duck, .42), (0, 1), (off, 1), (off + .4, 0))
+outro = lev(song(TUNE, 42, SR, (36.631, drop), [(0, 0), (drop - .04, 0), (drop + .02, 1), (42, 1)], duck, .42), (0, 0), (T["pickup"] + .2, 0), (T["pickup"] + 2.2, .5), (drop - .04, .5), (drop + .02, 1), (T["stop"] - 1.5, 1), (T["stop"] - .15, 0))
+mix += (intro + outro)[:len(mix)] * .14
 mix = mix[:n]; mix = np.tanh(mix / np.abs(mix).max() * 1.25) / np.tanh(1.25) * .89
 with wave.open(f"{OUT}/mix.wav", "wb") as f:
     f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((mix * 32767).astype(np.int16).tobytes())

@@ -1,10 +1,11 @@
 """Cuts the take we kept into lines, adds the sounds, and writes the soundtrack plus timeline.js for the picture.
-Run: python mix.py <take without .wav> <where the soundtrack goes>     (needs numpy, ffmpeg and the take's word times from words.py)"""
+Run: python mix.py <take without .flac> <where the soundtrack goes>     (needs numpy, ffmpeg and the take's word times from words.py)"""
 import json, pathlib, subprocess, sys, wave, numpy as np
 import sounds as S
 from sounds import SR, filt, fade, room, norm
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4] / "studio/music")); from bed import bed
 HERE = pathlib.Path(__file__).resolve().parent; TAKE = sys.argv[1]; OUT = sys.argv[2]; P = json.loads((HERE / "pace.json").read_text())
-raw = subprocess.run(["ffmpeg", "-v", "error", "-i", TAKE + ".wav", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout; X = np.frombuffer(raw, np.float32).astype(float); W = json.load(open(TAKE + ".json"))
+raw = subprocess.run(["ffmpeg", "-v", "error", "-i", TAKE + ".flac", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout; X = np.frombuffer(raw, np.float32).astype(float); W = json.load(open(TAKE + ".json"))
 SAY = ["Both hands in a furnace.", "Guess what's ringing.", "Leave it.", "Our AI picks up.", "Job's booked.", "You never stood up.", "Don't believe me?", "Call it.", "Pretend your heat's out."]
 assert len(W) == sum(len(s.split()) for s in SAY), f"The take has {len(W)} words, the script {sum(len(s.split()) for s in SAY)}: {[w[2] for w in W]}"
 # where each line really starts and stops in the take, from the sound itself (word times can be a quarter second off)
@@ -55,10 +56,13 @@ for n, g in P["ratchets"]: put(room(S.ratchet(7, .058, seed=n + 3), .28, .2), T[
 for a, g in P["cloth"]: put(S.cloth(), T[a[0]] + a[1], g)
 put(room(S.floor_buzz(.16, 9), .2, .12), T["ding"], P["buzz_gain"] * .8); put(room(S.message(), .3, .2), T["ding"] + .02, P["ding_gain"])
 far = room(voice[:end + SR], .16, .055)[:len(mix)]; full = mix.copy(); full[:len(far)] += far
+# ---- music: a radio in the basement until the AI picks up, then the full band lands on that word
+M = P["music"]; song = bed(M["file"], 30, SR, (M["drop"], T["pick"]), [(0, 0), (T["pick"] - .03, 0), (T["pick"] + .03, 1), (30, 1)], duck, M["under"]) * M["gain"]
+song *= np.interp(np.arange(len(song)) / SR, [0, .35, T["pick"] - .03, T["pick"] + .03, T["stop"] - 1.3, T["stop"] - .1], [0, M["radio"], M["radio"], 1, 1, 0]); full += song[:len(full)]
 full = full[:end]; full[-int(.35 * SR):] *= np.linspace(1, 0, int(.35 * SR)); full = np.tanh(full / np.abs(full).max() * 1.2) / np.tanh(1.2) * .89
 def save(name, x):
     with wave.open(f"{OUT}/{name}", "wb") as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((x * 32767).astype(np.int16).tobytes())
-save("mix.wav", full); post = full[:int(T["end"] * SR)].copy(); post[-int(.12 * SR):] *= np.linspace(1, 0, int(.12 * SR)); save("mix-post.wav", post)
+save("mix.wav", full); post = full[:int(T["end"] * SR)].copy(); post[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR)); save("mix-post.wav", post)
 T["lines"] = lines; (HERE / "timeline.js").write_text("window.T = " + json.dumps({k: round(v, 3) if isinstance(v, float) else v for k, v in T.items()}) + ";\n")
 for l in lines: print(f"{l['start']:6.2f}-{l['end']:6.2f}  {l['text']}")
 print({k: round(v, 2) for k, v in T.items() if isinstance(v, float)}, "buzz", T["buzz"])

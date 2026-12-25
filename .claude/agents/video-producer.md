@@ -18,6 +18,9 @@ Before anything else, read `marketing/brand.md`, `marketing/rules.md` and `marke
 - End on one action, normally the demo line, on screen for at least 2.5 seconds.
 - The voice must sound like a person talking to a friend, not an announcer or a computer. Record the whole script in one take, make two or three,
   and write it the way people speak. Phone calls sound like phone calls. Never copy a real person's voice, even if asked.
+- The owner wants a narrator with energy, like someone giving a friend a good tip. Not old, slow, dry or sad. You can't hear it, so measure the pitch
+  and how far it moves, compare takes, and say that you measured it rather than listened.
+- Every reel has music, unless the owner says no. `marketing/studio/music/` has tracks we may use and the tool that keeps them under the voice.
 - Flat drawings that slide around look cheap. For a main campaign video, use real depth, light and camera moves: see "A film look" in the
   studio README and `marketing/campaigns/2026-12-two-basements/reel/`.
 - Get trade details right: healthy gas flames are blue, and the people watching know it.

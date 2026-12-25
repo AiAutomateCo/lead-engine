@@ -8,13 +8,15 @@ The director keeps this current. Newest first. No personal data, spend or result
   checked. Nothing is sent or live, and none of it has the owner's yes. The test would run February 15 to 28. Files: `campaigns/2027-01-hands-full/`
 
 - **Two basements**, winter campaign for HVAC shops: still ad, reel and one follow-up email made and reviewed.
-  The reel was rebuilt in 3D with natural voices (37 seconds). The still ad keeps the older flat drawing. Nothing is sent or live. Files: `campaigns/2026-12-two-basements/`
+  The reel was rebuilt in 3D with natural voices (34 seconds), then given a livelier narrator and music on December 25. The still ad keeps the older flat drawing. Nothing is sent or live. Files: `campaigns/2026-12-two-basements/`
 
 - **First test**: which first line gets clicks, "two basements" or "answered the phone with your nose". Both ads and the plan are made.
   Would run January 11 to 24. Nothing is live. Files: `tests/2027-01-first-line.md`
 
 ## Waiting for the owner
 
+- Both reels have a livelier narrator and music (December 25): does he sound right now, and is the music a fit?
+- Before the Two basements reel runs: its last screen has to say "demo" and "nobody's coming", and the drawn call buttons should go, as in Hands full
 - The new HVAC page, a draft at `/hvac-draft` (previews only; the live site returns a 404): a yes, or changes. The owner wanted the website's theme but its own look, with no
   ring, so the second version has a snowy night, an example call and a row of blue furnace flames. To go live, the reviewer checks it,
   then it replaces `/hvac`. That has to happen before January 11 or after the first test is read, because the page can't change while the test runs

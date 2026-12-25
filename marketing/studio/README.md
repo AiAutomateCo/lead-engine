@@ -28,7 +28,8 @@ node marketing/studio/render.mjs marketing/campaigns/<name>/ad.html --out market
 Animate with CSS animations, SVG, or `window.draw = (t) => { ... }` for anything else. Timers, `requestAnimationFrame` and CSS transitions
 won't show up, because every frame is drawn separately. Opening the HTML through a local web server plays it live, without sound.
 
-Sound effects or music: mix them into the voice file with ffmpeg first, and only use sounds we made or have a licence for. ffmpeg can make
+Music: `music/` has two tracks we may use in ads, and `bed.py` to lay one under a voice. The owner wants music in every reel.
+Sound effects: mix them into the voice file with ffmpeg first. Only use sounds and music we made or have a licence for. ffmpeg can make
 simple ones, such as a phone ring (`sine=frequency=440` with `sine=frequency=480`, two seconds on, four off).
 
 ## A film look

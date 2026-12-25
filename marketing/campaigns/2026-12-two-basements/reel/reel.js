@@ -131,7 +131,8 @@ function callScreen(shot, m, t, ai, f) {
       const lv = T.level[f] ?? 0, live = t >= T.pickup; bars.forEach((b, i) => { const q = 1 - Math.abs(i - 8) / 9; b.style.height = `${(8 + (live ? 170 * lv * (.25 + .75 * q) * (.55 + .45 * Math.abs(Math.sin(t * 13 + i * 1.7 + 2 * Math.sin(i * 3.1 + t * 5)))) : 0)).toFixed(1)}px`; b.style.background = ai ? "linear-gradient(#e3e8ee,#8b96a6)" : "linear-gradient(#8fb4ff,#3a78f7)"; b.style.opacity = live ? 1 : .35; });
 }
 const CUTS = [T.ring, T.call, T.cold0, T.cold1, T.flames, T.yes, T.text, T.end], shot = (t) => CUTS.filter((c) => t >= c - 1e-6).length;
-window.DURATION = T.stop;
+const PART = window.PART ?? [0, T.stop];   // source/render.sh draws the video in four parts at once
+window.DURATION = PART[1] - PART[0];
 
 function draw(t) {
   const f = Math.round(t * FPS), cap = $("#cap"), l = lineAt(t); for (const p of document.querySelectorAll(".phone")) p.style.visibility = "hidden";
@@ -168,5 +169,5 @@ function draw(t) {
   $("#dim").style.opacity = ease(t, T.stop + 1, T.stop + 2);
 }
 const ready = loaded.then(() => { tex.black = texture(black); for (const n in pics) if (/^[A-Z]_/.test(n)) tex[n] = texture(pics[n]); });
-window.seek = async (t) => { await ready; await document.fonts.ready; draw(t); };
+window.seek = async (t) => { await ready; await document.fonts.ready; draw(t + PART[0]); };
 if (!new URLSearchParams(location.search).has("render")) { const b = performance.now(); (async function go() { await window.seek(((performance.now() - b) / 1000) % T.stop); requestAnimationFrame(go); })(); }

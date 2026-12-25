@@ -1,11 +1,11 @@
 {
   "quiet": 0.035,
   "first": 0.62,
-  "pause": [0.42, 0, 0.45, 0, 0, 0, 0.4, 0.45],
-  "before_leave": 0.42,
-  "before_text": 0.62,
+  "pause": [0.34, 0, 0.34, 0, 0, 0, 0.34, 0.38],
+  "before_leave": 0.36,
+  "before_text": 0.55,
   "after_ding": 0.34,
-  "before_never": 0.42,
+  "before_never": 0.36,
   "work_on": 0.75,
   "end_voice": 0.1,
   "buzz_gain": 0.33,
@@ -20,5 +20,6 @@
   "on": 0.7,
   "last_buzz": 0.5,
   "back_to_work": -0.37,
-  "turn": 1.08
+  "turn": 1.08,
+  "music": {"file": "gotta-keep-on-movin.mp3", "drop": 34.959, "gain": 0.14, "radio": 0.8, "under": 0.42}
 }
