@@ -1,6 +1,38 @@
 # lead-engine
 
-AutomateCo's website (AI receptionist and websites) and its sign-up form (Next.js on Vercel).
+AutomateCo's website (AI receptionist and websites) and its sign-up form (Next.js on Vercel), plus AutomateCo's marketing team.
+
+## The marketing team
+
+Open this folder in Claude Code and say what you want, in plain words. You're talking to the marketing director, who runs a team of
+eighteen: a research team that finds what's working, a numbers team that tests ads and guards the budget, the makers, a customer team that
+answers people and collects reviews, and a final reviewer.
+
+> Make three ads and a reel for HVAC shops before the next cold snap.
+
+> Find out what gets HVAC owners to stop and watch, then plan a test.
+
+> Who do I need to get back to today?
+
+> Write a welcome email for people who sign up.
+
+> Here are last week's ad results. What should I change?
+
+Nothing is sent, posted or paid for until you say yes.
+
+- `CLAUDE.md`: how the director works. `.claude/agents/`: the specialists, one file each. Edit them in plain English
+- `marketing/brand.md`: the facts everyone uses (prices, offer, audience, voice). Keep this right and the work stays right
+- `marketing/rules.md`: truth, approval, email, calls and ad rules
+- `marketing/playbook.md`: what works, and how sure we are: proven by our own numbers, preferred in a comparison, or only seen elsewhere
+- `marketing/research/`: what the research team found. `marketing/tests/`: the test plans
+- `marketing/numbers/compare.py`: says which version won, or that it's too early to say. `spend.py`: says if the ad money is safe today
+- `marketing/board.md`: what's being made and what's waiting for you
+- `marketing/campaigns/`: the work, one folder per campaign
+- `marketing/studio/`: the tools that make images, videos and voiceovers
+- `marketing/team.json`: who's on the team and how work moves. The map (`marketing/team-map.html`) and the panel (`marketing/team-app/`) read it
+- `.claude/settings.json`: makes Claude Code ask you before it uses a tool that sends email or changes ads
+
+## The website
 
 - `app/components/HomePage.js`: the home page, shown by `app/page.js`. The demo line and the Contact us numbers are at the top
 - `app/site.css`: its layout and styles. `app/black.css`: its colours (black, dark metallic blue, dark silver)

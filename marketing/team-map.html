@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marketing team map</title>
+<meta name="claude:search" content="An interactive map of AutomateCo's marketing team: the director in the middle, the research and numbers teams on one side, the makers and the customer team on the other, the owner above and customers below. Pick a job such as a campaign, a test of what works, a reel, answering people or getting reviews and watch the work move from one specialist to the next, step by step, or tap a specialist to see who they work with. Black page with metallic blue and silver. Also: agent org chart, workflow diagram.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Zalando+Sans+Expanded:wght@600;700&display=swap">
+<!-- The team and the order of work are in team.json beside this page. They come from .claude/agents/ and CLAUDE.md: when either changes, change team.json. -->
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f3f5f8;--soft:#b9c2cf;--line:#2a313c;--blue:#7eabff;--deep:#0a2f92;--silver:#a5afbc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zalando Sans Expanded","Arial Black",system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.2vw,42px)}h2{font-size:clamp(25px,3.2vw,36px)}h3{font-size:18px}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.band{padding:clamp(24px,3.4vw,52px) max(16px,calc((100vw - 1240px)/2),4vw)}
+
+#top{padding-bottom:0;background:radial-gradient(90% 70% at 34% 62%,#0a2468 0,#040d26 46%,#000 78%)}
+#top>p{color:var(--soft);margin-top:8px;max-width:62ch}
+#jobs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+#jobs button,.pill{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #3d4653;background:#0b0f16;font-weight:600;font-size:15px}
+#jobs button:hover,.pill:hover{border-color:var(--silver)}
+#jobs [aria-pressed=true]{background:linear-gradient(150deg,#3f7dff,#1746c0);border-color:#7eabff;color:#fff}
+
+#work{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:32px}@media(max-width:900px){#work{padding-bottom:0}}
+#map{position:sticky;top:12px;height:800px}
+#map svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lines path{fill:none;stroke-linecap:round}
+.rest{stroke:#a5afbc;stroke-opacity:.17;stroke-width:1.5}
+.done{stroke:#5b8df0;stroke-opacity:.6;stroke-width:2}
+.live{stroke:#2f6bf0;stroke-opacity:.75;stroke-width:7}
+.dots{stroke:#fff;stroke-width:5;stroke-dasharray:.1 21;animation:go .75s linear infinite}
+.back{stroke:#7d8898;stroke-opacity:.6;stroke-width:6}
+@keyframes go{to{stroke-dashoffset:-21.1}}
+
+.cap{position:absolute;transform:translate(-50%,-50%);font-weight:600;font-size:14px;color:var(--blue);white-space:nowrap;text-shadow:0 0 6px #000}
+.who{position:absolute;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%}
+.who i{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(150deg,#39424f,#141a23 55%,#232b37);box-shadow:inset 0 0 0 1.5px #7d8898,inset 0 9px 14px -8px #dfe6ef99,0 10px 22px #000a;color:#dfe5ec;transition:background .3s,color .3s,box-shadow .3s}
+.who svg,.team svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.who b{position:absolute;font-weight:600;font-size:15px;line-height:1.15;width:max-content;max-width:104px;text-shadow:0 0 6px #000,0 0 3px #000}
+.who.r b{left:calc(var(--d) + 10px);top:50%;transform:translateY(-50%)}
+.who.l b{right:calc(var(--d) + 10px);top:50%;transform:translateY(-50%);text-align:right}
+.who.u b{left:50%;top:calc(var(--d) + 5px);transform:translateX(-50%);text-align:center;font-size:14px}
+.who.dir b{top:calc(50% + 20px);left:50%;transform:translateX(-50%);font-family:"Zalando Sans Expanded",system-ui,sans-serif;font-size:14px;text-shadow:none}
+.who.dir svg{width:38%;height:38%;margin-top:-24px;overflow:visible}
+.who.off i{opacity:.42}.who.off b{color:#8f9aa8}
+.who.on i{background:linear-gradient(150deg,#4c88ff,#1240b4 55%,#2a62e6);color:#fff;box-shadow:inset 0 0 0 1.5px #a9c7ff,inset 0 9px 14px -8px #fff,0 0 0 6px #2f6bf03d,0 0 34px #2f6bf0a8}
+.who:hover i{box-shadow:inset 0 0 0 2px #fff,0 10px 22px #000a}
+#tag{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#04102e;font-weight:700;font-size:14px;line-height:1.2;padding:5px 11px;border-radius:14px;white-space:nowrap;box-shadow:0 4px 16px #000b;pointer-events:none}
+#tag:empty{display:none}
+
+#side{padding-top:22px}
+#side header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#side header h2{font-size:21px;flex:1}
+.ctl{display:flex;gap:6px}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid #3d4653;background:#0b0f16;display:grid;place-items:center}
+.ctl button:hover{border-color:var(--silver)}
+.ctl svg{width:18px;height:18px;fill:currentColor}.ctl #prev svg,.ctl #next svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ctl #play{background:linear-gradient(150deg,#3f7dff,#1746c0);border-color:#7eabff}
+ol{list-style:none;margin:0;padding:0}
+#steps button{display:grid;grid-template-columns:30px 1fr;gap:2px 10px;width:100%;padding:10px 12px;border-radius:14px;color:var(--soft)}
+#steps button:not([aria-current]):hover{background:#ffffff0d}
+#steps em{grid-row:span 2;font-style:normal;font-weight:700;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:#1a212c;color:#dfe5ec}
+#steps strong{color:var(--ink);font-weight:700;line-height:1.3;padding-top:3px}
+#steps span{font-size:15px;line-height:1.42}
+#steps [aria-current]{background:linear-gradient(150deg,#1c4fcb,#0a2f92);color:#dfe9ff}
+#steps [aria-current] em{background:#fff;color:#0a2f92}
+#one p{margin-bottom:16px;color:var(--soft)}
+#one dl{margin:0 0 18px}
+#one dt{font-weight:700;margin-top:14px}
+#one dd{margin:6px 0 0;padding-left:20px;position:relative;color:var(--soft)}
+#one dd::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:#7d8898}
+#one .to dd::before{background:#4c88ff}
+#one dd b{color:var(--ink);font-weight:600}
+#one .row{display:flex;flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}
+
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:14px}
+.group{font-size:22px;color:var(--blue);margin-top:34px}
+.team article{display:grid;grid-template-columns:56px 1fr;gap:0 16px;padding:22px 0;border-top:1px solid var(--line);align-content:start}
+.team i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;grid-row:span 3;color:#dfe5ec;background:linear-gradient(150deg,#39424f,#141a23 55%,#232b37);box-shadow:inset 0 0 0 1.5px #7d8898,inset 0 8px 12px -8px #dfe6ef99}
+.team p{color:var(--soft);margin-top:6px}
+.team p.out{color:var(--blue);font-weight:600}
+#rules{background:linear-gradient(150deg,#1f56d8,#0a2f92 38%,#061f66 70%,#0b349c)}
+#rules>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+#rules li{padding:13px 0;border-top:1px solid #ffffff40}
+#rules ol{margin-top:20px}
+#rules p{margin-top:16px;color:#cfdcff}
+
+@media(max-width:1000px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ #work{display:block}#map{position:relative;top:0;height:770px}
+ #side{position:sticky;bottom:0;z-index:2;margin:10px calc(-1*max(16px,4vw)) 0;padding:12px max(16px,4vw) 8px;background:#070b13;border-top:1px solid #3d4653;border-radius:20px 20px 0 0;max-height:52vh;overflow-y:auto}
+ #side header{margin-bottom:10px}
+ #steps{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+ #steps li{flex:0 0 min(320px,80vw);scroll-snap-align:start;display:flex}
+ #steps button:not([aria-current]){background:#121925}#steps button{align-content:start}
+}
+@media(max-width:620px){
+ #map{height:760px}
+ #jobs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px}#jobs button{flex:none}
+ .team,#rules>div{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section id="top" class="band">
+  <h1>Who does what, and who gets it next</h1>
+  <p>Pick a job and watch it move through your marketing team. Tap anyone to see who they work with.</p>
+  <div id="jobs" role="group" aria-label="Pick a job"></div>
+  <div id="work">
+    <div id="map"><svg class="lines" aria-hidden="true"></svg><div id="tag" aria-hidden="true"></div></div>
+    <div id="side">
+      <div id="flow">
+        <header><h2 id="name"></h2><div class="ctl">
+          <button id="prev" aria-label="Previous step"><svg viewBox="0 0 18 18"><path d="M11.500 3.500L6 9l5.500 5.500"/></svg></button>
+          <button id="play" aria-label="Pause"></button>
+          <button id="next" aria-label="Next step"><svg viewBox="0 0 18 18"><path d="M6.500 3.500L12 9l-5.500 5.500"/></svg></button>
+        </div></header>
+        <ol id="steps"></ol>
+      </div>
+      <div id="one" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>What each one does</h2>
+  <div id="team"></div>
+</section>
+
+<section id="rules" class="band"><div>
+  <div>
+    <h2>Nothing goes out without your yes</h2>
+    <ol><li>No email, text or message to anyone outside</li><li>No post, ad or website change</li><li>No money spent, and no budget changed</li><li>Nothing that's live gets paused or deleted</li></ol>
+    <p>A yes covers one piece. The next one needs its own.</p>
+  </div>
+  <div>
+    <h2>What they're waiting on</h2>
+    <ol>
+      <li><b>Ads manager:</b> your Meta ad account isn't connected, so they can plan ads but not see or set them up.</li>
+      <li><b>Email marketer:</b> automateco.org isn't set up for sending in Resend yet, and marketing emails need a mailing address.</li>
+      <li><b>Web and search:</b> needs your Meta Pixel ID so the site can report sign-ups to Meta.</li>
+    </ol>
+    <p>As of December 24, 2026.</p>
+  </div>
+</div></section>
+
+<script>
+(async () => {
+const {left: LEFT, right: RIGHT, who: WHO, jobs: JOBS} = await fetch('team.json').then(r => r.json());
+const $ = id => document.getElementById(id), map = $('map'), svg = map.querySelector('svg'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${WHO[k].i}</svg>`, list = a => a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+const uniq = a => [...new Set(a)];
+let job = 'campaign', at = 0, playing = !still, timer = 0, sel = '', P = {}, C;
+
+for (const k in WHO) map.insertAdjacentHTML('beforeend', `<button class="who ${k}" data-k="${k}"><i>${icon(k)}</i><b>${WHO[k].n}</b></button>`);
+for (const c of [...LEFT, ...RIGHT]) if (c[0] === '#') map.insertAdjacentHTML('beforeend', `<span class="cap" data-c="${c}">${c.slice(1)}</span>`);
+$('jobs').innerHTML = Object.entries(JOBS).map(([k, j]) => `<button data-j="${k}">${j[0]}</button>`).join('');
+const card = k => `<article><i>${icon(k)}</i><h3>${WHO[k].n}</h3><p>${WHO[k].d}</p><p class="out">Hands over: ${WHO[k].o[0].toLowerCase() + WHO[k].o.slice(1)}</p></article>`, teams = [['In charge', ['dir', 'reviewer']]];
+for (const k of [...LEFT, ...RIGHT]) k[0] === '#' ? teams.push([k.slice(1), []]) : k !== 'reviewer' && teams.at(-1)[1].push(k);
+$('team').innerHTML = teams.map(([n, a]) => `<h3 class="group">${n}</h3><div class="team">${a.map(card).join('')}</div>`).join('');
+
+function place() {
+  const W = map.clientWidth, H = map.clientHeight, small = W < 600, r = small ? 24 : 30, side = small ? W / 2 - 46 : Math.min(W / 2 - r - 116, 300);
+  C = {x: W / 2, y: H / 2}; P = {};
+  P.dir = {...C, r: small ? 46 : 60}; P.you = {x: C.x, y: small ? 48 : 54, r: small ? 29 : 36}; P.out = {x: C.x, y: H - (small ? 62 : 70), r: small ? 29 : 36};
+  for (const [a, s] of [[RIGHT, 1], [LEFT, -1]]) {
+    const size = k => k[0] === '#' ? .42 : 1, unit = (H - (small ? 14 : 8)) / a.reduce((n, k) => n + size(k), 0); let y = small ? 2 : 4;
+    for (const k of a) {
+      const h = size(k) * unit, mid = y + h / 2 - (small && k[0] !== '#' ? 9 : 0), v = (mid - C.y) / (H / 2), x = C.x + s * side * (small ? 1 : .74 + .26 * Math.cos(v * 1.45)); y += h;
+      if (k[0] === '#') { const c = map.querySelector(`[data-c="${k}"]`); c.style.left = x + 'px'; c.style.top = mid + (small ? 4 : 6) + 'px'; } else P[k] = {x, y: mid, r, s};
+    }
+  }
+  for (const el of map.querySelectorAll('.who')) {
+    const k = el.dataset.k, p = P[k];
+    el.style.cssText = `left:${p.x}px;top:${p.y}px;--d:${p.r * 2}px`;
+    el.classList.remove('r', 'l', 'u'); if (k !== 'dir') el.classList.add(small || k === 'out' ? 'u' : p.s === -1 ? 'l' : 'r');
+  }
+  draw();
+}
+const pt = (a, c, b, t) => ({x: (1-t)*(1-t)*a.x + 2*t*(1-t)*c.x + t*t*b.x, y: (1-t)*(1-t)*a.y + 2*t*(1-t)*c.y + t*t*b.y});
+function curve(f, t) {
+  const small = map.clientWidth < 600, spot = k => small && P[k].s ? {x: P[k].x - P[k].s * (P[k].r + 4), y: P[k].y} : P[k];
+  let a = spot(f), b = spot(t), dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), c = {x: (a.x + b.x) / 2 - dy / len * len * .1, y: (a.y + b.y) / 2 + dx / len * len * .1};
+  if (f !== 'dir' && t !== 'dir') {
+    const pull = P[f].s !== P[t].s ? 0 : small ? (a.y < b.y ? .42 : .6) : (a.y < b.y ? .3 : .5) * Math.min(1, len / 260); c = {x: c.x + (C.x - c.x) * pull, y: c.y};
+    for (let n = 0; n < 12; n++) {
+      let m = {d: 1e9}; for (let u = .05; u < 1; u += .05) { const p = pt(a, c, b, u), d = Math.hypot(p.x - C.x, p.y - C.y); if (d < m.d) m = {d, p}; }
+      const gap = P.dir.r + (small ? 16 : 30) - m.d; if (gap <= 0) break;
+      let ux = (m.p.x - C.x) / (m.d || 1), uy = (m.p.y - C.y) / (m.d || 1); if (f === 'you') { ux = 1; uy = 0; }
+      c = {x: c.x + ux * (gap * 1.6 + 6), y: c.y + uy * (gap * 1.6 + 6)};
+    }
+  }
+  const cut = (p, r) => { const l = Math.hypot(c.x - p.x, c.y - p.y) || 1; return {x: p.x + (c.x - p.x) / l * r, y: p.y + (c.y - p.y) / l * r}; };
+  const A = cut(a, small && P[f].s ? 0 : P[f].r + 5), B = cut(b, small && P[t].s ? 2 : P[t].r + 5);
+  return {d: `M${A.x} ${A.y}Q${c.x} ${c.y} ${B.x} ${B.y}`, at: u => pt(A, c, B, u)};
+}
+// Puts the label on a moving line, at the spot that covers the least of the people and their names.
+function tagAt(lines, text) {
+  const T = $('tag'), W = map.clientWidth, o = map.getBoundingClientRect(); T.textContent = text;
+  const w = T.offsetWidth / 2, h = T.offsetHeight / 2, boxes = [...map.querySelectorAll('.who i,.who b,.cap')].map(e => e.getBoundingClientRect());
+  let best = {cost: 1e9};
+  for (const l of lines) for (let u = .14; u < .9; u += .04) {
+    const p = l.at(u);
+    for (const dx of [0, -.4, .4, -.8, .8]) for (const dy of [0, -14, 14]) {
+      const x = Math.max(w, Math.min(W - w, p.x + dx * w)), y = p.y + dy; let cost = Math.abs(u - .5) * 30 + Math.abs(dx) * 12 + Math.abs(dy) * .4;
+      for (const b of boxes) { const ix = Math.min(x + w + 5, b.right - o.left) - Math.max(x - w - 5, b.left - o.left), iy = Math.min(y + h + 4, b.bottom - o.top) - Math.max(y - h - 4, b.top - o.top); if (ix > 0 && iy > 0) cost += 40 + ix * iy; }
+      if (cost < best.cost) best = {cost, x, y};
+    }
+  }
+  T.style.left = best.x + 'px'; T.style.top = best.y + 'px';
+}
+const steps = () => JOBS[job][1];
+function draw() {
+  if (!C) return;
+  const all = steps(), line = (e, c) => `<path class="${c}" d="${curve(...e).d}"/>`, seen = {};
+  let h = '', on = [], used, tag = '';
+  if (sel) {
+    const E = links(sel); used = uniq([sel, ...E.in.map(e => e[0]), ...E.to.map(e => e[0])]); on = [sel];
+    h = E.in.map(e => line([e[0], sel], 'back') + line([e[0], sel], 'dots')).join('') + E.to.map(e => line([sel, e[0]], 'live') + line([sel, e[0]], 'dots')).join('');
+  } else {
+    used = uniq(all.flatMap(s => s[0].flat())); const now = all[at];
+    all.forEach((s, i) => s[0].forEach(e => { if (i !== at) seen[e] = seen[e] === 'done' || i < at ? 'done' : 'rest'; }));
+    now[0].forEach(e => delete seen[e]);
+    h = Object.entries(seen).map(([e, c]) => line(e.split(','), c)).join('') + now[0].map(e => line(e, 'live') + line(e, 'dots')).join('');
+    on = now[0].flat(); tag = now[1];
+    tagAt(now[0].map(e => curve(...e)), tag);
+  }
+  if (sel) $('tag').textContent = '';
+  svg.innerHTML = h;
+  for (const el of map.querySelectorAll('.who')) { const k = el.dataset.k; el.classList.toggle('on', on.includes(k)); el.classList.toggle('off', !used.includes(k)); }
+}
+function links(k) {
+  const o = {in: {}, to: {}, jobs: []};
+  for (const j in JOBS) for (const s of JOBS[j][1]) for (const [a, b] of s[0]) {
+    if (a === k) (o.to[b] ??= []).push(s[1]); if (b === k) (o.in[a] ??= []).push(s[1]);
+    if (a === k || b === k) o.jobs.push(j);
+  }
+  return {in: Object.entries(o.in), to: Object.entries(o.to), jobs: uniq(o.jobs)};
+}
+const ends = s => { const g = s[0], a = uniq(g.map(e => WHO[e[0]].n)), b = uniq(g.map(e => WHO[e[1]].n));
+  return g.length === 2 && g[0][1] === g[1][0] ? (g[0][0] === g[1][1] ? `${a[0]} ⇄ ${b[0]}` : `${WHO[g[0][0]].n} → ${WHO[g[0][1]].n} → ${WHO[g[1][1]].n}`) : `${list(a)} → ${list(b)}`; };
+function show(first) {
+  $('flow').hidden = !!sel; $('one').hidden = !sel;
+  for (const b of $('jobs').children) b.setAttribute('aria-pressed', !sel && b.dataset.j === job);
+  if (first) { $('name').textContent = JOBS[job][0]; $('steps').innerHTML = steps().map((s, i) => `<li><button data-i="${i}"><em>${i + 1}</em><strong>${ends(s)}</strong><span>${s[2]}</span></button></li>`).join(''); }
+  [...$('steps').children].forEach((li, i) => { const b = li.firstChild; i === at ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+  const S = $('steps'), li = S.children[at]; if (S.scrollWidth > S.clientWidth + 4) S.scrollTo({left: li.offsetLeft - S.children[0].offsetLeft, behavior: still || first ? 'auto' : 'smooth'});
+  $('play').innerHTML = `<svg viewBox="0 0 18 18"><path d="${playing ? 'M4 3h3.500v12H4zM10.500 3H14v12h-3.500z' : 'M5 2.500v13L15.500 9z'}"/></svg>`; $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  draw(); clearTimeout(timer);
+  if (playing && !sel) timer = setTimeout(() => { if (at < steps().length - 1) { at++; } else { playing = false; } show(); }, 3600);
+}
+function pick(j, go) { job = j; at = 0; sel = ''; if (go) playing = !still; show(true); }
+function person(k) {
+  sel = k; playing = false; const E = links(k), w = WHO[k], part = (t, c, a) => a.length ? `<dl class="${c}"><dt>${t}</dt>${a.map(([n, l]) => `<dd><b>${WHO[n].n}</b>: ${uniq(l).join(', ')}</dd>`).join('')}</dl>` : '';
+  $('one').innerHTML = `<header><h2>${w.n}</h2></header><p>${w.d}</p>${part('Gets from', 'in', E.in)}${part('Hands to', 'to', E.to)}<dl><dt>Watch a job they're in</dt></dl><div class="row">${E.jobs.map(j => `<button class="pill" data-j="${j}">${JOBS[j][0]}</button>`).join('')}</div>`;
+  show(); $('side').scrollTop = 0;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.j) { const top = b.closest('#one') && innerWidth <= 900; pick(b.dataset.j, true); history.replaceState(null, '', '#' + job); if (top) $('jobs').scrollIntoView({block: 'start'}); }
+  else if (b.dataset.k) b.dataset.k === sel ? pick(job) : person(b.dataset.k);
+  else if (b.dataset.i) { at = +b.dataset.i; playing = false; show(); }
+  else if (b.id === 'play') { playing = !playing; if (playing && at === steps().length - 1) at = 0; show(); }
+  else if (b.id === 'prev' || b.id === 'next') { at = Math.max(0, Math.min(steps().length - 1, at + (b.id === 'next' ? 1 : -1))); playing = false; show(); }
+});
+const fromHash = () => { const h = location.hash.slice(1); if (JOBS[h] && h !== job) pick(h, true); };
+addEventListener('hashchange', fromHash);
+show(true); fromHash();
+const sizes = new ResizeObserver(place); sizes.observe(map);
+document.fonts?.ready.then(place);
+})().catch(() => { document.getElementById('jobs').textContent = "The team didn't load. Reload the page to try again."; });
+</script>
+</body>
+</html>

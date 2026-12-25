@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { adTag } from "./ad-tag";
 import { setBusiness, useBusiness } from "./components/business";
 import { TYPES } from "./components/calls";
 
@@ -17,6 +18,7 @@ export default function LeadForm() {
     setError("");
     const data = Object.fromEntries(new FormData(e.currentTarget));
     data.consent = data.consent === "on";
+    data.ad = adTag();
     if (!data.consent) {
       setError("Please check the box so we can call you.");
       return;

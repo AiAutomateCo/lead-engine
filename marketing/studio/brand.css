@@ -1,0 +1,24 @@
+/* AutomateCo's look for ads and video. Colours come from app/black.css, fonts from app/fonts. */
+@font-face { font-family: "Display"; src: url(/app/fonts/display.woff2); font-weight: 200 900; }
+@font-face { font-family: "Body"; src: url(/app/fonts/body.woff2); font-weight: 100 900; }
+
+:root {
+  --black: #000; --ink: #03060d; --panel: #0b0f16;
+  --text: #f3f5f8; --soft: #b9c2cf; --line: rgba(150, 163, 182, .32);
+  --blue: #3a78f7; --blue-deep: #0a2f92;           /* the customer */
+  --silver: #a5afbc; --silver-deep: #3d4653;       /* AutomateCo */
+  --blue-metal: linear-gradient(150deg, #2f6bf0, #0a2f92 30%, #051a56 56%, #0b349c);
+  --silver-metal: linear-gradient(100deg, #6b7685, #c2cad4 28%, #7d8898 54%, #aab4c1 78%, #5f6a79);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--black); color: var(--text); }
+body { font: 500 40px/1.35 Body, sans-serif; -webkit-font-smoothing: antialiased; position: relative; }
+h1, h2, .display { font-family: Display, sans-serif; font-weight: 760; line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+
+/* Video scenes: studio.js shows each one at its time. Delays count from the moment its scene starts. */
+.scene { position: absolute; inset: 0; visibility: hidden; }
+.scene.on { visibility: visible; }
+
+/* The part of a Reels ad that the app never covers: top 14%, bottom 35%, sides 6%. */
+.safe { position: absolute; inset: 14% 6% 35%; }
