@@ -124,7 +124,13 @@ main > *, .site main { position: relative; }
 .menu-link { display: block; padding: 13px 14px; border-radius: 9px; font-size: 18px; font-weight: 600; text-decoration: none; }
 :is(.menu-item, .menu-link):is(:hover, :focus-visible) { background: var(--chip-hover); }
 .menu-all { left: 0; right: 0; padding-top: 8px; display: none; }
-.menu-all > .wrap { width: calc(100% - 24px); max-height: calc(100svh - 84px); overflow-y: auto; }
+/* services across the full width, page links two by two, so it all fits on a phone screen without scrolling */
+.menu-all > .wrap { width: calc(100% - 24px); max-height: calc(100svh - 84px); overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: repeat(4, 1fr); }
+.menu-all .menu-item { grid-column: 1 / -1; }
+.menu-all .menu-link { grid-column: span 2; }
+@media (max-height: 600px) { .menu-all .menu-item small { display: none; } }
+@media (max-height: 480px) { .menu-all :is(.menu-item, .menu-link) { padding-block: 10px; } }
+@media (max-height: 480px) and (orientation: landscape) { .menu-all .menu-item { grid-column: span 2; } .menu-all .menu-link { grid-column: span 1; } }
 .burger { display: none; position: relative; width: 44px; height: 44px; border: 0; padding: 0; background: none; color: inherit; }
 .burger i { position: absolute; left: 11px; right: 11px; top: 17px; height: 2px; border-radius: 1px; background: currentColor; transition: transform .3s var(--out); }
 .burger i + i { top: 26px; }
@@ -469,6 +475,8 @@ main > *, .site main { position: relative; }
   .hero h1 { font-size: clamp(30px, 9.8vw, 60px); }
   .hero p { margin: 18px 0 22px; }
   .hero .btn { width: 100%; }
+  /* on a phone the words are there from the first moment, without waiting for the letter effect */
+  .hero h1 { visibility: visible !important; }
   .week { height: 340vh; }
   .week-in { padding: 76px 0 18px; gap: 14px; }
   .demo-wave { width: 200vw; left: -50vw; }

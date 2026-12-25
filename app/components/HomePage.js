@@ -41,6 +41,8 @@ export default function HomePage({ look, credit }) {
     <div className={!look ? "site" : look === "onyx" ? "site look-black look-onyx" : `site look-${look}`}>
       <script dangerouslySetInnerHTML={{ __html: look ? DARK_ONLY : THEME }} />
       <noscript><style>{".hero h1{visibility:visible!important}"}</style></noscript>
+      {look && <link rel="preload" as="image" href="/chicago-tall.webp" fetchPriority="high" media="(orientation: portrait)" />}
+      {look && <link rel="preload" as="image" href="/chicago.webp" fetchPriority="high" media="(orientation: landscape)" />}
       <a className="skip" href="#main">Skip to content</a>
       <SmoothScroll />
       <Stage look={look} />
@@ -54,7 +56,7 @@ export default function HomePage({ look, credit }) {
           <div className="wrap hero-in">
             <SplitText
               tag="h1" text={"You close at five.\nYour phone doesn't."} textAlign="left"
-              trigger="load" effect="flip" splitType="words,chars" delay={26} duration={0.9}
+              still="(max-width: 760px)" trigger="load" effect="flip" splitType="words,chars" delay={26} duration={0.9}
             />
             <p>
               AutomateCo answers it for you. Our AI receptionist picks up when you can&apos;t, books the

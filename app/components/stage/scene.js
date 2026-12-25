@@ -125,7 +125,7 @@ const LOOKS = {
   onyx: { steel: "#26272a", silver: "#8d97a5", black: "#1c50d8", shine: 1.9, mono: true },
 };
 
-export function createStage(canvas, { reduced = false, look } = {}) {
+export function createStage(canvas, { reduced = false, look, onReady } = {}) {
   const skin = LOOKS[look];
   const darkSteel = skin ? new Color(skin.steel) : DARK_STEEL;
   const darkSilver = skin ? new Color(skin.silver) : DARK_SILVER;
@@ -149,7 +149,7 @@ export function createStage(canvas, { reduced = false, look } = {}) {
   back.renderOrder = -10;
   back.frustumCulled = false;
   scene.add(back);
-  let cityAt = 0; // when the city finished loading
+  let cityOn = !skin; // has the city finished loading?
   if (skin) {
     const load = new TextureLoader();
     const tall = window.innerWidth < window.innerHeight;
@@ -158,9 +158,8 @@ export function createStage(canvas, { reduced = false, look } = {}) {
       u.uCity.value = city;
       u.uDepth.value = depth;
       u.uImg.value = city.image.width / city.image.height;
-      cityAt = performance.now();
-      bus.dirty++;
-    }).catch(() => {}); // without it the background stays black
+      back.material.uniforms.uOn.value = 1;
+    }).catch(() => {}).finally(() => { cityOn = true; bus.dirty++; }); // without it the background stays black
   }
 
   // per-blade light: how bright, and whose hour it is (0 = yours, 1 = AutomateCo)
@@ -464,8 +463,7 @@ export function createStage(canvas, { reduced = false, look } = {}) {
     const bu = back.material.uniforms;
     bu.uNight.value = night;
     bu.uX.value = 0.62 + pointer.sx * 0.16;
-    if (cityAt) {
-      bu.uOn.value = reduced ? 1 : clamp01((now - cityAt) / 900);
+    if (skin) {
       const far = closing ? 0 : Math.min(1, window.scrollY / vh);
       bu.uShift.value.set(-pointer.sx * 0.034, reduced ? 0 : pointer.sy * 0.012 - far * 0.03);
     }
@@ -476,7 +474,7 @@ export function createStage(canvas, { reduced = false, look } = {}) {
   }
 
   // ── loop ────────────────────────────────────────────────────────────────
-  let slow = 0, seen = 0, key0 = "";
+  let slow = 0, seen = 0, key0 = "", shown = false;
   function loop() {
     const now = performance.now();
     const dtRaw = last ? (now - last) / 1000 : 0.016;
@@ -499,6 +497,7 @@ export function createStage(canvas, { reduced = false, look } = {}) {
       if (seen > 110 && slow > 0.027 && dpr > 1) { dpr = Math.max(1, dpr * 0.75); seen = 0; slow = 0; resize(); }
     }
     frame(now, dt);
+    if (!shown && cityOn) { shown = true; born = performance.now(); onReady?.(); } // now it can take over from the plain picture
   }
 
   const onMove = (ev) => {

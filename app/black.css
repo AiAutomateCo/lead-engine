@@ -41,7 +41,19 @@
 @media (max-width: 960px) {
   .look-black .end { background: rgba(0, 0, 0, .58); }
 }
-.stage-off:has(.look-black) .stage { background: #000 url(/chicago.webp) center / cover no-repeat; }
+/* the city shows at once as a plain picture, lined up with the 3D one, which fades in over it when it's ready.
+   The data: pictures are tiny blurred copies that fill the gap until the real one arrives. */
+:root:has(.look-black) .stage { overflow: hidden; background: #000; }
+:root:has(.look-black) .stage canvas { position: relative; }
+:root:has(.look-black) .stage::before { content: ""; position: absolute; inset: -3.2%; filter: brightness(1.22);
+  background: linear-gradient(transparent 45%, rgba(0, 0, 0, .33) 52%, rgba(0, 0, 0, .66) 59%), url(/chicago.webp) center / cover no-repeat,
+    url(data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACwBgCdASpAACQAPtFaokyoJaMiNVn6AQAaCWMAx+Qm69y7aBBa73HNXD25kKGb+58mBrXAWOltcMehl2zQAAD+8Q0n9wQ1+XiwQpKJj6opaFyCdhLySgeTVA3VSXXDxa3RNcFhNqqC92xTZSAGjpFt1YLeJ2GykG2mqTtu6KIQFS6ONj8HvCyRJuvZhyOKpb0SeHQC8vi/9JAA) center / cover no-repeat; }
+@media (orientation: portrait) {
+  :root:has(.look-black) .stage::before { background-image: linear-gradient(transparent 45%, rgba(0, 0, 0, .33) 52%, rgba(0, 0, 0, .66) 59%), url(/chicago-tall.webp),
+    url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBgCdASokAEAAPt1cpk2opKOiLVmbaRAbiWcAxCQQ76SAxnnqr/BhxkjFWf+QZBrqzE2ceW/BGC69URI0AAD+9oKZYe+YmNxOE22NTHBXRShhIpVKCZKMhL5hSOLxkEb6EKTa+ATPsl8KuSB6JqfRDXr2kpLnlvYp8JH3oaikGAQ8VVZBh2tvWslvSWjOYwO+xku1XkMhyIfauAAAAA==); }
+}
+.stage-on:has(.look-black) .stage::before { visibility: hidden; transition: visibility 0s 1s; }
+.stage-off:has(.look-black) .stage::before { filter: none; }
 
 .look-black .contact > div { margin: -60px; padding: 60px; background: radial-gradient(closest-side, rgba(0, 0, 0, .72), rgba(0, 0, 0, .5) 60%, transparent); }
 .credit { font-size: 14px; color: var(--soft); padding: 0 48px 26px 0; max-width: 78ch; }

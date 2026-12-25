@@ -75,7 +75,8 @@ const SplitText = ({
   hoverEffect = 'none',
   color,
   accentColor,
-  onLetterAnimationComplete
+  onLetterAnimationComplete,
+  still // a media query where the text just shows, without the effect
 }) => {
   const ref = useRef(null);
   const completedTextRef = useRef(null);
@@ -116,7 +117,7 @@ const SplitText = ({
         onCompleteRef.current?.();
       };
 
-      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || (still && window.matchMedia?.(still).matches)) {
         setReady(true);
         finish();
         return;
