@@ -15,6 +15,8 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 ## Waiting for the owner
 
+- The new HVAC page, a draft at `/hvac-draft` that matches the home page (previews only; the live site returns a 404): a yes, or changes. To go live, the reviewer checks it,
+  then it replaces `/hvac`. That has to happen before January 11 or after the first test is read, because the page can't change while the test runs
 - The most you'd pay for one lead. Not decided yet; look again once the first test has run. Without it, the budget watcher can't tell whether an ad is losing money
 - A Google Business Profile link, if there is one, so customers have somewhere to leave a review
 - The demo line works (the owner, December 24). Still to confirm: does it say early in the call that it's a demo? Every ad, post and call script waits on this

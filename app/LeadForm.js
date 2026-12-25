@@ -5,7 +5,8 @@ import { adTag } from "./ad-tag";
 import { setBusiness, useBusiness } from "./components/business";
 import { TYPES } from "./components/calls";
 
-export default function LeadForm() {
+// `short` leaves out what an ad page already knows: the service and the trade.
+export default function LeadForm({ short }) {
   const { name, type, picked, interest } = useBusiness();
   const [company, setCompany] = useState(null); // null until edited here; until then, follow the demo
   const [kind, setKind] = useState(null);
@@ -50,7 +51,7 @@ export default function LeadForm() {
 
   return (
     <form className="lead" onSubmit={onSubmit}>
-      <fieldset className="kinds wide">
+      {!short && <fieldset className="kinds wide">
         <legend>What are you interested in?</legend>
         {[["receptionist", "AI receptionist"], ["website", "A website"], ["both", "Both"]].map(([v, l]) => (
           <label key={v}>
@@ -58,18 +59,18 @@ export default function LeadForm() {
             <span>{l}</span>
           </label>
         ))}
-      </fieldset>
+      </fieldset>}
       <label className="field">Your name<input name="name" required autoComplete="name" /></label>
       <label className="field">Business name<input name="company" required autoComplete="organization" value={company ?? name} onChange={(e) => setCompany(e.target.value)} /></label>
       <label className="field">Mobile number<input name="phone" type="tel" required autoComplete="tel" /></label>
       <label className="field">Email (optional)<input name="email" type="email" autoComplete="email" /></label>
-      <label className={siteOnly ? "field wide" : "field"}>
+      {!short && <label className={siteOnly ? "field wide" : "field"}>
         What you do
         <select name="businessType" value={kind ?? (picked ? type.label : "")} onChange={(e) => setKind(e.target.value)}>
           <option value="" disabled>Choose one</option>
           {TYPES.map((t) => <option key={t.id}>{t.label}</option>)}
         </select>
-      </label>
+      </label>}
       {!siteOnly && <label className="field">
         Who answers after hours now?
         <select name="afterHours" defaultValue="">
@@ -80,7 +81,7 @@ export default function LeadForm() {
           <option>Office staff</option>
         </select>
       </label>}
-      {!siteOnly && <label className="field wide">
+      {!siteOnly && <label className={short ? "field" : "field wide"}>
         Missed calls in a busy week?
         <select name="missedCalls" defaultValue="">
           <option value="" disabled>Choose one</option>

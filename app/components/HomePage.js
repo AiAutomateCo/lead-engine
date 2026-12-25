@@ -3,8 +3,8 @@ import Book from "./Book";
 import Calculator from "./Calculator";
 import Cta from "./Cta";
 import Depth from "./Depth";
+import Footer from "./Footer";
 import How from "./How";
-import Logo from "./Logo";
 import Nav from "./Nav";
 import RingLink from "./RingLink";
 import Run from "./Run";
@@ -13,11 +13,9 @@ import SmoothScroll from "./SmoothScroll";
 import SplitText from "./react-bits/SplitText";
 import Stage from "./Stage";
 import Week from "./Week";
-import Wordmark from "./Wordmark";
+import { DEMO_NUMBER, DEMO_TEL } from "./demo-line";
 
-const DEMO_NUMBER = "(708) 286-5133";
-const DEMO_TEL = "tel:+17082865133";
-// The numbers that reach AutomateCo itself. The demo line above reaches the AI.
+// The numbers that reach AutomateCo itself. The demo line (demo-line.js) reaches the AI.
 export const CONTACT = [["(773) 319-4029", "tel:+17733194029"], ["(773) 931-8079", "tel:+17739318079"]];
 
 // Runs before the page is drawn, so there's no flash of the wrong theme.
@@ -112,15 +110,7 @@ export default function HomePage({ look, credit }) {
               ))}
             </ul>
           </div>
-          <footer className="wrap">
-            <Wordmark />
-            <div className="foot">
-              <span className="logo"><Logo id="foot" /></span>
-              <a href={DEMO_TEL}>Demo line {DEMO_NUMBER}</a>
-              <span>© {new Date().getFullYear()} AutomateCo, Chicago, IL</span>
-            </div>
-            {credit}
-          </footer>
+          <Footer credit={credit} />
         </section>
       </main>
     </div>

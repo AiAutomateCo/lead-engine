@@ -4,6 +4,8 @@
 //   week  → the same blades unrolled flat into 7 days × 24 hours
 //   wave  → the same blades standing up as the voice on the call
 //
+// A page without the week (data-stage="week") goes from ring straight to wave as the call scrolls in.
+//
 // Each formation is pinned to a DOM element marked data-anchor="hero|week|wave|close",
 // so CSS decides where things sit and the scene follows. Sections marked data-solid cover
 // the stage; the formation changes, and drawing stops, while one of them fills the screen.
@@ -33,7 +35,7 @@ const LIGHT_SILVER = new Color("#828c9a");
 const SILVER = new Color();
 const BLACK = new Color("#1e232c"); // black chrome
 
-const lerp = (a, b, t) => a + (b - a) * t;
+const lerp = (a, b, t) => (t === 1 ? b : a + (b - a) * t);
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const outExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const bump = (x, w) => Math.exp(-(x * x) / (w * w));
@@ -245,7 +247,7 @@ export function createStage(canvas, { reduced = false, look } = {}) {
     camera.position.z = H / UNIT / 2 / Math.tan((FOV * Math.PI) / 360);
     camera.updateProjectionMatrix();
     back.material.uniforms.uRes.value.set(W, H);
-    if (sec.week) measure();
+    if (sec.solid) measure();
     bus.dirty++;
   }
 
@@ -255,9 +257,11 @@ export function createStage(canvas, { reduced = false, look } = {}) {
   };
   function measure() {
     for (const n in el) at[n] = span(el[n]);
-    const pin = span(week.firstElementChild);
-    at.week.y -= pin.y;
-    sec.week = { ...span(week), pin: pin.h };
+    if (week) {
+      const pin = span(week.firstElementChild);
+      at.week.y -= pin.y;
+      sec.week = { ...span(week), pin: pin.h };
+    }
     sec.call = span(document.querySelector("[data-stage=call]"));
     sec.solid = [...document.querySelectorAll("[data-solid]")].map(span);
     bus.dirty++;
@@ -278,17 +282,22 @@ export function createStage(canvas, { reduced = false, look } = {}) {
     const sy0 = window.scrollY;
     const vh = window.innerHeight;
     const past = (b) => b.y + b.h / 2 < sy0;
-    const calling = past(sec.solid[0]) && !past(sec.solid[1]);
-    const closing = past(sec.solid[1]);
+    const closing = past(sec.solid.at(-1));
+    let turn = week || closing ? 0 : clamp01(1 - (sec.call.y - sy0 - vh * 0.2) / (vh * 0.7)); // ring → wave, with no week between
+    if (reduced) turn = turn > 0.5 ? 1 : 0;
+    const calling = week ? past(sec.solid[0]) && !closing : turn > 0;
+    if (week && calling) turn = 1;
+    const te = ease(turn);
 
-    const wy = sec.week.y - sy0;
-    const pinTop = wy > 0 ? wy : Math.min(0, wy + sec.week.h - sec.week.pin);
-    let u = calling || closing ? 0 : clamp01(1 - (wy - vh * 0.04) / (vh * 0.86)); // ring → week
+    const wy = week ? sec.week.y - sy0 : 0;
+    const pinTop = !week || wy > 0 ? wy : Math.min(0, wy + sec.week.h - sec.week.pin);
+    let u = !week || calling || closing ? 0 : clamp01(1 - (wy - vh * 0.04) / (vh * 0.86)); // ring → week
     let enter = clamp01(1 - (sec.call.y - sy0 - vh * 0.1) / (vh * 0.75)); // the wave opens from its middle
-    if (reduced) { u = u > 0.5 ? 1 : 0; enter = 1; }
+    if (reduced) u = u > 0.5 ? 1 : 0;
+    if (reduced || !week) enter = 1;
 
     const A = closing ? place(at.close, at.close.y - sy0) : place(at.hero, at.hero.y - sy0);
-    const B = place(at.week, at.week.y + pinTop);
+    const B = week ? place(at.week, at.week.y + pinTop) : A;
     const C = place(at.wave, at.wave.y - sy0);
     const R = A.w / 2;
     const rowLen = portrait ? B.h : B.w;
@@ -299,10 +308,10 @@ export function createStage(canvas, { reduced = false, look } = {}) {
     pointer.sy += (pointer.ny - pointer.sy) * Math.min(1, dt * 3);
 
     const ue = ease(u);
-    const cx = calling ? C.x : lerp(A.x, B.x, ue);
-    const cy = calling ? C.y : lerp(A.y, B.y, ue);
+    const cx = lerp(lerp(A.x, B.x, ue), C.x, te);
+    const cy = lerp(lerp(A.y, B.y, ue), C.y, te);
     blades.position.set(cx, cy, 0);
-    const ringTilt = calling ? 0 : 1 - ue;
+    const ringTilt = (1 - ue) * (1 - te);
     blades.rotation.set(
       ringTilt * ((closing ? -0.62 : -0.42) - pointer.sy * 0.16),
       ringTilt * ((closing ? 0 : -0.44) + pointer.sx * 0.22),
@@ -407,25 +416,26 @@ export function createStage(canvas, { reduced = false, look } = {}) {
             0.35 * Math.sin(n * 1.31 + time * 5.2);
           const amp = Math.max(0.035, 0.05 * envl + ((v) => v / (0.55 + v))(1.25 * envl * voice.level * syll * Math.abs(a) ** 1.4) * 1.25);
           const pitch = C.w / COUNT;
-          x = f * C.w * lerp(0.7, 1, wi);
-          y = 0;
-          z = (1 - wi) * -2;
-          rz = 0;
-          ry = 0.5 + 0.35 * Math.sin(n * 0.12 + time * 0.8) + (1 - wi) * 2.6;
-          rx = 0;
-          sx = pitch * 0.62;
-          sy = Math.max(0.001, C.h * amp * wi);
-          sz = pitch * 3;
-          g = voice.level * envl * (0.08 + 0.5 * Math.abs(a)) * (bus.voice ? 1 : 0.4) * wi * (1 + 1.3 * voice.tone);
-          tn = voice.tone;
-          silver = tn * (1 - light);
-          black = tn * light;
+          const to = week ? 1 : ease(clamp01(turn * 1.5 - Math.abs(f))); // the middle of the ring opens first
+          x = lerp(x, f * C.w * lerp(0.7, 1, wi), to);
+          y = lerp(y, 0, to);
+          z = lerp(z, (1 - wi) * -2, to);
+          rz = lerp(rz, 0, to);
+          ry = lerp(ry, 0.5 + 0.35 * Math.sin(n * 0.12 + time * 0.8) + (1 - wi) * 2.6, to);
+          rx = lerp(rx, 0, to);
+          sx = lerp(sx, pitch * 0.62, to);
+          sy = lerp(sy, Math.max(0.001, C.h * amp * wi), to);
+          sz = lerp(sz, pitch * 3, to);
+          g = lerp(g, voice.level * envl * (0.08 + 0.5 * Math.abs(a)) * (bus.voice ? 1 : 0.4) * wi * (1 + 1.3 * voice.tone), to);
+          tn = lerp(tn, voice.tone, to);
+          silver = lerp(silver, voice.tone * (1 - light), to);
+          black = lerp(black, voice.tone * light, to);
         }
         g *= 1 - black;
 
         // blades lean toward the pointer
         const dx = x + cx - pointer.x, dy = y + cy - pointer.y;
-        const reach = portrait && u > 0.5 ? 0 : bump(Math.hypot(dx, dy), 1.25) * (calling ? 0 : 1);
+        const reach = portrait && u > 0.5 ? 0 : bump(Math.hypot(dx, dy), 1.25) * (1 - te);
         near[i] += (reach - near[i]) * Math.min(1, dt * 8);
         z += near[i] * 0.28;
         ry += near[i] * dx * 0.35 * (0.4 + ud);
@@ -448,12 +458,12 @@ export function createStage(canvas, { reduced = false, look } = {}) {
 
     const heart = bump(cyc - 0.75, 0.35) + bump(cyc - 1.15, 0.35) + (since < 2 ? bump(since - 0.4, 0.5) * 1.6 : 0);
     lamp.position.set(cx, cy, -R * 0.12);
-    lamp.intensity = (calling ? 0 : 1 - ue) * R * R * (closing ? 1.5 : 0.7 + heart * 1.2) * clamp01(intro / 1.6);
+    lamp.intensity = (1 - ue) * (1 - te) * R * R * (closing ? 1.5 : 0.7 + heart * 1.2) * clamp01(intro / 1.6);
 
     torch.position.set(pointer.x, pointer.y, 1.7);
     torch.intensity += ((pointer.x < 90 ? 26 : 0) - torch.intensity) * Math.min(1, dt * 6);
 
-    const nt = closing ? (skin ? 0.45 : 0.35) : calling ? 1 : ue * 0.85;
+    const nt = closing ? (skin ? 0.45 : 0.35) : calling ? te : ue * 0.85;
     night += (nt - night) * Math.min(1, dt * 4);
     if (closing || calling || reduced) night = nt;
     const bu = back.material.uniforms;

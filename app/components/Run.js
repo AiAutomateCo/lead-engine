@@ -12,14 +12,17 @@ const STAGES = ["Call comes in", "AI answers", "Slot gets booked", "Texts go out
 
 // One automation, start to finish. A GSAP tween moves the clock, everything on screen is worked
 // out from it, and the visitor can pause or drag through it. The 3D wave behind follows the voices.
-export default function Run() {
+// `call` shows one fixed example instead of the picker (its shape is in calls.js); `title` and `ringing` are its words.
+export default function Run({ call, title = "Watch it take a call", ringing = "Your phone rings. Nobody's at the desk." }) {
   const root = useRef(null);
   const log = useRef(null);
   const bar = useRef(null);
   const wire = useRef(null);
   const tween = useRef(null);
   const wants = useRef(true); // false once the visitor pauses it
-  const { name, typeId, type, biz } = useBusiness();
+  const { name, typeId, type: picked } = useBusiness();
+  const type = call || picked;
+  const biz = name.trim() || type.name;
   const run = useMemo(() => buildRun(type), [type]);
   const [view, setView] = useState(() => stateAt(run, 0));
   const [playing, setPlaying] = useState(false);
@@ -88,12 +91,12 @@ export default function Run() {
   return (
     <div className="run" ref={root}>
       <div className="run-setup">
-        <h2>Watch it take a call</h2>
+        <h2>{title}</h2>
         <label className="field">
           Your business name
           <input value={name} onChange={(e) => setBusiness({ name: e.target.value })} placeholder={type.name} maxLength={40} autoComplete="organization" />
         </label>
-        <fieldset className="kinds">
+        {!call && <fieldset className="kinds">
           <legend>What you do</legend>
           {TYPES.map((t) => (
             <label key={t.id}>
@@ -101,7 +104,7 @@ export default function Run() {
               <span>{t.label}</span>
             </label>
           ))}
-        </fieldset>
+        </fieldset>}
         <DemoCta />
       </div>
 
@@ -111,13 +114,14 @@ export default function Run() {
           <ol>{STAGES.map((s, i) => <li key={s} className={view.stage > i || done ? "past" : view.stage === i ? "now" : ""}>{s}</li>)}</ol>
         </div>
 
+        {call && <p className="run-tag">Example call</p>}
         <ol className="sr">
           {run.lines.map((l, i) => <li key={i}>{l.who === "ai" ? "AutomateCo" : "Caller"}: {say(l.words)}</li>)}
         </ol>
         <div className="run-body" aria-hidden="true">
           <div className="script" ref={log}>
             {view.stage === 0
-              ? <p className="ringing"><b>9:42 PM</b><span>Your phone rings. Nobody&apos;s at the desk.</span></p>
+              ? <p className="ringing"><b>9:42 PM</b><span>{ringing}</span></p>
               : run.lines.slice(0, view.line + 1).map((l, i) => {
                   const now = i === view.line;
                   if (now && !view.words) return null;

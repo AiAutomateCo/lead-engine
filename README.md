@@ -34,15 +34,16 @@ Nothing is sent, posted or paid for until you say yes.
 
 ## The website
 
-- `app/components/HomePage.js`: the home page, shown by `app/page.js`. The demo line and the Contact us numbers are at the top
+- `app/components/HomePage.js`: the home page, shown by `app/page.js`. The Contact us numbers are at the top. The demo line is in `app/components/demo-line.js`
 - `app/site.css`: its layout and styles. `app/black.css`: its colours (black, dark metallic blue, dark silver)
   Blue means the visitor; silver means AutomateCo
-- `public/chicago*.webp`: the skyline, a 3D render made from the City of Chicago's building footprints. Keep the credit in the footer (`app/page.js`): the city's data terms ask for it
+- `public/chicago*.webp`: the skyline, a 3D render made from the City of Chicago's building footprints. Keep the credit in the footer (`app/components/credit.js`): the city's data terms ask for it
 - `app/site-url.js`: the main web address, used by the sitemap, robots.txt, share pictures and Google. `app/sitemap.js`: the pages Google should list
 - `app/silver/`: the earlier silver version with dark and light mode. It only shows on previews and locally; the live site returns a 404
 - `app/components/Logo.js`: the logo (the Loop mark and lettering). `app/icon.svg` is the browser-tab version
 - `app/hvac/`: the HVAC landing page for ads (`/hvac`), with its own styles
-- `app/LeadForm.js`: the "Have us call you" form
+- `app/hvac-draft/`: a draft of that page in the home page's look, built from the home page's parts (`Run`, `Calculator`, `How` and so on, with a few settings). Like the silver version, it's a 404 on the live site
+- `app/LeadForm.js`: the "Have us call you" form. `short` is the version for ad pages
 - `app/components/Book.js`: the Calendly booking calendar (the link is at the top of the file)
 - `app/components/services-data.js`: service names, prices and descriptions
 - `app/components/calls.js`: the example calls and example website text for each kind of business
