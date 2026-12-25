@@ -33,7 +33,7 @@ The director keeps this current. Newest first. No personal data, spend or result
 - Resend has no sending domain yet: add automateco.org in Resend and put the records it shows into the domain's DNS settings
 - **Meta is connected, but can't run ads from here yet** (checked December 25, 2026). It shows up in Claude as "Facebook MCP". Meta hasn't switched this on for our ad account:
   it says the rollout is gradual. Until it does, ads are set up by hand in Ads Manager. Look again before January 8
-- Before any ad: the owner makes the Facebook page (words and pictures are ready: `facebook-page/page.md`), lets Claude's Meta connection see it, and puts a card on the ad account
+- Before any ad: a card on the ad account. The Facebook page is up and connected; three small fixes to it are with the owner (`facebook-page/page.md`)
 - Every Meta action that creates, changes, turns on or deletes something asks first: `.claude/settings.json` lists them by name. If the connection is ever renamed, update that list
 - A mailing address for marketing emails
 
