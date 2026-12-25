@@ -31,8 +31,10 @@ The director keeps this current. Newest first. No personal data, spend or result
   a private repository only deploys commits written by the Vercel account's owner, so Claude's website commits wouldn't go live
 - Meta Pixel ID, so the site can report sign-ups to Meta (without it, ads can't be judged or improved)
 - Resend has no sending domain yet: add automateco.org in Resend and put the records it shows into the domain's DNS settings
-- Connect Meta's own ads connection in claude.ai, under Settings > Connectors, as a custom connector at https://mcp.facebook.com/ads.
-  Name it "Meta Ads": the approval rules in `.claude/settings.json` go by that name
+- **Meta is connected, but can't run ads from here yet** (checked December 25, 2026). It shows up in Claude as "Facebook MCP". Meta hasn't switched this on for our ad account:
+  it says the rollout is gradual. Until it does, ads are set up by hand in Ads Manager. Look again before January 8
+- Before any ad: a Facebook page for AutomateCo that this login can advertise with (none shows up yet), and a card on the ad account (none yet)
+- Every Meta action that creates, changes, turns on or deletes something asks first: `.claude/settings.json` lists them by name. If the connection is ever renamed, update that list
 - A mailing address for marketing emails
 
 ## Next
