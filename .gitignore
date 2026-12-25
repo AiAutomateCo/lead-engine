@@ -8,3 +8,6 @@ marketing/campaigns/**/*.wav
 
 # Python
 __pycache__/
+
+# temporary pages while a video is being drawn
+marketing/campaigns/**/part-*.html
