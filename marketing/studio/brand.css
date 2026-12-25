@@ -8,13 +8,54 @@
   --blue: #3a78f7; --blue-deep: #0a2f92;           /* the customer */
   --silver: #a5afbc; --silver-deep: #3d4653;       /* AutomateCo */
   --blue-metal: linear-gradient(150deg, #2f6bf0, #0a2f92 30%, #051a56 56%, #0b349c);
+  --customer: #8fb6ff; --ai: #d3dbe6;             /* the same two, light enough to read as words */
   --silver-metal: linear-gradient(100deg, #6b7685, #c2cad4 28%, #7d8898 54%, #aab4c1 78%, #5f6a79);
 }
 
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--black); color: var(--text); }
 body { font: 500 40px/1.35 Body, sans-serif; -webkit-font-smoothing: antialiased; position: relative; }
-h1, h2, .display { font-family: Display, sans-serif; font-weight: 760; line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+h1, h2, .display { font-family: Display, sans-serif; font-weight: 780; line-height: 1; letter-spacing: -.025em; text-wrap: balance; }
+
+/* ---- The same in every ad, post and video. The owner wants everything to match, so change it here, never in one piece.
+   parts.js writes the words: put <div data-part="header"></div>, "footer", "end" or "ring" in the page. */
+h1 em { font-style: normal; color: var(--customer); }
+.number { font: 780 100px/1 Display, sans-serif; letter-spacing: -.025em; white-space: nowrap; }
+.logo { filter: brightness(1.3); }
+.eg { position: absolute; padding: 13px 24px 14px; border-radius: 40px; font: 680 32px/1 Body, sans-serif; white-space: nowrap; color: #fff; background: rgba(4, 7, 13, .72); border: 2px solid rgba(190, 205, 228, .5); }
+
+/* still ads and posts, 1080x1350 */
+[data-part=header] .logo { position: absolute; left: 56px; top: 46px; height: 44px; }
+.who { position: absolute; right: 56px; top: 40px; padding: 12px 24px 13px; border-radius: 99px; background: #1d57d8; color: #fff; font: 700 28px/1 Display, sans-serif; }
+.still h1 { position: absolute; left: 52px; top: 110px; font-size: 94px; white-space: nowrap; }
+[data-part=footer] p { position: absolute; left: 56px; line-height: 1; white-space: nowrap; }
+[data-part=footer] .line { top: 1073px; font-size: 47px; font-weight: 700; }
+[data-part=footer] .ask { top: 1139px; font-size: 37px; font-weight: 550; color: #dbe2ec; }
+[data-part=footer] .number { left: 50px; top: 1180px; }
+[data-part=footer] .free { top: 1285px; font-size: 32px; font-weight: 600; color: #c2cad4; }
+
+/* videos, 1080x1920 */
+.cap { position: absolute; left: 6%; right: 6%; font: 780 72px/1.05 Display, sans-serif; letter-spacing: -.025em; text-wrap: balance; color: #fff; text-shadow: 0 2px 6px rgba(0, 0, 0, .55), 0 0 60px rgba(0, 0, 0, .55); }
+.cap span { display: inline-block; will-change: transform; }
+.cap .tag { display: block; margin-bottom: 14px; font: 700 34px/1 Body, sans-serif; letter-spacing: 0; }
+.cap.ai { color: var(--ai); } .cap.caller { color: var(--customer); }
+.eg.reel { right: 6%; top: 14.6%; }
+[data-part=end] { position: absolute; left: 3%; right: 3%; top: 14.8%; text-align: center; visibility: hidden; }
+[data-part=end] .logo { display: block; width: 380px; margin: 0 auto 28px; filter: brightness(1.35); }
+[data-part=end] .who { position: static; display: inline-block; margin-bottom: 26px; font: 700 28px/1 Display, sans-serif; }
+[data-part=end] h1 { font-size: 67px; line-height: 1.06; } [data-part=end] .number { margin: 26px 0 24px; font-size: 96px; }
+[data-part=end] p:not(.who) { font: 720 47px/1.2 Body, sans-serif; } [data-part=end] p.free:not(.who) { margin-top: 12px; font-weight: 560; font-size: 40px; color: var(--soft); }
+
+/* the phone: 400x850, then fitted to the phone in the picture */
+.phone { position: absolute; left: 0; top: 0; width: 400px; height: 850px; transform-origin: 0 0; border-radius: 61px; overflow: hidden; color: #fff; font-family: Body, sans-serif; text-align: center; background: radial-gradient(circle 612px at 50% 53%, #386ce0, #13389e 45%, #05103a); }
+.phone::after { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, rgba(200, 220, 255, .14), rgba(200, 220, 255, .04) 38%, transparent 39%); }
+.phone small { position: absolute; left: 0; right: 0; top: 118px; font-size: 30px; font-weight: 560; line-height: 1; opacity: .86; }
+.phone b { position: absolute; left: 0; right: 0; top: 162px; font-size: 47px; font-weight: 760; line-height: 1; letter-spacing: -.5px; }
+.buzz { position: absolute; left: 50%; top: 382px; width: 308px; margin-left: -154px; overflow: visible; fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; }
+.phone.text { background: radial-gradient(circle 638px at 50% 42%, #7189b0, #2f4670 50%, #0d1629); }
+.note { position: absolute; left: 18px; right: 18px; padding: 25px 24px 29px; border-radius: 33px; background: #f4f7fb; color: #070b13; text-align: left; box-shadow: 0 9px 26px rgba(0, 0, 0, .45); }
+.note small { position: static; display: flex; justify-content: space-between; font-size: 22px; font-weight: 640; color: #5a6577; opacity: 1; }
+.note b { position: static; display: block; margin: 19px 0 14px; font-size: 50px; font-weight: 800; line-height: 51px; letter-spacing: -1.6px; } .note p { font-size: 34.5px; font-weight: 620; line-height: 42px; letter-spacing: -.5px; color: #1f2a3c; }
 
 /* Video scenes: studio.js shows each one at its time. Delays count from the moment its scene starts. */
 .scene { position: absolute; inset: 0; visibility: hidden; }

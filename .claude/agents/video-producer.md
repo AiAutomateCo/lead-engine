@@ -20,7 +20,10 @@ Before anything else, read `marketing/brand.md`, `marketing/rules.md` and `marke
   and write it the way people speak. Phone calls sound like phone calls. Never copy a real person's voice, even if asked.
 - The owner wants a narrator with energy, like someone giving a friend a good tip. Not old, slow, dry or sad. You can't hear it, so measure the pitch
   and how far it moves, compare takes, and say that you measured it rather than listened.
-- Every reel has music, unless the owner says no. `marketing/studio/music/` has tracks we may use and the tool that keeps them under the voice.
+- Everything has to match. Every reel uses the same cast (`marketing/studio/voices/`), the same song (`marketing/studio/music/`), the same captions, phone and last
+  screen (`marketing/studio/parts.js`), and ends with the same recorded sign-off. Never make a new voice or pick a new song without the owner's yes.
+- No answer, decline or end-call buttons on a drawn phone, and never the demo number without "it's a demo line, nobody's coming" beside it. A reel with both
+  mistakes reached the owner.
 - Flat drawings that slide around look cheap. For a main campaign video, use real depth, light and camera moves: see "A film look" in the
   studio README and `marketing/campaigns/2026-12-two-basements/reel/`.
 - Get trade details right: healthy gas flames are blue, and the people watching know it.

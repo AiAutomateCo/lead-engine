@@ -8,6 +8,6 @@ It reuses the Two basements set. `hands.py` adds the open furnace, gloves, sleev
    Try changes small first: `python shoot.py 405 720 16 /tmp/test`.
 3. `python develop.py /tmp/hands ..`: adds the lights together and saves `scene.jpg`, `scene-dark.jpg` (phone off), `scene-big.jpg`,
    `scene-near.png` and `scene-phone.json`. Brightness, phone glow and fill are the three numbers at its top; changing them needs no new render.
-4. `bash ads.sh`: the three ads, from `../ad.html`.
+4. `bash marketing/studio/stills.sh`: the ads and posts, from `../ad.html` and `../posts/`.
 
 `video/` belongs to the video.

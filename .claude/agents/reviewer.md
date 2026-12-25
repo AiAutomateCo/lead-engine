@@ -19,7 +19,9 @@ Check, in this order:
    doubtful.
 3. **Clear?** Would a busy shop owner get it in two seconds, with the sound off? Is there one message and one action?
 4. **Good?** Cut-off text, bad line breaks, low contrast, captions out of time, words under the app's buttons, anything generic.
-5. **Consistent?** Do the ad, the page and the email say the same thing?
+5. **Consistent?** Do the ad, the page and the email say the same thing? Then put the piece beside the last few: same fonts, tag, captions, phone, number, bottom lines,
+   last screen, voices and song (`brand.md`, "Everything matches"). Anything different is a must-fix.
+6. **Fake buttons, missing demo warning?** A drawn phone with call buttons, or our demo number without "it's a demo, nobody's coming" beside it, is a must-fix.
 
 Give a verdict first: ready, or not ready. Then "Must fix" (what, where, why) and "Could be better" (at most three). Say what you couldn't
 check. Don't invent problems to look thorough; "ready, nothing to fix" is a good answer.

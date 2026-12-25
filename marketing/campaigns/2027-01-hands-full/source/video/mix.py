@@ -3,7 +3,7 @@ Run: python mix.py <take without .flac> <where the soundtrack goes>     (needs n
 import json, pathlib, subprocess, sys, wave, numpy as np
 import sounds as S
 from sounds import SR, filt, fade, room, norm
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4] / "studio/music")); from bed import bed
+STUDIO = pathlib.Path(__file__).resolve().parents[4] / "studio"; sys.path[:0] = [str(STUDIO / "music"), str(STUDIO / "voices")]; from bed import bed; import mic
 HERE = pathlib.Path(__file__).resolve().parent; TAKE = sys.argv[1]; OUT = sys.argv[2]; P = json.loads((HERE / "pace.json").read_text())
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", TAKE + ".flac", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout; X = np.frombuffer(raw, np.float32).astype(float); W = json.load(open(TAKE + ".json"))
 SAY = ["Both hands in a furnace.", "Guess what's ringing.", "Leave it.", "Our AI picks up.", "Job's booked.", "You never stood up.", "Don't believe me?", "Call it.", "Pretend your heat's out."]
@@ -21,11 +21,7 @@ def trim(a, b):
     while j > i and quiet[j]: j -= 1
     return max(a, i * .005 - .05), min(b, j * .005 + .11)
 line = [trim(cut[i], cut[i + 1]) for i in range(len(SAY))]
-def warm(x):
-    """Close microphone: a little body, a little air, evened out gently so it still breathes."""
-    y = filt(x, 70, None) + .22 * filt(x, 70, 200) - .10 * filt(x, 2600, 4200) + .12 * filt(x, 7000, 15000)
-    e = np.sqrt(np.convolve(y ** 2, np.ones(1920) / 1920, "same")) + 1e-5; ref = np.percentile(e, 88); g = np.minimum(1.9, (ref / e) ** .26); g[e < ref * .05] = 1; return norm(np.tanh(1.15 * norm(y * g)), .82)
-V = warm(X); V = np.concatenate([V, np.zeros(SR)])
+V = mic.close(X, SR); V = np.concatenate([V, np.zeros(SR)])
 mix = np.zeros(30 * SR); voice = np.zeros_like(mix); duck = np.zeros_like(mix); lines = [None] * len(SAY)
 def say(first, last, at):
     """Lines first..last in one piece, with the speaker's own pauses, unless pace.json shortens one."""

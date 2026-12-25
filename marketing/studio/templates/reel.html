@@ -4,20 +4,14 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="/marketing/studio/brand.css">
 <style>
-  .safe { display: flex; flex-direction: column; justify-content: center; gap: 40px; }
-  h1 { font-size: 132px; }
-  .in { animation: in .45s cubic-bezier(.2, .8, .2, 1) both; }
-  .late { animation-delay: .5s; }
-  @keyframes in { from { opacity: 0; transform: translateY(60px); } }
-  .number { font: 760 88px/1 Display; white-space: nowrap; }
-  .logo { height: 60px; align-self: flex-start; }
-  [data-captions] { position: absolute; left: 6%; right: 6%; bottom: 37%; font-size: 52px; font-weight: 650; text-align: center; text-wrap: balance; }
+  .cap { top: 14.3%; }
+  .cap div { animation: in .3s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes in { from { opacity: 0; transform: translateY(46px) scale(.94); } }
+  .scene [data-part=end] { visibility: inherit; }
 </style>
-<section class="scene" data-lines="0-1"><div class="safe"><h1 class="in">9:14 PM. The furnace just quit.</h1></div></section>
-<section class="scene" data-lines="2" data-hold="2.5"><div class="safe">
-  <h1 class="in">Hear it answer.</h1><p class="number in late">(708) 286-5133</p>
-  <img class="logo in late" src="/marketing/studio/logo.svg" alt="">
-</div></section>
-<p data-captions></p>
+<!-- The words on screen are the words being said, in .cap. The last scene is the same in every video: the sign-off from voices/boy.flac over the "end" part. -->
+<section class="scene" data-lines="0-1"><div class="cap"><div>9:14 PM.</div><div>The furnace just quit.</div></div></section>
+<section class="scene" data-lines="2" data-hold="2.5"><div data-part="end"></div></section>
+<script src="/marketing/studio/parts.js"></script>
 <script src="voice.js"></script>
 <script src="/marketing/studio/studio.js"></script>

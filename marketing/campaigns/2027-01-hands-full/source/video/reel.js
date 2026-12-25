@@ -120,11 +120,11 @@ function load(name, im) {
 const quad = GEO.quad, PC = [0, 1].map((i) => quad.reduce((s, p) => s + p[i], 0) / 4);
 
 // ---------- words that arrive with the voice
-function words(el, rows) { el.innerHTML = rows.map((r) => `<div>${r.map((w) => `<span>${w}</span>`).join(" ")}</div>`).join(""); return [...el.querySelectorAll("span")]; }
+function words(el, rows) { el.innerHTML = rows.map((r) => `<div>${r.map((w) => `<span>${window.PARTS.curly(w)}</span>`).join(" ")}</div>`).join(""); return [...el.querySelectorAll("span")]; }
 const said = (line) => T.lines[line].words.map((w) => w[0]);
 const A = words($("#a"), [["Both", "hands"], ["in", "a", "furnace."], ["Guess", "what's"], ["ringing."]]), B = words($("#b"), [["Leave", "it."], ["Our", "AI"], ["picks", "up."]]), C = words($("#c"), [["You", "never"], ["stood", "up."]]);
 const tB = [...said(2), ...said(3)], tC = said(5);
-const arrive = (els, times, t) => els.forEach((s, i) => { const u = clamp((t - times[i] + .07) / .22), k = 1 - (1 - u) ** 4; s.style.opacity = clamp(u * 2.2); s.style.transform = `translateY(${((1 - k) * 46).toFixed(1)}px) scale(${mix(.94, 1, k).toFixed(4)})`; s.style.filter = u < 1 ? `blur(${((1 - k) * 7).toFixed(1)}px)` : ""; });
+const { arrive } = window.PARTS;
 const show = (el, o) => { el.style.visibility = o > .003 ? "visible" : "hidden"; el.style.opacity = o; };
 
 // ---------- dust in the work light
@@ -162,7 +162,7 @@ function draw(t) {
   show($("#b"), t > tB[0] - .1 ? 1 - offB : 0); arrive(B, tB, t); $("#b").style.transform = `translateY(${(-60 * offB).toFixed(1)}px)`;
   show($("#c"), t > tC[0] - .1 ? 1 - ease(t, T.end, T.end + .12) : 0); arrive(C, tC, t);
   show($("#eg"), 1 - ease(t, T.end + .06, T.end + .2));                                  // on from the first frame, because the ringing is an example too. Stays until the text on the phone has gone dark
-  const e = out(t, T.end + .16, .28); show($("#end"), e); $("#end").style.transform = `scale(${mix(.965, 1, e).toFixed(4)})`;
+  window.PARTS.end(t, T.end);
 }
 const files = { room: "room.jpg", glow: "glow.jpg", near: "near.jpg", mug: "mug.jpg", mug_glow: "mug_glow.jpg", mug_cut: "mug_cut.png", phone: "phone.jpg", phone_glow: "phone_glow.jpg", phone_cut: "phone_cut.png" }; for (let i = 0; i < GEO.poses; i++) { const n = `hands_${String(i).padStart(2, "0")}`; files[n] = `${n}.jpg`; }
 const ready = Promise.all(Object.entries(files).map(async ([n, f]) => { const im = new Image(); im.src = `layers/${f}`; await im.decode(); pics[n] = im; })).then(async () => {

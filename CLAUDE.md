@@ -47,6 +47,8 @@ Start them with the Agent tool. **The owner has asked for this team, so use it w
    weeks that covers it.
 5. Look at the work yourself, including the images and video frames. Send weak work back with a specific note.
 6. Have `reviewer` check anything that customers will see. Fix every "must fix" before the owner sees it.
+   Everything has to match: same voices, song, fonts and layout in every piece (`marketing/brand.md`, "Everything matches"). If you find a mistake, fix it before
+   the owner sees the piece. Don't show it with a note saying it's wrong.
 7. Show the owner the finished pieces, not a description of them. Say what you recommend and ask for one decision.
 8. Update `marketing/board.md`, then commit.
 

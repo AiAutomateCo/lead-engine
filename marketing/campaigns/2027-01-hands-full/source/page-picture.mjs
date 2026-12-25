@@ -11,8 +11,9 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1.5 });
 await page.route("**/*", (r) => r.fulfill({ path: path.join(root, new URL(r.request().url()).pathname) }));
 await page.goto(`http://repo.local/${path.relative(root, campaign)}/ad.html`, { waitUntil: "networkidle" });
-await page.addStyleTag({ content: "body > :not(.scene-pic, .phone) { display: none !important; }" });
+await page.addStyleTag({ content: "body > :not(.scene-pic, .phone, .eg) { display: none !important; }" });
 await page.locator(".scene-pic").evaluate((img) => { img.src = "scene-big.jpg"; return img.decode(); });
+await page.addStyleTag({ content: ".eg { right: 212px !important; top: 850px !important; }" });      // inside both crops
 await page.screenshot({ path: path.join(campaign, "page/hands-full.jpg"), type: "jpeg", quality: 82, clip: { x: 80, y: 368, width: 820, height: 820 } });
 await page.screenshot({ path: path.join(campaign, "email/top.jpg"), type: "jpeg", quality: 82, clip: { x: 0, y: 440, width: 1080, height: 648 } });
 await browser.close();

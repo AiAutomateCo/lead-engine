@@ -4,44 +4,25 @@
 <title>Hands full: still ad, 1080x1350</title>
 <!-- One ad, three big lines: ad.html?line=a, b or c. Words come from words.md, section 1.
      The picture is scene.jpg (source/ shows how it's made). The incoming call is drawn here and fitted to the phone with scene-phone.json's corners.
-     To make the three PNGs: bash marketing/campaigns/2027-01-hands-full/source/ads.sh -->
+     To make the PNGs: bash marketing/studio/stills.sh -->
 <link rel="stylesheet" href="/marketing/studio/brand.css">
 <style>
   body { background: #000; }
   .scene-pic { position: absolute; left: 0; top: -142px; width: 1080px; height: 1920px; }
   .shade { position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .62), rgba(0, 0, 0, .40) 24%, transparent 36%), linear-gradient(transparent 77%, rgba(0, 0, 0, .74) 80%, #000 90%); }
-  .logo { position: absolute; left: 56px; top: 46px; height: 44px; filter: brightness(1.3); }
-  .who { position: absolute; right: 56px; top: 40px; padding: 12px 24px 13px; border-radius: 99px; background: #1d57d8; color: #fff; font: 700 28px/1 Display; }
-  h1 { position: absolute; left: 51px; top: 116px; font-size: 101px; line-height: .99; white-space: nowrap; letter-spacing: -.025em; text-shadow: 0 2px 30px rgba(0, 0, 0, .55); }
-  h1 em { font-style: normal; color: #8fb6ff; }
-  .line, .ask, .free { position: absolute; left: 56px; line-height: 1; white-space: nowrap; }
-  .line { top: 1073px; font-size: 47px; font-weight: 700; }
-  .ask { top: 1139px; font-size: 37px; font-weight: 550; color: #dbe2ec; }
-  .number { position: absolute; left: 50px; top: 1180px; font: 780 100px/1 Display; letter-spacing: -.025em; white-space: nowrap; }
-  .free { top: 1285px; font-size: 32px; font-weight: 600; color: #c2cad4; }
-
-  /* the call: 400 x 850, squeezed onto the phone's glass */
-  .phone { position: absolute; left: 0; top: 0; width: 400px; height: 850px; transform-origin: 0 0; border-radius: 61px; background: radial-gradient(120% 62% at 50% 0, #3f7dff, #1747b4 46%, #0a2160); text-align: center; color: #fff; font-family: Body; }
-  .phone { box-shadow: 0 0 150px 10px rgba(58, 120, 247, .34), 0 0 40px rgba(58, 120, 247, .30); }
-  .phone::after { border-radius: 61px; content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, rgba(200, 220, 255, .16), rgba(200, 220, 255, .04) 40%, transparent 41%); }
-  .phone small { display: block; margin: 0 auto; font-size: 38px; font-weight: 700; line-height: 1; }
-  .eg { position: absolute; left: 50%; top: 62px; transform: translateX(-50%); padding: 13px 26px 15px; border-radius: 40px; background: #fff; color: #0a2f92; font-size: 38px; font-weight: 760; line-height: 1; white-space: nowrap; }
-  .phone b { position: absolute; left: 0; right: 0; top: 176px; font: 760 78px/1.02 Body; letter-spacing: -.02em; }
-  .phone p { position: absolute; left: 0; right: 0; top: 352px; font-size: 40px; font-weight: 600; line-height: 1; color: #d5e3ff; }
-  /* one ringing phone, no answer buttons: Meta doesn't allow drawn buttons that do nothing */
-  .ring { position: absolute; left: 50%; bottom: 96px; width: 300px; margin-left: -150px; fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; }
+  h1 { text-shadow: 0 2px 30px rgba(0, 0, 0, .55); }
+  .eg { right: 56px; top: 940px; }
+  .phone { overflow: visible; box-shadow: 0 0 150px 10px rgba(58, 120, 247, .34), 0 0 40px rgba(58, 120, 247, .30); } .phone::after { border-radius: 61px; }
 </style>
+<body class="still">
 <img class="scene-pic" src="scene.jpg" alt="">
-<div class="phone"><span class="eg">Example call</span><b>(312)<br>555-0147</b><p>Incoming call</p>
-  <svg class="ring" viewBox="0 0 150 100"><path transform="translate(39 14) scale(3)" fill="#fff" stroke="none" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.3 1z"/><path d="M30 30a34 34 0 0 0 0 40M120 30a34 34 0 0 1 0 40"/><path opacity=".5" d="M14 19a52 52 0 0 0 0 62M136 19a52 52 0 0 1 0 62"/></svg></div>
+<div class="phone" data-part="ring"></div>
 <div class="shade"></div>
-<img class="logo" src="/marketing/studio/logo.svg" alt="AutomateCo">
-<p class="who">For Chicago HVAC shops</p>
+<p class="eg">Example call</p>
+<div data-part="header"></div>
 <h1></h1>
-<p class="line">Our AI answers, books the job and texts you.</p>
-<p class="ask">Call the demo, pretend your heat’s out. Nobody’s coming.</p>
-<p class="number">(708) 286-5133</p>
-<p class="free">Two weeks free. No contract, no card.</p>
+<div data-part="footer"></div>
+<script src="/marketing/studio/parts.js"></script>
 <script>
   const LINES = {
     a: "Both hands in a<br>furnace. <em>Guess<br>what’s ringing.</em>",

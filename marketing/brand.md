@@ -17,7 +17,8 @@ AutomateCo, Chicago, IL. https://www.automateco.org
 **The offer:** two weeks free. No contract, no card, keep your number.
 
 **The best proof we have is the demo line: (708) 286-5133.** Anyone can call it and hear the AI. For HVAC: "Call and pretend
-your heat's out." Use it wherever a call to action fits.
+your heat's out." Use it wherever a call to action fits, and **always say beside it that it's a demo and nobody's coming**: a family with no heat could see the
+number and call.
 
 To reach us: (773) 319-4029 or (773) 931-8079. Booking and sign-up: https://www.automateco.org/#book
 
@@ -51,6 +52,18 @@ Lines already on the site: "You close at five. Your phone doesn't." · "It's 9pm
 
 Black first, dark metallic blue second, dark silver for details. Blue means the customer; silver means AutomateCo.
 Headlines: Zalando Sans Expanded. Text: Hanken Grotesk. The colours, fonts and logo are ready to use in `marketing/studio/`.
+**Everything matches.** The owner wants every ad, post, video and email to look and sound like one company (December 25, 2026). So these are fixed, and nobody
+picks their own:
+
+- **Look:** the logo, the blue "For Chicago HVAC shops" tag, headline style, captions, "Example call" label, phone screen, phone number, bottom lines and the last
+  screen of a video all come from `studio/brand.css` and `studio/parts.js`. Headlines are white, with the second thought in light blue
+- **Voices:** one man narrates, one woman is our AI, one woman is the customer. Same recordings every time: [`studio/voices`](studio/voices/README.md)
+- **Music:** one song, "Gotta Keep On Movin'": [`studio/music`](studio/music/README.md)
+- **Ending:** every video ends with "Don't believe me? Call it. Pretend your heat's out." and the same last screen
+- **Emails:** the same two fonts and the same blue button (`#1d57d8`). Gmail and Outlook don't load anyone's fonts, so people there see Arial
+
+To change one of these, ask the director. It changes everywhere, or not at all.
+
 Skyline pictures are in `public/`; if you use one, read the credit rule in `README.md`.
 
 ## Not known yet

@@ -46,6 +46,9 @@ stop and tell the director.
 - The landing page must match the ad: same offer, same price, same words.
 - Only use pictures, music, voices and fonts we have the right to use in ads. Songs from Instagram's normal library usually
   aren't cleared for business ads.
+- Never show our demo number without "it's a demo, nobody's coming" beside it, in any piece or message.
+- Never draw a button that does nothing: no answer, decline or end-call buttons on a drawn phone. Meta
+  [doesn't allow it in ads](https://transparency.meta.com/policies/ad-standards/deceptive-content/non-existent-functionality/), and the owner doesn't want it anywhere.
 - No fake screenshots of real apps, no other company's logo, no fake people presented as customers.
 
 ## Reviews and testimonials

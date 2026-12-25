@@ -74,7 +74,7 @@ function lit(shot, weights, move, frame, { shake = [0, 0], vig = .5, light = 1, 
   const s = SHOTS[shot], names = Object.keys(weights); common(frame, vig, light); gl.uniform1i(U("mode"), 0);
   for (let i = 0; i < 5; i++) bind(i, `a${i}`, tex[`${shot}_${names[i]}`]);
   gl.uniform1fv(U("w"), [0, 1, 2, 3, 4].map((i) => (names[i] ? weights[names[i]] * (window.LAYERS[`${shot}_${names[i]}`] ?? 0) : 0)));
-  bind(5, "nearMap", tex[`${shot}_near`]); bind(6, "alphaMap", tex[`${shot}_alpha`]); bind(7, "pic"); gl.uniform1f(U("skyOn"), shot === "Z" ? 1 : 0); gl.uniform1f(U("near0"), s.near0); gl.uniform1f(U("drop"), shot === "Z" ? .032 : 0); gl.uniform1f(U("room"), room); gl.uniform1f(U("flat_"), "BDZ".includes(shot) ? 1 : 0); gl.uniform3fv(U("move"), move); gl.uniform2fv(U("shake"), shake);
+  bind(5, "nearMap", tex[`${shot}_near`]); bind(6, "alphaMap", tex[`${shot}_alpha`]); bind(7, "pic"); gl.uniform1f(U("skyOn"), shot === "Z" ? 1 : 0); gl.uniform1f(U("near0"), s.near0); gl.uniform1f(U("drop"), shot === "Z" ? .13 : 0); gl.uniform1f(U("room"), room); gl.uniform1f(U("flat_"), "BDZ".includes(shot) ? 1 : 0); gl.uniform3fv(U("move"), move); gl.uniform2fv(U("shake"), shake);
   const q = s.quad; gl.uniform4fv(U("box"), q ? [q[0][0] - .012, q[0][1] - .008, q[2][0] + .012, q[3][1] + .008] : [2, 2, 2, 2]); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 function still(name, frame, { zoom = 1, at = [.5, .5], vig = .5, light = 1 } = {}) {
@@ -83,7 +83,7 @@ function still(name, frame, { zoom = 1, at = [.5, .5], vig = .5, light = 1 } = {
 }
 
 // ---------- phone screens, pinned to the glass
-const PW = 390, PH = 830;
+const PW = 400, PH = 850;
 function pin(el, shot, move, shake = [0, 0], light = 1) {
   const s = SHOTS[shot], n = s.phone ?? s.near0, k = 1 + move[2] * n, p = s.quad.map(([x, y]) => [(.5 + (x + shake[0] - .5) * k + move[0] * (n - s.near0)) * W, (.5 + (y + shake[1] - .5) * k + move[1] * (n - s.near0)) * H]);
   const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = p, dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3, det = dx1 * dy2 - dx2 * dy1;
@@ -93,13 +93,13 @@ function pin(el, shot, move, shake = [0, 0], light = 1) {
 }
 
 // ---------- words
-const BR = { "You can't be in two basements at once.": 3 };
+const BR = { "You can't be in two basements at once.": [3, 5] };      // the same line breaks as the still ad
 const say = (el, line, t, { all = false, tag = "" } = {}) => {
   const key = line.start + tag; if (el.dataset.key !== key) {
     el.dataset.key = key; el.className = `cap ${line.who}`; const br = BR[line.words.map((w) => w[1]).join(" ")];
-    el.innerHTML = (tag ? `<b class="tag">${tag}</b>` : "") + line.words.map(([, w], i) => `<span>${w}</span>${i === br ? "<br>" : " "}`).join("");
+    el.innerHTML = (tag ? `<b class="tag">${tag}</b>` : "") + line.words.map(([, w], i) => `<span>${window.PARTS.curly(w)}</span>${br?.includes(i) ? "<br>" : " "}`).join("");
   }
-  el.querySelectorAll("span").forEach((s, i) => { const u = clamp((t - line.words[i][0] + .06) / .16), k = 1 - (1 - u) ** 3; s.style.opacity = all ? 1 : k; s.style.transform = all ? "" : `translateY(${((1 - k) * 18).toFixed(1)}px)`; });
+  const els = [...el.querySelectorAll("span")]; window.PARTS.arrive(els, line.words.map((w) => (all ? -9 : w[0])), t);
 };
 
 // ---------- snow, in the same space as the 3D camera
@@ -120,15 +120,14 @@ function snow(t, at, was, { amount = 1, ground = 1e9, calm = 0 } = {}) {
 }
 
 // ---------- the film
-const wave = $(".wave"); wave.innerHTML = "<i></i>".repeat(17); const bars = [...wave.children];
-const digits = "(708) 286-5133"; $("#num").innerHTML = [...digits].map((d) => (d === " " ? `<span class="gap"></span>` : `<span>${d}</span>`)).join(""); const numEls = [...$("#num").children];
+const wave = $(".wave"); wave.innerHTML = "<i></i>".repeat(13); const bars = [...wave.children];
 const show = (el, on, o = 1) => { el.style.visibility = on ? "visible" : "hidden"; el.style.opacity = o; };
 const lineAt = (t) => T.lines.find((l, i) => t >= l.start - .08 && t < Math.max(l.end + .12, Math.min(l.end + .7, (T.lines[i + 1]?.start ?? 1e9) - .08)));
 const buzzing = (t) => (t > T.ring + .03 && t < T.ring + .58) || (t > T.ring + 1.28 && t < T.ring + 1.83);
 function callScreen(shot, m, t, ai, f) {
   pin($("#call"), shot, m, [0, 0], .94); const s = Math.max(0, Math.floor(t - T.pickup));
   $("#clock").textContent = t < T.pickup ? "Calling" + ".".repeat(1 + Math.floor((t - T.call) * 3) % 3) : `0:${String(s).padStart(2, "0")}`;
-      const lv = T.level[f] ?? 0, live = t >= T.pickup; bars.forEach((b, i) => { const q = 1 - Math.abs(i - 8) / 9; b.style.height = `${(8 + (live ? 170 * lv * (.25 + .75 * q) * (.55 + .45 * Math.abs(Math.sin(t * 13 + i * 1.7 + 2 * Math.sin(i * 3.1 + t * 5)))) : 0)).toFixed(1)}px`; b.style.background = ai ? "linear-gradient(#e3e8ee,#8b96a6)" : "linear-gradient(#8fb4ff,#3a78f7)"; b.style.opacity = live ? 1 : .35; });
+      const lv = T.level[f] ?? 0, live = t >= T.pickup; bars.forEach((b, i) => { const q = 1 - Math.abs(i - 6) / 7.5; b.style.height = `${(8 + (live ? 170 * lv * (.25 + .75 * q) * (.55 + .45 * Math.abs(Math.sin(t * 13 + i * 1.7 + 2 * Math.sin(i * 3.1 + t * 5)))) : 0)).toFixed(1)}px`; b.style.background = ai ? "linear-gradient(#e3e8ee,#8b96a6)" : "linear-gradient(#8fb4ff,#3a78f7)"; b.style.opacity = live ? 1 : .35; });
 }
 const CUTS = [T.ring, T.call, T.cold0, T.cold1, T.flames, T.yes, T.text, T.end], shot = (t) => CUTS.filter((c) => t >= c - 1e-6).length;
 const PART = window.PART ?? [0, T.stop];   // source/render.sh draws the video in four parts at once
@@ -136,16 +135,16 @@ window.DURATION = PART[1] - PART[0];
 
 function draw(t) {
   const f = Math.round(t * FPS), cap = $("#cap"), l = lineAt(t); for (const p of document.querySelectorAll(".phone")) p.style.visibility = "hidden";
-  sn.clearRect(0, 0, W, H); show($("#head"), t < T.dolly + .75, 1 - ease(t, T.dolly, T.dolly + .5)); show($("#end"), t >= T.end); show($("#eg"), t >= T.ring && t < T.end); cap.style.opacity = 1; let place = "55.5%", size = 58, top = 0; const high = () => { place = "19.5%"; size = 66; top = 1; };
+  sn.clearRect(0, 0, W, H); show($("#head"), t < T.dolly + .75, 1 - ease(t, T.dolly, T.dolly + .5)); window.PARTS.end(t, T.end); show($("#eg"), t >= T.ring && t < T.end); cap.style.opacity = 1; let place = "54%", top = 0; const high = () => { place = "19.5%"; top = 1; };
   if (t < T.ring) {                                                     // one night, two basements, one move
     const u = t - T.dolly, i = clamp(Math.round(u * FPS), 0, DOLLY - 1); u < .02 ? still("wide", f) : still(`d${i}`, f); snow(t, cam(Math.max(0, u)), cam(Math.max(0, u - .02)), { ground: mix(H * .47, H * 2, ease(u, .1, .8)) });
-    if (t < T.dolly + .75) say($("#head"), T.lines[0], t, { all: true }); $("#head").style.transform = `scale(${1 + .3 * ease(t, T.dolly, T.dolly + .8)})`; place = "29%"; size = 64;
+    if (t < T.dolly + .75) say($("#head"), T.lines[0], t, { all: true }); $("#head").style.transform = `scale(${1 + .3 * ease(t, T.dolly, T.dolly + .8)})`; place = "29%";
   } else if (t < T.call || (t >= T.text && t < T.end)) {                // his phone, on the stool
     const ringing = t < T.call, t0 = ringing ? T.ring : T.text, u = t - t0, m = ringing ? [-.012 + .010 * u, .002, .010 * u] : [.012 - .006 * u, .001, .004 + .006 * u];
     const b = ringing && buzzing(t) ? 1 : (!ringing && t > T.ding && t < T.ding + .22 ? .7 : 0), sh = [b * (f % 2 ? .0019 : -.0019), b * (f % 3 ? .0004 : -.0005)];
     const on = ringing ? 1 : ease(t, T.ding, T.ding + .16), pulse = ringing ? .9 + .1 * Math.cos((t - T.ring) * 5) : on;
     lit("A", { work: .82, fire: 2.2 * (1 + .16 * flick(t, 1)), moon: .8, phoneA: .30 * pulse }, m, f, { shake: sh });
-    if (ringing) { pin($("#ring"), "A", m, sh, .92 + .06 * pulse); const h = $("#ring .halo"), k = (u % .9) / .9; h.style.transform = `scale(${1 + .55 * k})`; h.style.opacity = (1 - k) * .9; }
+    if (ringing) { pin($("#ring"), "A", m, sh, .92 + .06 * pulse); document.querySelectorAll("#ring .buzz .w").forEach((a, i) => { a.style.opacity = .3 + .7 * Math.max(0, Math.sin(((u % .9) / .9 - i * .16) * Math.PI)); }); }
     else if (on > .01) { pin($("#lock"), "A", m, sh, on * .95); const k = spring((t - T.ding - .06) * 1.7), n = $("#lock .note"); n.style.transform = `translateY(${((1 - k) * -90).toFixed(1)}px) scale(${mix(.86, 1, k).toFixed(4)})`; n.style.opacity = clamp((t - T.ding - .04) / .1); }
   } else if (t < T.end) {
     const ai = l && l.who === "ai";
@@ -160,12 +159,10 @@ function draw(t) {
     }
   } else {                                                              // the end card: her windows come back on
     const u = t - T.end, on = ease(u, .85, 1.25) * (u < 1.3 ? .8 + .2 * Math.sin(u * 40) : 1), heat = ease(u, .75, 1.7), m = [0, 0, .35 + .5 * ease(u, -2, 10)];
-    lit("Z", { work: 1, fire: 1 + .12 * flick(t, 1), moon: 1.05, fireB: heat * (1 + .12 * flick(t, 4)), lampB: 1 }, m, f, { vig: .35, room: on }); snow(t, [1.85, -14.9 + .3 * u * .15, 3.55], [1.85, -14.9 + .3 * (u - .02) * .15, 3.55], { ground: H * .61, calm: 1 });
-    const pop = (el, at, d = .3) => { const k = 1 - (1 - clamp((t - at) / d)) ** 3; el.style.opacity = k; el.style.transform = `translateY(${((1 - k) * 22).toFixed(1)}px)`; }, L = T.lines.slice(-3);
-    pop($("#end img"), T.end + .02); pop($("#end h1"), L[0].start - .05); pop($("#num"), T.end + .5); pop($("#end p"), L[1].start - .05); pop($("#free"), L[2].start - .05);
-    let k = 0; numEls.forEach((el, i) => { const d = /\d/.test(digits[i]), at = T.keys[Math.min(k, 9)]; if (d) k++; const q = clamp((t - at + .02) / .08), glow = clamp(1 - (t - at) / .5); el.style.opacity = mix(.34, 1, q); el.style.color = q && glow > 0 ? `rgb(${mix(255, 143, glow)},${mix(255, 180, glow)},255)` : "#fff"; });
+    lit("Z", { work: 1, fire: 1 + .12 * flick(t, 1), moon: 1.05, fireB: heat * (1 + .12 * flick(t, 4)), lampB: 1 }, m, f, { vig: .35, room: on }); snow(t, [1.85, -14.9 + .3 * u * .15, 3.55], [1.85, -14.9 + .3 * (u - .02) * .15, 3.55], { ground: H * .708, calm: 1 });
+    top = 1;
   }
-  $("#shade").style.opacity = top; const spoken = l && t < T.end && !(t < T.ring && l === T.lines[0]) && shot(t) === shot(l.start + .12); show(cap, spoken); if (spoken) { cap.style.top = place; cap.style.fontSize = `${size}px`; say(cap, l, t, { tag: l.who === "ai" ? "AI receptionist" : l.who === "caller" ? "Caller" : "" }); }
+  $("#shade").style.opacity = top; const spoken = l && t < T.end && !(t < T.ring && l === T.lines[0]) && shot(t) === shot(l.start + .12); show(cap, spoken); if (spoken) { cap.style.top = place; say(cap, l, t, { tag: l.who === "ai" ? "AI receptionist" : l.who === "caller" ? "Caller" : "" }); }
   $("#dim").style.opacity = ease(t, T.stop + 1, T.stop + 2);
 }
 const ready = loaded.then(() => { tex.black = texture(black); for (const n in pics) if (/^[A-Z]_/.test(n)) tex[n] = texture(pics[n]); });

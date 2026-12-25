@@ -9,7 +9,7 @@ no contract, cancel any time.
 
 **Is it a robot? Will my customers know?**
 Yes, it's AI. It answers in your company's name, and if someone asks, it says so. Anyone who wants a person gets a callback from you. Hear it
-yourself: call (708) 286-5133 and pretend your heat's out.
+yourself: call (708) 286-5133 and pretend your heat's out. It's a demo, so nobody's coming.
 
 **What if it doesn't know the answer?**
 It doesn't guess. It only uses your prices, your hours and your open slots. If it's unsure, it says you'll call back. You get a summary of every call.

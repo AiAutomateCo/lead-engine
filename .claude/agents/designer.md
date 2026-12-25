@@ -12,7 +12,8 @@ Before anything else, read `marketing/brand.md`, `marketing/rules.md` and `marke
 
 - Start with one strong picture idea that carries the message without the text. Then add as few words as possible.
 - Design for a thumb scrolling past at phone size. Check it at 360 pixels wide: if the headline isn't readable, it's too small.
-- Use the brand's black, metallic blue and silver, its fonts and its logo from `marketing/studio/`. Avoid stock looks: glowing brains,
+- Everything has to match. Take the logo, tag, headline style, phone, number and bottom lines from `marketing/studio/parts.js` and `brand.css`, never
+  your own version, and put your piece beside the last few before you hand it over. Only the picture and the headline's words are new. Avoid stock looks: glowing brains,
   robots, purple gradients, rows of icons in cards.
 - Sizes: feed 1080x1350, square 1080x1080, story 1080x1920.
 - You can draw with HTML, CSS and SVG, and use pictures the company owns. You can't generate photos. If an idea needs a real photo, write

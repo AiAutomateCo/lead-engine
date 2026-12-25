@@ -5,16 +5,12 @@
 <link rel="stylesheet" href="/marketing/studio/brand.css">
 <style>
   body { background: radial-gradient(70% 42% at 45% 55%, #143a96, #071230 60%, #000); }
-  .logo { position: absolute; left: 56px; top: 44px; height: 42px; }
-  h1 { position: absolute; left: 52px; top: 112px; font-size: 98px; line-height: 1; white-space: nowrap; }
   .art { overflow: visible; position: absolute; left: 0; top: 424px; width: 1080px; height: 580px; }
   .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 332px; background: #000; border-top: 3px solid #5f6a79; }
-  .area { position: absolute; left: 46px; top: 30px; font: 780 108px/1 Display; letter-spacing: -.02em; }
-  .note { position: absolute; left: 452px; top: 36px; font-size: 45px; line-height: 1.12; font-weight: 650; color: #dbe2eb; }
-  .num { position: absolute; left: 46px; top: 142px; font: 800 160px/1 Display; letter-spacing: -.035em; white-space: nowrap; }
 </style>
-<img class="logo" src="/marketing/studio/logo.svg" alt="AutomateCo">
-<h1>Call our AI.<br>Act like your<br>worst customer.</h1>
+<body class="still">
+<div data-part="header"></div>
+<h1>Call our AI.<br><em>Act like your<br>worst customer.</em></h1>
 <svg class="art" viewBox="0 0 1080 580">
   <path d="M10 640Q20 430 140 408H330Q450 430 462 640Z" fill="#2f6bf0"/><path d="M168 404L236 520L306 404Z" fill="#f3f5f8"/><path d="M162 400L236 536L312 400" fill="none" stroke="#9fbcff" stroke-width="22"/>
   <ellipse cx="236" cy="256" rx="136" ry="170" fill="#f0c49a"/>
@@ -28,5 +24,7 @@
   <path d="M520 26H1010Q1040 26 1040 56V426Q1040 456 1010 456H520Q490 456 490 426V330L388 326L490 262V56Q490 26 520 26Z" fill="#fff"/>
   <g font-family="Display" font-weight="800" fill="#0a2f92"><text x="534" y="108" font-size="50" fill="#26334a">It goes</text><text x="530" y="232" font-size="112" letter-spacing="-5" transform="rotate(-3 530 232)">KRRNK</text><text x="534" y="322" font-size="62">tik tik tik</text><text x="534" y="410" font-size="50" fill="#26334a">Is that bad?</text></g>
 </svg>
-<div class="foot"><p class="area">(708)</p><p class="note">It’s a demo line,<br>so nobody’s coming.</p><p class="num">286-5133</p></div>
+<div class="foot"></div>
+<div data-part="footer" data-ask="It’s a demo line, so nobody’s coming."></div>
+<script src="/marketing/studio/parts.js"></script>
 </html>
