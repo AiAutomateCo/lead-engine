@@ -29,7 +29,7 @@ Nothing is sent, posted or paid for until you say yes.
 - `marketing/board.md`: what's being made and what's waiting for you
 - `marketing/campaigns/`: the work, one folder per campaign
 - `marketing/studio/`: the tools that make images, videos and voiceovers
-- `marketing/team.json`: who's on the team and how work moves. The map (`marketing/team-map.html`) and the panel (`marketing/team-app/`) read it
+- `marketing/team.json`: who's on the team and how work moves. The owner's page, Marketing OS (`marketing/app/`), and the panel (`marketing/team-app/`) read it
 - `.claude/settings.json`: makes Claude Code ask you before it uses a tool that sends email or changes ads
 
 ## The website

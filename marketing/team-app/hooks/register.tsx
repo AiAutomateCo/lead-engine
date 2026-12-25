@@ -87,7 +87,7 @@ export const register: Register = on => {
         {words}
         <Box flexDirection="row" flexWrap="wrap" justifyContent="space-between" alignItems="center" gap={1}>
           <Select key="person" label="See one person" value={v.person || 'none'} options={[{ value: 'none', label: 'Everyone' }, ...Object.entries(t.who).map(([value, w]) => ({ value, label: w.n }))]} onSelect={p => go({ person: p === 'none' ? '' : p })} />
-          <Link href={FULL_PAGE} label="Open the full page" />
+          <Link href={`${FULL_PAGE}#${v.job}`} label="See the real work" />
         </Box>
       </Box>
     )

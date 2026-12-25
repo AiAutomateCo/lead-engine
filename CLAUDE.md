@@ -50,7 +50,7 @@ Start them with the Agent tool. **The owner has asked for this team, so use it w
    Everything has to match: same voices, song, fonts and layout in every piece (`marketing/brand.md`, "Everything matches"). If you find a mistake, fix it before
    the owner sees the piece. Don't show it with a note saying it's wrong.
 7. Show the owner the finished pieces, not a description of them. Say what you recommend and ask for one decision.
-8. Update `marketing/board.md`, then commit.
+8. Update `marketing/board.md` and the owner's page (`marketing/app/README.md`): new pieces go in `marketing/work.json`, then publish it. Then commit.
 
 Ask the owner a question only when the answer changes the work and isn't in these files. Otherwise choose, and say what
 you chose.
@@ -74,7 +74,7 @@ The owner wants everything we make to come from research and tests, not taste. T
 A specialist added during a session can't be started by name until the next one. Until then, start a `general-purpose` agent and tell it to read and
 follow the specialist's file in `.claude/agents/`.
 
-When the team or the order of work changes, change `marketing/team.json` too. The team map (`marketing/team-map.html`) and the panel (`marketing/team-app/`)
+When the team or the order of work changes, change `marketing/team.json` too. The owner's page (`marketing/app/`) and the panel (`marketing/team-app/`)
 read it.
 
 ## People and money
