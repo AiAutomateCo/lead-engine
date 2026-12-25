@@ -4,8 +4,7 @@
 
 - **Keep the skyline cover.** On a phone's web browser the profile picture sits in the middle of the cover, so it would hide the words on our `cover.png`. The table and the
   notes below were written before we saw that
-- **Asked the owner to change:** the bio (it's in quotation marks and promises nobody ever gets a missed call), the profile picture (the round logo can't be read at the
-  size ads show it) and the cover's description (the City of Chicago credit, as on the website)
+- **Decided by the owner, December 25, 2026:** the bio is now ours. The round logo and the skyline cover stay as they are, with no credit line added. Don't ask again
 
 ## What we had ready to paste
 
