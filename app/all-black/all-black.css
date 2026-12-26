@@ -23,5 +23,5 @@
 
 /* the still pictures used when 3D isn't available */
 .stage-off:has(.look-onyx) .stage { filter: grayscale(1) brightness(.8); }
-:root:not(.stage-off):has(.look-onyx) .stage::before { filter: grayscale(1) brightness(1.4); }
+:root:not(.stage-off):has(.look-onyx) .stage::before { filter: grayscale(1) brightness(1.15); }
 .stage-off .look-onyx :is(.hero-ring, .book-ring) { filter: grayscale(1) brightness(.5) contrast(1.25); }

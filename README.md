@@ -37,9 +37,11 @@ Nothing is sent, posted or paid for until you say yes.
 - `app/components/HomePage.js`: the home page, shown by `app/page.js`. The demo line and the Contact us numbers are at the top
 - `app/site.css`: its layout and styles. `app/black.css`: its colours (black, dark metallic blue, dark silver)
   Blue means the visitor; silver means AutomateCo
-- `public/chicago*.webp`: the skyline, a 3D render made from the City of Chicago's building footprints. Keep the credit in the footer (`app/page.js`): the city's data terms ask for it
+- `public/chicago*.webp`: the skyline (the `-lit` pictures have their brightness built in), a 3D render made from the City of Chicago's building footprints. Keep the credit in the footer (`app/page.js`): the city's data terms ask for it
 - `app/site-url.js`: the main web address, used by the sitemap, robots.txt, share pictures and Google. `app/sitemap.js`: the pages Google should list
 - `app/all-black/`: a version to look at with black as the main colour everywhere. Previews and locally only, like the silver one
+- Speed on phones: touch screens show the city as a plain picture and draw only the blades in 3D (`touch` and `flat` in `app/components/stage/scene.js`). The loop
+  lowers its sharpness by itself when it can't keep up. Add `?fps` to the address on a real phone to see frames a second (`stage/fps.js`)
 - `next.config.mjs`: lets phones keep the big background pictures for a day. A changed picture needs a new file name
 - `app/silver/`: the earlier silver version with dark and light mode. It only shows on previews and locally; the live site returns a 404
 - `app/components/Logo.js`: the logo (the Loop mark and lettering). `app/icon.svg` is the browser-tab version

@@ -11,6 +11,7 @@ scene?.catch(() => {}); // a failure is handled below
 // WebGL isn't available the page falls back to a still image and a plain week grid.
 export default function Stage({ look }) {
   const ref = useRef(null);
+  const night = useRef(null);
 
   useEffect(() => {
     let stop, gone = false;
@@ -19,7 +20,7 @@ export default function Stage({ look }) {
     scene
       .then(({ createStage }) => {
         if (gone) return;
-        stop = createStage(ref.current, { reduced, look, onReady: () => !gone && document.documentElement.classList.add("stage-on") });
+        stop = createStage(ref.current, { reduced, look, shade: night.current, onReady: () => !gone && document.documentElement.classList.add("stage-on") });
       })
       .catch((err) => {
         console.warn("3D stage unavailable, using still version.", err);
@@ -28,12 +29,20 @@ export default function Stage({ look }) {
     return () => {
       gone = true;
       stop?.();
-      document.documentElement.classList.remove("stage-on");
+      document.documentElement.classList.remove("stage-on", "stage-flat");
     };
   }, [look]);
 
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has("fps")) return;
+    let stop, gone = false;
+    import("./stage/fps").then(({ showFps }) => { if (!gone) stop = showFps(); });
+    return () => { gone = true; stop?.(); };
+  }, []);
+
   return (
     <div className="stage" aria-hidden="true">
+      <i ref={night} />
       <canvas ref={ref} />
     </div>
   );

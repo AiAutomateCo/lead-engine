@@ -13,7 +13,7 @@ import {
   AmbientLight, BackSide, Color, DirectionalLight, DynamicDrawUsage, Euler, InstancedBufferAttribute, InstancedMesh,
   AdditiveBlending, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, NeutralToneMapping, PerspectiveCamera,
   PlaneGeometry, PMREMGenerator, PointLight, Quaternion, Scene, ShaderMaterial, SphereGeometry, Vector2, Vector3,
-  WebGLRenderer, TextureLoader,
+  ShaderChunk, WebGLRenderer, TextureLoader,
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { gsap, ScrollTrigger } from "../gsap";
@@ -100,6 +100,7 @@ const BACKDROP = {
 };
 
 // The black look: the same stage, with a rendered Chicago (public/chicago*.webp) in place of the sheet metal.
+// Phones and tablets show that picture with plain CSS instead (app/black.css) and draw only the blades here.
 // chicago-depth.webp says how near each part is, so the city shifts in depth with the pointer and the scroll.
 const CITY = {
   vertexShader: BACKDROP.vertexShader,
@@ -112,7 +113,7 @@ const CITY = {
       vec2 p = clamp(uFocus, s*.5+.03, 1.-s*.5-.03) + (v-.5)*s;
       vec2 q = p;
       for (int i=0;i<4;i++) q = p - uShift*(texture2D(uDepth, q).r - .35);
-      vec3 c = texture2D(uCity, q).rgb*mix(1.22, .36, uNight)*uOn;
+      vec3 c = texture2D(uCity, q).rgb*mix(1., .295, uNight)*uOn;
       c *= mix(.34, 1., smoothstep(.40, .55, v.y)); // the lake stays dark behind the words, without dimming the ring
       float g = dot(c, vec3(.34, .46, .20)); // black and white, with the glow in the sky taken down to black
       c = mix(c, vec3(.94, .98, 1.05)*max(0., g - .018)*1.25, uMono);
@@ -125,12 +126,15 @@ const LOOKS = {
   onyx: { steel: "#26272a", silver: "#8d97a5", black: "#1c50d8", shine: 1.9, mono: true },
 };
 
-export function createStage(canvas, { reduced = false, look, onReady } = {}) {
+export function createStage(canvas, { reduced = false, look, shade: dimmer, onReady } = {}) {
   const skin = LOOKS[look];
+  const touch = window.matchMedia("(pointer: coarse)").matches; // phones and tablets get the lighter version
+  const flat = touch && !!skin; // the city is a plain picture behind a see-through canvas
+  document.documentElement.classList.toggle("stage-flat", flat);
   const darkSteel = skin ? new Color(skin.steel) : DARK_STEEL;
   const darkSilver = skin ? new Color(skin.silver) : DARK_SILVER;
   const jetBlack = skin ? new Color(skin.black) : BLACK;
-  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  const renderer = new WebGLRenderer({ canvas, antialias: !touch, alpha: flat, powerPreference: "high-performance" });
   renderer.toneMapping = NeutralToneMapping;
   renderer.toneMappingExposure = 1.05;
 
@@ -148,12 +152,12 @@ export function createStage(canvas, { reduced = false, look, onReady } = {}) {
   );
   back.renderOrder = -10;
   back.frustumCulled = false;
-  scene.add(back);
-  let cityOn = !skin; // has the city finished loading?
-  if (skin) {
+  if (!flat) scene.add(back);
+  let cityOn = !skin || flat; // has the city finished loading?
+  if (skin && !flat) {
     const load = new TextureLoader();
     const tall = window.innerWidth < window.innerHeight;
-    Promise.all([load.loadAsync(tall ? "/chicago-tall.webp" : "/chicago.webp"), load.loadAsync(tall ? "/chicago-tall-depth.webp" : "/chicago-depth.webp")]).then(([city, depth]) => {
+    Promise.all([load.loadAsync(tall ? "/chicago-tall-lit.webp" : "/chicago-lit.webp"), load.loadAsync(tall ? "/chicago-tall-depth.webp" : "/chicago-depth.webp")]).then(([city, depth]) => {
       const u = back.material.uniforms;
       u.uCity.value = city;
       u.uDepth.value = depth;
@@ -167,13 +171,15 @@ export function createStage(canvas, { reduced = false, look, onReady } = {}) {
   const tone = new InstancedBufferAttribute(new Float32Array(COUNT), 1).setUsage(DynamicDrawUsage);
   const size = new InstancedBufferAttribute(new Float32Array(COUNT * 2), 2).setUsage(DynamicDrawUsage);
 
-  const bladeGeo = new RoundedBoxGeometry(1, 1, 0.14, 3, 0.05);
+  const bladeGeo = new RoundedBoxGeometry(1, 1, 0.14, touch ? 1 : 3, 0.05);
   bladeGeo.setAttribute("aGlow", glow);
   bladeGeo.setAttribute("aTone", tone);
   const steel = new MeshStandardMaterial({ color: "#5f9ffb", metalness: 1, roughness: 0.19, envMapIntensity: skin?.shine ?? 1.3 });
   const shade = new InstancedBufferAttribute(new Float32Array(COUNT * 3).fill(1), 3).setUsage(DynamicDrawUsage);
   steel.onBeforeCompile = (s) => {
     s.uniforms.uLight = uLight;
+    // bare metal shows almost no diffuse room light, so phones skip working it out
+    if (touch) s.fragmentShader = s.fragmentShader.replace("#include <lights_fragment_maps>", ShaderChunk.lights_fragment_maps.replace("irradiance += getIBLIrradiance( geometryNormal );", ""));
     s.vertexShader = s.vertexShader
       .replace("#include <common>", "#include <common>\nattribute float aGlow; attribute float aTone; varying float vGlow; varying float vTone; varying vec2 vP; varying float vFace;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvGlow = aGlow; vTone = aTone; vP = position.xy; vFace = smoothstep(.75,.98,abs(normal.z));");
@@ -210,12 +216,12 @@ export function createStage(canvas, { reduced = false, look, onReady } = {}) {
   const halos = new InstancedMesh(
     haloGeo,
     new ShaderMaterial({
-      transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { uLight },
+      transparent: true, depthWrite: false, blending: AdditiveBlending, premultipliedAlpha: true, uniforms: { uLight },
       vertexShader: `attribute float aGlow; attribute float aTone; attribute vec2 aSize; varying vec2 vUv2; varying float vG; varying float vT;
         void main(){ vUv2 = position.xy*2.; vG = aGlow; vT = aTone;
           vec4 c = modelViewMatrix * instanceMatrix * vec4(0.,0.,0.,1.); c.z -= .12; c.xy += position.xy*aSize; gl_Position = projectionMatrix*c; }`,
       fragmentShader: `uniform float uLight; varying vec2 vUv2; varying float vG; varying float vT;
-        void main(){ float d = length(vUv2); float a = pow(max(0.,1.-d),2.2); vec3 c = mix(vec3(.35,.60,1.), vec3(.28,.33,.43), vT); gl_FragColor = vec4(c*a*vG*mix(.34,.07,uLight), 1.); }`,
+        void main(){ float d = length(vUv2); float a = pow(max(0.,1.-d),2.2); vec3 c = mix(vec3(.35,.60,1.), vec3(.28,.33,.43), vT); gl_FragColor = vec4(c*a*vG*mix(.34,.07,uLight), 0.); }`,
     }),
     COUNT,
   );
@@ -227,7 +233,8 @@ export function createStage(canvas, { reduced = false, look, onReady } = {}) {
   key.position.set(-6, 8, 10);
   const lamp = new PointLight("#e4edff", 0, 0, 1.4);
   const torch = new PointLight("#dcecff", 0, 0, 1.5); // the visitor's pointer
-  scene.add(key, lamp, torch, new AmbientLight("#4b78b8", 0.2));
+  scene.add(key, lamp, new AmbientLight("#4b78b8", 0.2));
+  if (!touch) scene.add(torch);
 
   // ── layout ──────────────────────────────────────────────────────────────
   const el = {};
@@ -237,13 +244,16 @@ export function createStage(canvas, { reduced = false, look, onReady } = {}) {
   const sec = {}; // sections, in page pixels
 
   let W = 1, H = 1, portrait = false;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // (phones draw at 1.75 without edge smoothing: as clean on a small dense screen, and much lighter)
+  // sharpness steps: the loop moves down one when the drawing can't keep up with 60 frames a second
+  const STEPS = (touch ? [1.75, 1.4, 1.1] : [2, 1.5, 1.15, 1]).map((s) => Math.min(window.devicePixelRatio || 1, s));
+  let step = 0;
 
   function resize() {
     // clientWidth/offsetHeight of the canvas box (100lvh) so mobile toolbars don't resize the scene
     W = canvas.clientWidth || window.innerWidth;
     H = canvas.clientHeight || window.innerHeight;
-    renderer.setPixelRatio(dpr);
+    renderer.setPixelRatio(STEPS[step]);
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     camera.position.z = H / UNIT / 2 / Math.tan((FOV * Math.PI) / 360);
@@ -276,7 +286,7 @@ export function createStage(canvas, { reduced = false, look, onReady } = {}) {
   const m = new Matrix4(), q = new Quaternion(), e = new Euler(0, 0, 0, "ZYX"), pos = new Vector3(), scl = new Vector3();
   const pointer = { x: 99, y: 99, nx: 0, ny: 0, sx: 0, sy: 0 };
   const voice = { level: 0, tone: 1 };
-  let time = 0, last = 0, born = 0, night = 0;
+  let time = 0, last = 0, born = 0, night = 0, dimmed = 0;
 
   function frame(now, dt) {
     const sy0 = window.scrollY;
@@ -444,8 +454,9 @@ export function createStage(canvas, { reduced = false, look, onReady } = {}) {
         for (let c = 0; c < 3; c++) shade.array[i * 3 + c] = blue + ag[c] * bright * silver * (1 - black) + jet[c] * black;
         glow.array[i] = g * grow;
         tone.array[i] = tn;
-        size.array[i * 2] = sx * 2.4 + 0.22;
-        size.array[i * 2 + 1] = sy * 1.7 + 0.3;
+        const halo = g * grow > 0.012 ? 1 : 0; // a glow too faint to see isn't drawn
+        size.array[i * 2] = (touch ? sx * 1.9 + 0.12 : sx * 2.4 + 0.22) * halo;
+        size.array[i * 2 + 1] = (touch ? sy * 1.6 + 0.14 : sy * 1.7 + 0.3) * halo;
       }
     }
     blades.instanceMatrix.needsUpdate = shade.needsUpdate = glow.needsUpdate = tone.needsUpdate = size.needsUpdate = true;
@@ -460,6 +471,7 @@ export function createStage(canvas, { reduced = false, look, onReady } = {}) {
     const nt = closing ? (skin ? 0.45 : 0.35) : calling ? 1 : ue * 0.85;
     night += (nt - night) * Math.min(1, dt * 4);
     if (closing || calling || reduced) night = nt;
+    if (flat && Math.abs(night - dimmed) > 0.004) { dimmed = night; dimmer.style.opacity = (night * 0.705).toFixed(3); }
     const bu = back.material.uniforms;
     bu.uNight.value = night;
     bu.uX.value = 0.62 + pointer.sx * 0.16;
@@ -474,13 +486,14 @@ export function createStage(canvas, { reduced = false, look, onReady } = {}) {
   }
 
   // ── loop ────────────────────────────────────────────────────────────────
-  let slow = 0, seen = 0, key0 = "", shown = false;
+  let sum = 0, seen = 0, low = 0, settled = false, compiled = false, key0 = "", shown = false;
   function loop() {
     const now = performance.now();
     const dtRaw = last ? (now - last) / 1000 : 0.016;
     last = now;
     const dt = Math.min(dtRaw, 0.1);
 
+    if (!compiled) return;
     // nothing to draw while a solid section covers the stage
     const y0 = window.scrollY;
     if (sec.solid.some((b) => b.y <= y0 && b.y + b.h >= y0 + window.innerHeight)) return;
@@ -491,10 +504,19 @@ export function createStage(canvas, { reduced = false, look, onReady } = {}) {
       key0 = k;
     } else {
       time += dt;
-      // drop resolution once or twice on machines that can't keep up
-      seen++;
-      if (seen > 30) slow = slow * 0.95 + dtRaw * 0.05;
-      if (seen > 110 && slow > 0.027 && dpr > 1) { dpr = Math.max(1, dpr * 0.75); seen = 0; slow = 0; resize(); }
+      if (shown && !settled && dtRaw < 0.25 && ++seen > 20) sum += dtRaw;
+      if (seen >= 65) {
+        const avg = sum / (seen - 20), to = step;
+        if (low) { if (avg > low * 1.1) step = STEPS.length - 1; settled = true; }
+        else if (avg > 0.0195) {
+          if (STEPS[step + 1] < STEPS[step]) step++;
+          // stuck at 30 even at the lightest: probably a phone's battery saver, not the drawing. Try sharp again, once
+          else if (step && avg > 0.03 && avg < 0.036) { low = avg; step = 0; }
+          else settled = true;
+        }
+        if (step !== to) resize();
+        seen = sum = 0;
+      }
     }
     frame(now, dt);
     if (!shown && cityOn) { shown = true; born = performance.now(); onReady?.(); } // now it can take over from the plain picture
@@ -524,6 +546,8 @@ export function createStage(canvas, { reduced = false, look, onReady } = {}) {
   }
   ScrollTrigger.addEventListener("refresh", measure);
   gsap.ticker.add(loop);
+  // prepare the shaders in the background, so the first frames don't stall the page
+  renderer.compileAsync(scene, camera).catch(() => {}).finally(() => { compiled = true; });
 
   return () => {
     gsap.ticker.remove(loop);
