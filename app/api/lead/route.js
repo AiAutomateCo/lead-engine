@@ -1,7 +1,10 @@
 // Receives the pilot form: checks the answers, saves the lead to Airtable (Deals),
 // and always writes it to the Vercel logs too, so a lead is never lost if Airtable fails.
+// Then, inside calling hours, the AI callback assistant phones them (see lib/vapi.js).
 
+import { after } from "next/server";
 import { airtableConfigured, createLeadFromForm } from "@/lib/airtable";
+import { vapiConfigured, insideCallingHours, startCallback } from "@/lib/vapi";
 
 export async function POST(request) {
   let body;
@@ -43,6 +46,22 @@ export async function POST(request) {
     }
   } else {
     console.error("AIRTABLE_NOT_CONFIGURED: this deployment can't see AIRTABLE_TOKEN and/or AIRTABLE_BASE_ID");
+  }
+
+  // The AI callback runs after the reply is sent, so the form never waits on it.
+  if (!vapiConfigured()) {
+    console.log("CALLBACK_NOT_CONFIGURED");
+  } else if (!insideCallingHours()) {
+    console.log("CALLBACK_SKIPPED_OUTSIDE_CALLING_HOURS");
+  } else {
+    after(async () => {
+      try {
+        const id = await startCallback(lead);
+        console.log("CALLBACK_STARTED", id);
+      } catch (err) {
+        console.error("CALLBACK_ERROR", err.message);
+      }
+    });
   }
   return Response.json({ ok: true });
 }

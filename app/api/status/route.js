@@ -40,6 +40,7 @@ export async function GET(request) {
       AIRTABLE_TABLE: process.env.AIRTABLE_TABLE || "Deals (default)",
     },
     callList: { CALL_LIST_KEY: has("CALL_LIST_KEY") },
+    vapiCallback: { VAPI_API_KEY: has("VAPI_API_KEY"), VAPI_PHONE_NUMBER_ID: has("VAPI_PHONE_NUMBER_ID"), VAPI_CALLBACK_ASSISTANT_ID: has("VAPI_CALLBACK_ASSISTANT_ID") },
     twilio: { TWILIO_ACCOUNT_SID: has("TWILIO_ACCOUNT_SID"), TWILIO_AUTH_TOKEN: has("TWILIO_AUTH_TOKEN") },
   };
   if (new URL(request.url).searchParams.get("check") === "airtable") {
