@@ -1,0 +1,58 @@
+{
+ "updated": "2026-12-25",
+ "pieces": [
+  {"id": "hands", "kind": "reel", "name": "Hands full", "line": "Both hands in a furnace. Guess what's ringing.", "made": "2026-12-25", "secs": 15, "use": "Paid ad", "status": "yes", "file": "campaigns/2027-01-hands-full/reel.mp4", "poster_at": 0.6},
+  {"id": "basements", "kind": "reel", "name": "Two basements", "line": "You can't be in two basements at once.", "made": "2026-12-25", "secs": 32, "use": "Paid ad", "status": "yes", "file": "campaigns/2026-12-two-basements/reel.mp4", "poster_at": 0.6},
+  {"id": "hands-post", "kind": "reel", "name": "Hands full, no phone number", "line": "The same scene, cut shorter for a free post.", "made": "2026-12-25", "secs": 10, "use": "Free post", "status": "yes", "file": "campaigns/2027-01-hands-full/reel-post.mp4", "poster_at": 3, "posts": "2027-01-13"},
+  {"id": "dare", "kind": "post", "name": "The dare", "line": "Call our AI and act like your worst customer.", "made": "2026-12-25", "status": "yes", "file": "campaigns/2027-01-hands-full/posts/dare.png", "posts": "2027-01-09"},
+  {"id": "five", "kind": "post", "name": "Five ways to answer", "line": "Both hands in a furnace and the phone's ringing.", "made": "2026-12-25", "status": "yes", "file": "campaigns/2027-01-hands-full/posts/five-ways.png", "posts": "2027-01-27"},
+  {"id": "facebook", "kind": "profile", "name": "Your Facebook page", "line": "Up since December 25.", "made": "2026-12-25", "status": "live", "file": "app/shots/facebook.jpg", "link": "https://www.facebook.com/people/AutomateCo/61597883588371/"},
+  {"id": "ad-a", "kind": "ad", "name": "Hands full, line A", "line": "Both hands in a furnace. Guess what's ringing.", "made": "2026-12-25", "status": "hold", "file": "campaigns/2027-01-hands-full/ad-a.png"},
+  {"id": "ad-c", "kind": "ad", "name": "Hands full, line C", "line": "Let it ring. Finish the furnace.", "made": "2026-12-25", "status": "hold", "file": "campaigns/2027-01-hands-full/ad-c.png"},
+  {"id": "ad-b1", "kind": "ad", "name": "Two basements", "line": "You can't be in two basements at once.", "made": "2026-12-25", "status": "hold", "file": "campaigns/2026-12-two-basements/ad.png"},
+  {"id": "ad-b2", "kind": "ad", "name": "Two basements, the nose", "line": "Ever answered the phone with your nose?", "made": "2026-12-25", "status": "hold", "file": "campaigns/2026-12-two-basements/ad-c.png"},
+  {"id": "mail-hands", "kind": "email", "name": "Both hands in a furnace. Phone's ringing.", "line": "For people who agreed to get email from us.", "made": "2026-12-25", "status": "stuck", "file": "campaigns/2027-01-hands-full/email/email-phone.png"},
+  {"id": "mail-setup", "kind": "email", "name": "Your two free weeks: pick a time to set up", "line": "For one shop at a time, after they sign up. You send it from your own Gmail.", "made": "2026-12-25", "status": "stuck", "file": "campaigns/2026-12-two-basements/emails/setup-call.png"},
+  {"id": "web-home", "kind": "page", "name": "Home page", "line": "automateco.org", "made": "2026-12-24", "status": "live", "file": "app/shots/home.jpg", "link": "https://www.automateco.org"},
+  {"id": "web-hvac", "kind": "page", "name": "HVAC page", "line": "Where the ads will send people.", "made": "2026-12-24", "status": "live", "file": "app/shots/hvac.jpg", "link": "https://www.automateco.org/hvac"},
+  {"id": "web-draft", "kind": "page", "name": "New HVAC page", "line": "To replace the one that's live now.", "made": "2026-12-25", "status": "yes", "file": "app/shots/hvac-draft.jpg"}
+ ],
+ "ads": {
+  "versions": ["hands", "basements"],
+  "start": "2027-01-11", "end": "2027-01-24",
+  "dates": [["2027-01-08", "Last day to decide"], ["2027-01-11", "Ads start"], ["2027-01-24", "Ads end"], ["2027-01-26", "We read who won"]],
+  "goal": 2316,
+  "who": "People who work in heating, cooling and plumbing in Cook, DuPage, Kane, Lake, McHenry and Will counties.",
+  "where": "Reels and Stories, on Instagram and Facebook.",
+  "ready": [
+   ["Both videos made", "", true],
+   ["Facebook page up and connected", "", true],
+   ["Meta ad account active", "", true],
+   ["Say yes to the two videos", "You", false],
+   ["Say yes to the money", "You", false],
+   ["Call (708) 286-5133 as if your heat's out. It should say early that it's a demo", "You", false],
+   ["Check the song's license page", "You", false],
+   ["Add a card to the ad account", "You", false],
+   ["Turn on ads through Claude. If it's not on by January 8, we set them up by hand", "Meta", false]
+  ]
+ },
+ "tests": {
+  "ladder": [["Proven", 0, "Our own ads or posts showed it"], ["Preferred", 3, "Picked in a side-by-side comparison"], ["Seen", 7, "Seems to work for others"]],
+  "cards": [
+   {"name": "Which video gets more clicks?", "when": "January 11 to 24", "status": "yes", "pieces": ["hands", "basements"]},
+   {"name": "Basements or the nose?", "when": "Replaced by the video test", "status": "hold", "pieces": ["ad-b1", "ad-b2"]},
+   {"name": "Guess what's ringing, or let it ring?", "when": "Waiting on the video test", "status": "hold", "pieces": ["ad-a", "ad-c"]}
+  ]
+ },
+ "answers": [
+  ["Is it a robot? Will my customers know?", "Yes, it's AI. It answers in your company's name, and if someone asks, it says so."],
+  ["Do I have to change my number?", "No, you keep it."],
+  ["Is the call recorded?", "No, calls aren't recorded. The shop owner gets a written summary of each one."]
+ ],
+ "waiting": [
+  ["Watch the two videos with the sound on, and say yes or what to change", "reel"],
+  ["Say yes or no to the ad money, by January 8", "ads"],
+  ["Look at the new HVAC page. It has to go live before January 11, or wait until the ads are done", "page"],
+  ["Give a mailing address, so marketing emails can go out", "email"]
+ ]
+}

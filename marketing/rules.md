@@ -8,6 +8,7 @@ stop and tell the director.
 - Every claim must be in `brand.md`, on the live site, or have a source you link in your notes.
 - No made-up testimonials, reviews, customers, results, statistics or deadlines. No "limited spots" unless it's true.
 - Example calls and businesses are examples: label them ("Example call").
+- AI-made voices and realistic AI pictures: switch on Meta's AI label, in ads and in unpaid posts.
 - Money estimates come from the site's calculator and are always "if" statements, never promises.
 
 ## Approval
@@ -45,6 +46,9 @@ stop and tell the director.
 - The landing page must match the ad: same offer, same price, same words.
 - Only use pictures, music, voices and fonts we have the right to use in ads. Songs from Instagram's normal library usually
   aren't cleared for business ads.
+- Never show our demo number without "it's a demo, nobody's coming" beside it, in any piece or message.
+- Never draw a button that does nothing: no answer, decline or end-call buttons on a drawn phone. Meta
+  [doesn't allow it in ads](https://transparency.meta.com/policies/ad-standards/deceptive-content/non-existent-functionality/), and the owner doesn't want it anywhere.
 - No fake screenshots of real apps, no other company's logo, no fake people presented as customers.
 
 ## Reviews and testimonials

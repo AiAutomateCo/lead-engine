@@ -62,7 +62,11 @@ def judge(rows, limit, start, end, today, most=None):
         luck = bad_luck(leads, spent, most)
         if luck < UNLUCKY:
             out.append((2, f"Losing money: {leads} lead{'s' * (leads != 1)} for ${spent:,.2f}, and we'd pay ${most:,.2f} at most for one. Bad luck alone would rarely do this."))
-        elif leads and spent / leads > most:
+        else:   # the total can look fine while one ad wastes money, so check each ad too
+            for r in rows if len(rows) > 1 else []:
+                if bad_luck(r["leads"], r["spend"], most) < UNLUCKY:
+                    out.append((2, f"{r['ad']} is losing money: {r['leads']} lead{'s' * (r['leads'] != 1)} for ${r['spend']:,.2f}. Pause this one, not the others. In a fair test, pause all or none."))
+        if luck >= UNLUCKY and leads and spent / leads > most:
             out.append((1, f"Each lead costs ${spent / leads:,.2f}, over the ${most:,.2f} we'd pay. Too few so far to be sure."))
     else:
         out.append((1, "Nobody has said the most we'd pay for a lead, so I can't tell whether it's losing money."))

@@ -1,5 +1,7 @@
 # First test: which first line gets HVAC people to click
 
+**Replaced on December 25, 2026** by the [video test](2027-01-videos.md): the owner wants to run videos, not pictures. The pictures stay as a backup.
+
 Planned December 24, 2026. Nothing is running. The lines and how they compared: [`2027-01-first-line-versions.md`](2027-01-first-line-versions.md).
 
 **What it can tell us:** whether one line gets about twice the clicks of the other, among people in heating and plumbing. **What it can't:** which line
@@ -30,7 +32,7 @@ businesses of any size (Census 2023: [with staff](https://www.census.gov/program
 - Done: C's picture, `campaigns/2026-12-two-basements/ad-c.png`. It's `ad.html` with only the big line changed
 - Someone calls (708) 286-5133 as if their heat were really out, and hears early that it's a demo and nobody is coming. If they don't, fix that first: the
   test runs in Chicago's coldest weeks, and a real family could call
-- A tag on each link (`?utm_content=b`) that the form saves with a sign-up. It doesn't yet
+- A tag on each link (`?utm_content=b`) that the form saves with a sign-up. Live since December 24, 2026. Before the start, check that a real tagged sign-up shows "ad: b" in Airtable
 - In Ads Manager: the audience set as a hard limit, not a suggestion. If Meta won't allow that, don't start
 - Also there: Meta's text and picture changes off, feeds only (a square crop cuts the number off), no other ad to the same people, and an estimated audience of
   10,000 or more (our rule of thumb). If it's smaller, don't start
@@ -41,7 +43,7 @@ businesses of any size (Census 2023: [with staff](https://www.census.gov/program
 >
 > Then it texts you the details. It only picks up when you can't, and you keep your number.
 >
-> Hear it before you decide: call (708) 286-5133 and pretend your heat's out.
+> Hear it before you decide: call (708) 286-5133 and pretend your heat's out. It's a demo, so nobody's coming.
 >
 > Two weeks free. No contract, no card.
 
