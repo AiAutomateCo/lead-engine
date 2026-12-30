@@ -31,6 +31,8 @@ Nothing yet. We haven't run an ad or a post.
   ([Aubrium](https://aubrium.com/blog/best-hooks-for-hvac-reels), read December 30, 2026)
 - **Give people one silly character to follow.** The most-viewed TikTok of 2026 in one index is an AI cat cartoon, at 532.5 million; an AI fruit soap opera passed 300
   million. Most copies stay small, and AI pictures do worse on Instagram than on TikTok. ([reel hooks, December 30, 2026](research/2026-12-30-reel-hooks.md))
+- **An impossible question, answered with pictures, and the product only near the end.** The reel the owner picked as a guide has 125,772 likes and doesn't show what it sells
+  until second 23 of 38. One reel, not a study. ([the reel](https://www.instagram.com/reel/DhPzThOtcWI/), December 30, 2026)
 - **Open with an opinion, a warning or a question about something the viewer does.** These went furthest in two studies; "here's a story" did worst in one.
   Creators and bigger accounts, not shops. ([reel hooks, December 30, 2026](research/2026-12-30-reel-hooks.md))
 - **Polished or phone-shot doesn't matter much.** Both reached about 19 times. Same source.

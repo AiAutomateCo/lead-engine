@@ -1,6 +1,11 @@
 {
  "updated": "2026-12-30",
  "pieces": [
+  {"id": "w1", "kind": "reel", "name": "Clones", "line": "If you cloned yourself every day, and so did every clone...", "made": "2026-12-30", "secs": 16, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-what-if-reels/01-clones.mp4", "poster_at": 4.4},
+  {"id": "w2", "kind": "reel", "name": "Wrench through the Earth", "line": "If you dropped a wrench down a hole through the whole Earth...", "made": "2026-12-30", "secs": 16, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-what-if-reels/02-wrench.mp4", "poster_at": 4.2},
+  {"id": "w3", "kind": "reel", "name": "Phone at the moon", "line": "If you threw your phone at the moon...", "made": "2026-12-30", "secs": 17, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-what-if-reels/03-moon.mp4", "poster_at": 16.4},
+  {"id": "w4", "kind": "reel", "name": "Black hole", "line": "If you stood close enough to a black hole...", "made": "2026-12-30", "secs": 18, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-what-if-reels/04-black-hole.mp4", "poster_at": 0.6},
+  {"id": "w5", "kind": "reel", "name": "Loudest volcano", "line": "If your phone rang as loud as the loudest volcano on record...", "made": "2026-12-30", "secs": 15, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-what-if-reels/05-loudest.mp4", "poster_at": 0.8},
   {"id": "r01", "kind": "reel", "name": "The new guy", "line": "We hired a new guy to answer the phones.", "made": "2026-12-30", "secs": 14, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-ten-reels/01-new-guy.mp4", "poster_at": 1},
   {"id": "r02", "kind": "reel", "name": "The night shift", "line": "Our shop camera caught the new guy at 2 AM.", "made": "2026-12-30", "secs": 15, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-ten-reels/02-night-shift.mp4", "poster_at": 7.6},
   {"id": "r03", "kind": "reel", "name": "The noise", "line": "“It just started making a noise.”", "made": "2026-12-30", "secs": 18, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-ten-reels/03-noise.mp4", "poster_at": 1},
@@ -60,7 +65,7 @@
   ["Is the call recorded?", "No, calls aren't recorded. The shop owner gets a written summary of each one."]
  ],
  "waiting": [
-  ["Watch the ten new reels, and say which ones to post. Nothing goes up until you do", "reel"],
+  ["Watch the five new \"what if\" reels, and say which ones to post. Nothing goes up until you do", "reel"],
   ["Link Instagram to the Facebook page, before the ads start", "ads"],
   ["Say yes or no to the ad money, by January 8", "ads"],
   ["Look at the new HVAC page. It has to go live before January 11, or wait until the ads are done", "page"],

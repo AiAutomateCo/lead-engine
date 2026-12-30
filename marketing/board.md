@@ -7,6 +7,9 @@ The director keeps this current. Newest first. No personal data, spend or result
 - **Hands full**, the practice run of the whole team: two ads, a video, an email, a page section, three posts, a call script and a test plan, all made and
   checked. Nothing is sent or live, and none of it has the owner's yes. The test would run February 15 to 28. Files: `campaigns/2027-01-hands-full/`
 
+- **Five "what if" reels**, made December 30 from a reel the owner sent as the guide: impossible questions, a glowing cartoon world, the product as the punchline. 15 to 18
+  seconds each. Not posted; each needs its own yes. Files: `campaigns/2027-01-what-if-reels/`
+
 - **Ten reels** for Instagram: five funny, five professional, made December 30. The owner said not to post them yet. Each needs its own yes.
   Eight end on one line and our name; two ask people to call the demo. Files: `campaigns/2027-01-ten-reels/`
 

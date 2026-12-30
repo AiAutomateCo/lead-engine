@@ -106,7 +106,8 @@ def r10(r):
     r.mark("one", .5); r.T["hush"] = [[r.t, r.t + 1.2]]; r.say(.1); r.mark("ai", .5)
     for k in range(3): r.mark(f"d{k}", .1 if not k else .55); r.put(S.message(), r.t, .55)
     r.put(S.wind(20), 0, .5); r.t += 1.9; return r.finish(r.end(), r.T["ai"], radio=.45)
-for name in LINES:
-    if len(sys.argv) < 2 or name in sys.argv[1:]:
-        try: globals()["r" + name[:2]](Reel(name))
-        except IndexError: print(name, "waiting for voices")
+if __name__ == "__main__":
+    for name in LINES:
+        if len(sys.argv) < 2 or name in sys.argv[1:]:
+            try: globals()["r" + name[:2]](Reel(name))
+            except IndexError: print(name, "waiting for voices")
