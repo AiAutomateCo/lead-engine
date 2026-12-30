@@ -1,8 +1,9 @@
-# Marketing team
+# Marketing OS panel
 
-A Claude Code mod for AutomateCo's marketing project. It opens a map of the marketing team beside the chat when a session starts
-in the project: the director, the research and numbers teams, the makers, you and your customers. Pick a job to follow the work from one person to the
-next, or pick a person to see who they work with. `/team` opens it as large as the app allows.
+A Claude Code mod for AutomateCo's marketing project. When a session starts in the project it opens Marketing OS beside the chat: every reel, ad, post,
+email and page with its status, what's waiting on the owner, and a link to the same button on the full page, where the videos play.
+A panel can't show photos or video in a cloud session or on a phone, so each piece is drawn as a card with its own headline.
 
-It opens by itself only where `marketing/board.md` exists. It reads the team from `marketing/team.json`, and sends nothing anywhere.
-Change that file to change the map. `hooks/team.ts` holds a copy for when the file is missing.
+- `/os` opens it again. `/team`, or **See the team** in the panel, opens the team map. The map never opens by itself.
+- It opens only where `marketing/board.md` exists, and sends nothing anywhere.
+- The work comes from `marketing/work.json`, the team from `marketing/team.json`. `hooks/team.ts` holds a copy of the team for when that file is missing.
