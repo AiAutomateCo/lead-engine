@@ -31,6 +31,7 @@ The director keeps this current. Newest first. No personal data, spend or result
   a private repository only deploys commits written by the Vercel account's owner, so Claude's website commits wouldn't go live
 - Meta Pixel ID, so the site can report sign-ups to Meta (without it, ads can't be judged or improved)
 - Resend has no sending domain yet: add automateco.org in Resend and put the records it shows into the domain's DNS settings
+- **Instagram is connected through Composio** (December 30, 2026): @aiautomateco, a business account with no posts yet. Claude can read it, and post to it after the owner's yes to each post. That login is separate from ads: Instagram still has to be linked to the Facebook page in the Instagram app
 - **Meta is connected, but can't run ads from here yet** (checked December 25, 2026). It shows up in Claude as "Facebook MCP". Meta hasn't switched this on for our ad account:
   it says the rollout is gradual. Until it does, ads are set up by hand in Ads Manager. Look again before January 8
 - Before any ad: a card on the ad account. The Facebook page is up, connected and finished (`facebook-page/page.md`)
