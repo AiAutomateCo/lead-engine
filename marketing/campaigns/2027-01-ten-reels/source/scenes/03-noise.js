@@ -10,3 +10,4 @@ start((t) => {
   const n = Math.floor(t * 30), j = (m) => Math.sin(n * 12.9898 * m + m * 7) * (.5 + .5 * Math.sin(t * 2.3)), calm = t > T.a2 && t < T.book ? 0 : 1; door.rotation.z = .02 * j(1) * calm; door.position.x = .004 * j(1.7) * calm; f.rotation.z = .004 * j(2.3) * calm; pipe.rotation.z = .008 * j(3.1) * calm; flame.intensity = .1 + .05 * wob(t * 6, 2);
   const cust = talking(t, "caller"), ai = talking(t, "girl"); t < T.ding ? p.show("call", t, { k: Math.max(cust, ai), blue: cust > 0 || (t > T.a2 - .6 && t < T.a2) }) : p.show("text", t, { at: T.ding, body: ["Furnace is noisy,", "Tuesday 9 AM."] }); shoot(t, S);
 }, { example: true });
+$("#shade").style.background = "linear-gradient(rgba(0,0,0,.8), rgba(0,0,0,.68) 27%, transparent 44%), radial-gradient(ellipse 75% 62% at 50% 52%, transparent 55%, rgba(0,0,0,.5))";   // these two sets are pale behind the words

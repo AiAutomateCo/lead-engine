@@ -6,3 +6,4 @@ start((t) => {
   const k = buzzing(t), calm = ease(t, T.pick, T.pick + .5); L.key.intensity = L.key.base * mix(.42 - .1 * k, 1.1, calm); L.rim.intensity = L.rim.base * mix(1.5, .8, calm); p.rattle(t, k, 1.3);
   t < T.pick ? p.show("ring", t, { k }) : t < T.ding ? p.show("call", t, { from: T.pick, name: "Your shop", k: .3 + .6 * Math.abs(Math.sin(t * 5)) }) : p.show("text", t, { at: T.ding, body: ["Furnace tune-up,", "Thursday 9 AM."] }); shoot(t, S);
 }, { example: true });
+$("#shade").style.background = "linear-gradient(rgba(0,0,0,.8), rgba(0,0,0,.68) 27%, transparent 44%), radial-gradient(ellipse 75% 62% at 50% 52%, transparent 55%, rgba(0,0,0,.5))";   // these two sets are pale behind the words

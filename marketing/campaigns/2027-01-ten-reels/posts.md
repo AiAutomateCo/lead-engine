@@ -4,7 +4,7 @@ Not posted. Each one needs the owner's yes. Turn on Instagram's AI label for eve
 Post them one at a time, a day or two apart, mixing funny and professional. Suggested order: 1, 6, 2, 9, 5, 8, 3, 7, 4, 10. The duck's story starts with 1, so that goes first.
 
 1. **New guy.** Great attitude. Zero calls answered.
-2. **Night shift.** He says the phone fell.
+2. **Night shift.** From before we let him go. He says the phone fell.
 3. **Noise.** How long has it really been making that noise? Example call.
 4. **Friday.** Every shop has that one Friday call. Example call.
 5. **Quiet day.** Who says it at your shop?

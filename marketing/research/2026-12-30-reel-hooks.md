@@ -10,7 +10,7 @@ does. Don't open with "here's a story". Most viral shop reels don't ask for anyt
 | Finding | What we did |
 | --- | --- |
 | In 700+ HVAC reels that went viral, the middle skit reached 89 times its creator's followers, the furthest of the common formats ([Aubrium](https://aubrium.com/blog/how-to-go-viral-in-hvac)) | All five funny ones are small scenes with a joke |
-| "That's so true" hooks went 29 times, warnings 22 to 25, bold claims 12 ([Aubrium](https://aubrium.com/blog/best-hooks-for-hvac-reels)) | Funny ones are "that's so true". Professional ones are warnings, a question and a comparison |
+| "That's so true" hooks went 29 times, warnings 25, bold claims 12 ([Aubrium](https://aubrium.com/blog/best-hooks-for-hvac-reels)) | Funny ones are "that's so true". Professional ones are warnings, a question and a comparison |
 | A hook as words on screen went 26 times, spoken only 14, both 11. Up to 20 words, length hardly mattered. Same source | Every hook is words on screen from frame one, and the voice says something else |
 | In 240 videos that did far better than usual, opinion and warning hooks went furthest, then questions ([Viterno](https://viternogroup.com/blog/best-hooks-for-reels)) | "Stop answering your phone in the middle of a job." "What happens after your voicemail beeps?" |
 | In 3,997 videos, hot takes got the most views and "story" openers the fewest ([Content Labs](https://thecontentlabs.app/blog/what-goes-viral-in-2026-data-study)) | Only one of ten is told as a story |
@@ -22,8 +22,8 @@ does. Don't open with "here's a story". Most viral shop reels don't ask for anyt
 | What took off | Views | What we did |
 | --- | --- | --- |
 | An AI orange-cat cartoon, the most-viewed TikTok posted in 2026 in Revid's index ([Revid](https://www.revid.ai/case-studies/tiktok-2026-year-in-review)) | 532.5 million | One silly character people can follow: a rubber duck, "the new guy", in reels 1, 2, 4 and 5 |
-| Fruit Love Island, an AI soap opera with fruit ([Wikipedia](https://en.wikipedia.org/wiki/Fruit_Love_Island)) | 300 million+ in nine days | His story carries on from reel to reel |
-| Bunnies on a trampoline, made to look like a night security camera ([Shooglebox](https://www.blog.shooglebox.com/post/bunnies-on-a-trampoline)) | 200 million+ by one count | Reel 2 is a shop camera at 2 AM |
+| Fruit Love Island, an AI soap opera with fruit ([Wikipedia](https://en.wikipedia.org/wiki/Fruit_Love_Island)) | 300 million+ in total | His story carries on from reel to reel |
+| Bunnies on a trampoline, made to look like a doorbell camera at night ([Shooglebox](https://www.blog.shooglebox.com/post/bunnies-on-a-trampoline)) | 200 million+ by one count | Reel 2 is a shop camera at 2 AM |
 | Comedy with no person on camera, only hands, objects or animals ([Revid](https://www.revid.ai/blog/short-form-video-trends)) | Middle one 327,000, against 136,000 with someone on camera | All five funny ones |
 | Videos with almost no talking. Same source | Middle one 123,000, against 68,000 for talking all the way through | Reel 2 has one spoken line |
 
@@ -35,7 +35,7 @@ And the HVAC reels closest to ours ([Aubrium](https://aubrium.com/blog/best-hook
 
 ## Limits
 
-- Revid's numbers are from TikTok. It also says AI pictures do worse on Instagram, X and Threads, where they turn up most among the least-watched posts.
+- Revid's numbers are from TikTok, and its middle figures count only videos with 1,000+ likes. It also says AI pictures do worse on Instagram, X and Threads, where they turn up most among the least-watched posts.
   So the joke has to carry it, not the AI.
 - Those are the biggest hits. Most copies stay small: the middle AI fruit drama got about 2,500 views.
 
