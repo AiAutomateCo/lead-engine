@@ -24,7 +24,7 @@ The director keeps this current. Newest first. No personal data, spend or result
 - The most you'd pay for one lead. Not decided yet; look again once the first test has run. Without it, the budget watcher can't tell whether an ad is losing money
 - A Google Business Profile link, if there is one, so customers have somewhere to leave a review
 - The demo line works (the owner, December 24). Still to confirm: does it say early in the call that it's a demo? Every ad, post and call script waits on this
-- First test: a yes or no to the two videos and the spend, by January 8. Then set it up in Ads Manager, or connect Meta's ads first
+- First test: a yes or no to the spend, by January 8. The videos have their yes. Then set it up, paused, and show the owner before it goes on
 - The call list (`lib/callList.js`) is in this public repository, and our own rules say it shouldn't be
 - Two basements: a yes or changes on the ad, reel and email. Before any go out: play the reel with sound, and give the name and mailing address for the email
 - Make this GitHub repository private, so plans, budgets and results can be kept here. Check the Vercel plan first: on the free plan,
@@ -32,8 +32,10 @@ The director keeps this current. Newest first. No personal data, spend or result
 - Meta Pixel ID, so the site can report sign-ups to Meta (without it, ads can't be judged or improved)
 - Resend has no sending domain yet: add automateco.org in Resend and put the records it shows into the domain's DNS settings
 - **Instagram is connected through Composio** (December 30, 2026): @aiautomateco, a business account with no posts yet. Claude can read it, and post to it after the owner's yes to each post. That login is separate from ads: Instagram still has to be linked to the Facebook page in the Instagram app
-- **Meta is connected, but can't run ads from here yet** (checked December 25, 2026). It shows up in Claude as "Facebook MCP". Meta hasn't switched this on for our ad account:
-  it says the rollout is gradual. Until it does, ads are set up by hand in Ads Manager. Look again before January 8
+- **Facebook and Meta Ads are connected through Composio** (December 30, 2026). Claude can read the page and the ad account, and the login allows making ads. No ad has been made this way yet, so that part is untested.
+  Nothing has run and nothing is spent. The ad account's clock is Los Angeles time, two hours behind Chicago: set start and end times with that in mind. Meta's own connector still can't use the account
+- The owner said yes to the two videos as ads (December 25, 2026). No yes to the money yet
+- Instagram doesn't show as linked to the Facebook page (checked December 30, 2026)
 - Before any ad: a card on the ad account. The Facebook page is up, connected and finished (`facebook-page/page.md`)
 - Every Meta action that creates, changes, turns on or deletes something asks first: `.claude/settings.json` lists them by name. If the connection is ever renamed, update that list
 - A mailing address for marketing emails
