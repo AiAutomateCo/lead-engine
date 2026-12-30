@@ -1,10 +1,12 @@
 // Receives the pilot form: checks the answers, saves the lead to Airtable (Deals),
 // and always writes it to the Vercel logs too, so a lead is never lost if Airtable fails.
-// Then, inside calling hours, the AI callback assistant phones them (see lib/vapi.js).
+// Then, inside calling hours: the owner's cell rings first (lib/ownerAlert.js). If the owner can't take it,
+// or that isn't set up, the AI callback assistant phones the lead (lib/vapi.js).
 
 import { after } from "next/server";
 import { airtableConfigured, createLeadFromForm } from "@/lib/airtable";
 import { vapiConfigured, insideCallingHours, startCallback } from "@/lib/vapi";
+import { ownerAlertConfigured, startOwnerAlert } from "@/lib/ownerAlert";
 
 export async function POST(request) {
   let body;
@@ -48,20 +50,33 @@ export async function POST(request) {
     console.error("AIRTABLE_NOT_CONFIGURED: this deployment can't see AIRTABLE_TOKEN and/or AIRTABLE_BASE_ID");
   }
 
-  // The AI callback runs after the reply is sent, so the form never waits on it.
-  if (!vapiConfigured()) {
-    console.log("CALLBACK_NOT_CONFIGURED");
-  } else if (!insideCallingHours()) {
+  // The calls start after the reply is sent, so the form never waits on them.
+  if (!insideCallingHours()) {
     console.log("CALLBACK_SKIPPED_OUTSIDE_CALLING_HOURS");
-  } else {
+  } else if (ownerAlertConfigured()) {
+    const proto = request.headers.get("x-forwarded-proto") || "https";
+    const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
     after(async () => {
       try {
-        const id = await startCallback(lead);
-        console.log("CALLBACK_STARTED", id);
+        console.log("OWNER_ALERT_STARTED", await startOwnerAlert(lead, `${proto}://${host}`));
       } catch (err) {
-        console.error("CALLBACK_ERROR", err.message);
+        console.error("OWNER_ALERT_ERROR", err.message);
+        await aiCallback(lead); // couldn't ring the owner: the AI takes it
       }
     });
+  } else if (vapiConfigured()) {
+    after(() => aiCallback(lead));
+  } else {
+    console.log("CALLBACK_NOT_CONFIGURED");
   }
   return Response.json({ ok: true });
+}
+
+async function aiCallback(lead) {
+  if (!vapiConfigured()) return console.log("CALLBACK_NOT_CONFIGURED");
+  try {
+    console.log("CALLBACK_STARTED", await startCallback(lead));
+  } catch (err) {
+    console.error("CALLBACK_ERROR", err.message);
+  }
 }

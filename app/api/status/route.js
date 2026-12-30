@@ -41,7 +41,7 @@ export async function GET(request) {
     },
     callList: { CALL_LIST_KEY: has("CALL_LIST_KEY") },
     vapiCallback: { VAPI_API_KEY: has("VAPI_API_KEY"), VAPI_PHONE_NUMBER_ID: has("VAPI_PHONE_NUMBER_ID"), VAPI_CALLBACK_ASSISTANT_ID: has("VAPI_CALLBACK_ASSISTANT_ID") },
-    twilio: { TWILIO_ACCOUNT_SID: has("TWILIO_ACCOUNT_SID"), TWILIO_AUTH_TOKEN: has("TWILIO_AUTH_TOKEN") },
+    twilio: { TWILIO_ACCOUNT_SID: has("TWILIO_ACCOUNT_SID"), TWILIO_AUTH_TOKEN: has("TWILIO_AUTH_TOKEN"), TWILIO_FROM_NUMBER: has("TWILIO_FROM_NUMBER"), OWNER_PHONE: has("OWNER_PHONE") },
   };
   if (new URL(request.url).searchParams.get("check") === "airtable") {
     result.airtableCheck = await checkAirtable();
