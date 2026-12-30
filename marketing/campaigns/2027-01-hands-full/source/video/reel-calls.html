@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<!-- Hands full, the video. 1080x1920, 30 frames a second. One picture, cut into parts (prep.py), then lit, shaken and filmed here.
+     reel.js moves the camera, the phone and the light. The times come from timeline.js, which mix.py writes from the voice. -->
+<meta charset="utf-8">
+<title>Hands full: video, another opening</title>
+<link rel="stylesheet" href="/marketing/studio/brand.css">
+<style>
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cap { top: 14.3%; white-space: nowrap; visibility: hidden; } .cap div { display: block; } #a div:nth-child(n + 3) { color: var(--customer); }
+  .eg { visibility: hidden; }
+  .from { margin: 20px 0 0; font: 640 36px/1.2 Body, sans-serif; letter-spacing: 0; color: #fff; }
+</style>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<canvas id="dust" width="1080" height="1920"></canvas>
+<div class="cap" id="a"></div><div class="cap" id="b"></div><div class="cap" id="c"></div>
+<div class="eg reel" id="eg">Example call</div>
+<div data-part="end"></div>
+<script src="/marketing/studio/parts.js"></script><script src="layers/geometry.js"></script><script src="timeline-calls.js"></script><script src="shots.js"></script><script src="reel.js"></script>
+</html>

@@ -1,5 +1,6 @@
 """Cuts the take we kept into lines, adds the sounds, and writes the soundtrack plus timeline.js for the picture.
-Run: python mix.py <take without .flac> <where the soundtrack goes>     (needs numpy, ffmpeg and the take's word times from words.py)"""
+Run: python mix.py <take without .flac> <where the soundtrack goes> [opening.json]     (needs numpy, ffmpeg and the take's word times from words.py)
+An opening file swaps the first two lines for another recording and leaves everything after them as it was: see opening-calls.json."""
 import json, pathlib, subprocess, sys, wave, numpy as np
 import sounds as S
 from sounds import SR, filt, fade, room, norm
@@ -7,6 +8,11 @@ STUDIO = pathlib.Path(__file__).resolve().parents[4] / "studio"; sys.path[:0] = 
 HERE = pathlib.Path(__file__).resolve().parent; TAKE = sys.argv[1]; OUT = sys.argv[2]; P = json.loads((HERE / "pace.json").read_text())
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", TAKE + ".flac", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout; X = np.frombuffer(raw, np.float32).astype(float); W = json.load(open(TAKE + ".json"))
 SAY = ["Both hands in a furnace.", "Guess what's ringing.", "Leave it.", "Our AI picks up.", "Job's booked.", "You never stood up.", "Don't believe me?", "Call it.", "Pretend your heat's out."]
+O = json.loads(pathlib.Path(sys.argv[3]).read_text()) if len(sys.argv) > 3 else None
+if O:                                                                       # the new opening, at the same loudness, then the kept take from "Leave it"
+    take = pathlib.Path(sys.argv[3]).parent / O["take"]; raw = subprocess.run(["ffmpeg", "-v", "error", "-i", take, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout; Y = np.frombuffer(raw, np.float32).astype(float)
+    at = (W[7][1] + W[8][0]) / 2; keep = X[int(at * SR):]; level = lambda z: np.percentile(np.abs(z), 97); Y = Y * level(X[:int(at * SR)]) / level(Y); gap = len(Y) / SR - at; X = np.concatenate([Y, keep])
+    W = [[a, b, w] for a, b, w in O["words"]] + [[a + gap, b + gap, w] for a, b, w in W[8:]]; SAY[:2] = O["say"]; P["first"] = O["first"]
 assert len(W) == sum(len(s.split()) for s in SAY), f"The take has {len(W)} words, the script {sum(len(s.split()) for s in SAY)}: {[w[2] for w in W]}"
 # where each line really starts and stops in the take, from the sound itself (word times can be a quarter second off)
 hop = int(.005 * SR); env = np.array([np.sqrt((X[i:i + 2 * hop] ** 2).mean()) for i in range(0, len(X) - 2 * hop, hop)]); loud = np.percentile(env, 95); quiet = env < loud * P["quiet"]
@@ -59,6 +65,6 @@ full = full[:end]; full[-int(.35 * SR):] *= np.linspace(1, 0, int(.35 * SR)); fu
 def save(name, x):
     with wave.open(f"{OUT}/{name}", "wb") as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((x * 32767).astype(np.int16).tobytes())
 save("mix.wav", full); post = full[:int(T["end"] * SR)].copy(); post[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR)); save("mix-post.wav", post)
-T["lines"] = lines; (HERE / "timeline.js").write_text("window.T = " + json.dumps({k: round(v, 3) if isinstance(v, float) else v for k, v in T.items()}) + ";\n")
+T["lines"] = lines; T |= {"rows": O["rows"], "size": O["size"], "from": O["from"]} if O else {}; (HERE / (f"timeline-{O['name']}.js" if O else "timeline.js")).write_text("window.T = " + json.dumps({k: round(v, 3) if isinstance(v, float) else v for k, v in T.items()}) + ";\n")
 for l in lines: print(f"{l['start']:6.2f}-{l['end']:6.2f}  {l['text']}")
 print({k: round(v, 2) for k, v in T.items() if isinstance(v, float)}, "buzz", T["buzz"])

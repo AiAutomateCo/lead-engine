@@ -1,7 +1,8 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-30",
  "pieces": [
   {"id": "hands", "kind": "reel", "name": "Hands full", "line": "Both hands in a furnace. Guess what's ringing.", "made": "2026-12-25", "secs": 15, "use": "Paid ad", "status": "done", "file": "campaigns/2027-01-hands-full/reel.mp4", "poster_at": 0.6},
+  {"id": "hands-calls", "kind": "reel", "name": "Hands full, new opening", "line": "Opens with the count from our own calls.", "made": "2026-12-30", "secs": 16, "use": "Paid ad", "status": "yes", "file": "private/hands-full-calls/reel-calls.mp4", "poster_at": 0.6},
   {"id": "basements", "kind": "reel", "name": "Two basements", "line": "You can't be in two basements at once.", "made": "2026-12-25", "secs": 32, "use": "Paid ad", "status": "done", "file": "campaigns/2026-12-two-basements/reel.mp4", "poster_at": 0.6},
   {"id": "hands-post", "kind": "reel", "name": "Hands full, no phone number", "line": "The same scene, cut shorter for a free post.", "made": "2026-12-25", "secs": 10, "use": "Free post", "status": "yes", "file": "campaigns/2027-01-hands-full/reel-post.mp4", "poster_at": 3, "posts": "2027-01-13"},
   {"id": "dare", "kind": "post", "name": "The dare", "line": "Call our AI and act like your worst customer.", "made": "2026-12-25", "status": "yes", "file": "campaigns/2027-01-hands-full/posts/dare.png", "posts": "2027-01-09"},

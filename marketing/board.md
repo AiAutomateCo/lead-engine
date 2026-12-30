@@ -4,6 +4,9 @@ The director keeps this current. Newest first. No personal data, spend or result
 
 ## Doing now
 
+- **Hands full, new opening** (December 30): a second version that opens with the count from our own calls. Checked, not live. If the owner says yes, it runs against the first
+  opening on January 11 and Two basements goes next. See the end of `tests/2027-01-videos.md`
+
 - **Hands full**, the practice run of the whole team: two ads, a video, an email, a page section, three posts, a call script and a test plan, all made and
   checked. Nothing is sent or live, and none of it has the owner's yes. The test would run February 15 to 28. Files: `campaigns/2027-01-hands-full/`
 

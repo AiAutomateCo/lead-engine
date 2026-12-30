@@ -18,3 +18,5 @@ The owner's page: every button opens on the real work, with the team map under i
 
 The numbers don't move by themselves. While ads run, `now.json` is updated at every daily money check.
 If `now.json` is missing (it isn't in git, so a new session won't have it), read it back from the page with `read_file` before you change anything.
+
+"Hands full, new opening" isn't in git while its call count is private. What it takes to rebuild it is on the page, in `keep/`.

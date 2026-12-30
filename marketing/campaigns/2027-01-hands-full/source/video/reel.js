@@ -122,7 +122,8 @@ const quad = GEO.quad, PC = [0, 1].map((i) => quad.reduce((s, p) => s + p[i], 0)
 // ---------- words that arrive with the voice
 function words(el, rows) { el.innerHTML = rows.map((r) => `<div>${r.map((w) => `<span>${window.PARTS.curly(w)}</span>`).join(" ")}</div>`).join(""); return [...el.querySelectorAll("span")]; }
 const said = (line) => T.lines[line].words.map((w) => w[0]);
-const A = words($("#a"), [["Both", "hands"], ["in", "a", "furnace."], ["Guess", "what's"], ["ringing."]]), B = words($("#b"), [["Leave", "it."], ["Our", "AI"], ["picks", "up."]]), C = words($("#c"), [["You", "never"], ["stood", "up."]]);
+const A = words($("#a"), T.rows ?? [["Both", "hands"], ["in", "a", "furnace."], ["Guess", "what's"], ["ringing."]]), B = words($("#b"), [["Leave", "it."], ["Our", "AI"], ["picks", "up."]]), C = words($("#c"), [["You", "never"], ["stood", "up."]]);
+if (T.rows) { $("#a").style.fontSize = `${T.size}px`; $("#a").insertAdjacentHTML("beforeend", `<p class="from">${T.from}</p>`); }
 const tB = [...said(2), ...said(3)], tC = said(5);
 const { arrive } = window.PARTS;
 const show = (el, o) => { el.style.visibility = o > .003 ? "visible" : "hidden"; el.style.opacity = o; };
@@ -157,11 +158,11 @@ function draw(t) {
   gl.uniform1f(U("frame"), Math.round(t * FPS)); gl.uniform1f(U("soft"), c.soft); gl.uniform1f(U("haze"), c.haze); gl.uniform1f(U("focus"), mix(1, .27, clamp(c.soft / 9))); gl.uniform1f(U("blur"), 24 * end); gl.uniform1f(U("vig"), .38);
   gl.drawArrays(gl.TRIANGLES, 0, 3); dust(t, c);
 
-  const offA = ease(t, T.lines[2].start - .22, T.lines[2].start - .02), offB = ease(t, T.text - .14, T.text + .04);
-  show($("#a"), 1 - offA); $("#a").style.transform = `translateY(${(-60 * offA).toFixed(1)}px)`; const bz = k * (t < T.pick ? 1 : 0); A[7].style.transform = `translate(${(bz * 3.4 * Math.sin(t * 171)).toFixed(1)}px,${(bz * 2.2 * Math.sin(t * 233)).toFixed(1)}px)`;
+  const hold = T.rows ? .16 : 0, offA = ease(t, T.lines[2].start - .22 + hold, T.lines[2].start - .02 + hold), offB = ease(t, T.text - .14, T.text + .04);
+  show($("#a"), 1 - offA); $("#a").style.transform = `translateY(${(-60 * offA).toFixed(1)}px)`; const bz = k * (t < T.pick ? 1 : 0); if (!T.rows) A[7].style.transform = `translate(${(bz * 3.4 * Math.sin(t * 171)).toFixed(1)}px,${(bz * 2.2 * Math.sin(t * 233)).toFixed(1)}px)`;
   show($("#b"), t > tB[0] - .1 ? 1 - offB : 0); arrive(B, tB, t); $("#b").style.transform = `translateY(${(-60 * offB).toFixed(1)}px)`;
   show($("#c"), t > tC[0] - .1 ? 1 - ease(t, T.end, T.end + .12) : 0); arrive(C, tC, t);
-  show($("#eg"), 1 - ease(t, T.end + .06, T.end + .2));                                  // on from the first frame, because the ringing is an example too. Stays until the text on the phone has gone dark
+  show($("#eg"), (T.rows ? ease(t, T.lines[2].start - .1, T.lines[2].start + .1) : 1) * (1 - ease(t, T.end + .06, T.end + .2)));  // T.rows: our real count is on screen first, so the label waits for the made-up call. Otherwise it's on from the first frame, because the ringing is an example too. Stays until the text on the phone has gone dark
   window.PARTS.end(t, T.end);
 }
 const files = { room: "room.jpg", glow: "glow.jpg", near: "near.jpg", mug: "mug.jpg", mug_glow: "mug_glow.jpg", mug_cut: "mug_cut.png", phone: "phone.jpg", phone_glow: "phone_glow.jpg", phone_cut: "phone_cut.png" }; for (let i = 0; i < GEO.poses; i++) { const n = `hands_${String(i).padStart(2, "0")}`; files[n] = `${n}.jpg`; }
