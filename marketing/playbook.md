@@ -38,3 +38,7 @@ Nothing yet. We haven't run an ad or a post.
   ([Social Media Today](https://www.socialmediatoday.com/news/Meta-Shares-Key-Video-Ad-Tips/638814/))
 - **Simple text and picture ads often beat expensive ones.** 550,000 Meta ads, late 2025; the source sells ad software.
   ([Motion](https://runneth.com/library/talk/we-analyzed-500k-in-meta-ads-to-find-hooks-formats-that-always-win/))
+- **Build an opening in layers.** Start with what they get, then make the claim bold, add the payoff, add a number, and last say how you know. Each layer makes the
+  question in the viewer's head stronger. For us: the number and the "how you know" must be true and ours, or leave them out. The view counts he shows beside each version
+  are an illustration, not a test, and he makes videos to win followers, not calls. Ours haven't been tried. (A [reel](https://www.instagram.com/reel/DgB81DrOExl/) the owner
+  sent, posted November 21, 2026, 120,000 likes. Read December 30, 2026)
