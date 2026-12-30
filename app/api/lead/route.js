@@ -5,7 +5,7 @@
 
 import { after } from "next/server";
 import { airtableConfigured, createLeadFromForm } from "@/lib/airtable";
-import { vapiConfigured, insideCallingHours, startCallback } from "@/lib/vapi";
+import { vapiConfigured, insideCallingHours, startCallback, toUsNumber } from "@/lib/vapi";
 import { ownerAlertConfigured, startOwnerAlert } from "@/lib/ownerAlert";
 
 export async function POST(request) {
@@ -51,7 +51,10 @@ export async function POST(request) {
   }
 
   // The calls start after the reply is sent, so the form never waits on them.
-  if (!insideCallingHours()) {
+  // A sign-up with the owner's own number is a test, so it skips the hours check. Real leads are only called 8 AM to 9 PM.
+  const ownerTest = Boolean(toUsNumber(lead.phone)) && toUsNumber(lead.phone) === toUsNumber(process.env.OWNER_PHONE);
+  if (ownerTest) console.log("OWNER_TEST_SIGNUP");
+  if (!insideCallingHours() && !ownerTest) {
     console.log("CALLBACK_SKIPPED_OUTSIDE_CALLING_HOURS");
   } else if (ownerAlertConfigured()) {
     const proto = request.headers.get("x-forwarded-proto") || "https";
