@@ -1,10 +1,9 @@
-// The 3D stage: 168 metal blades, one for every hour in a week (7 rings of 24).
+// The 3D stage: 168 metal blades, one for every hour in a week.
 //
-//   ring  → the hero turbine, which "rings" like a phone
-//   week  → the same blades unrolled flat into 7 days × 24 hours
+//   week  → the blades laid flat, 7 days × 24 hours, one lighting up for each hour covered
 //   wave  → the same blades standing up as the voice on the call
 //
-// Each formation is pinned to a DOM element marked data-anchor="hero|week|wave|close",
+// Each formation is pinned to a DOM element marked data-anchor="week|wave",
 // so CSS decides where things sit and the scene follows. Sections marked data-solid cover
 // the stage; the formation changes, and drawing stops, while one of them fills the screen.
 // Positions are measured on ScrollTrigger refresh, never while scrolling.
@@ -22,7 +21,6 @@ import { bus, clamp01, isOpen } from "./bus";
 const DAYS = 7;
 const HOURS = 24;
 const COUNT = DAYS * HOURS;
-const TAU = Math.PI * 2;
 const UNIT = 100; // px per world unit
 const FOV = 28;
 
@@ -35,7 +33,6 @@ const BLACK = new Color("#1e232c"); // black chrome
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const outExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const bump = (x, w) => Math.exp(-(x * x) / (w * w));
 
 // A photo studio for the metal to reflect: soft boxes in a dark blue room, or a black one.
@@ -114,7 +111,7 @@ const CITY = {
       vec2 q = p;
       for (int i=0;i<4;i++) q = p - uShift*(texture2D(uDepth, q).r - .35);
       vec3 c = texture2D(uCity, q).rgb*mix(1., .295, uNight)*uOn;
-      c *= mix(.34, 1., smoothstep(.40, .55, v.y)); // the lake stays dark behind the words, without dimming the ring
+      c *= mix(.34, 1., smoothstep(.40, .55, v.y)); // the lake stays dark behind the words
       float g = dot(c, vec3(.34, .46, .20)); // black and white, with the glow in the sky taken down to black
       c = mix(c, vec3(.94, .98, 1.05)*max(0., g - .018)*1.25, uMono);
       gl_FragColor = vec4(c, 1.);
@@ -231,9 +228,8 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
 
   const key = new DirectionalLight("#eaf3ff", 2.2);
   key.position.set(-6, 8, 10);
-  const lamp = new PointLight("#e4edff", 0, 0, 1.4);
   const torch = new PointLight("#dcecff", 0, 0, 1.5); // the visitor's pointer
-  scene.add(key, lamp, new AmbientLight("#4b78b8", 0.2));
+  scene.add(key, new AmbientLight("#4b78b8", 0.2));
   if (!touch) scene.add(torch);
 
   // ── layout ──────────────────────────────────────────────────────────────
@@ -286,7 +282,7 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
   const m = new Matrix4(), q = new Quaternion(), e = new Euler(0, 0, 0, "ZYX"), pos = new Vector3(), scl = new Vector3();
   const pointer = { x: 99, y: 99, nx: 0, ny: 0, sx: 0, sy: 0 };
   const voice = { level: 0, tone: 1 };
-  let time = 0, last = 0, born = 0, night = 0, dimmed = 0;
+  let time = 0, last = 0, night = 0, dimmed = 0, blank = false;
 
   function frame(now, dt) {
     const sy0 = window.scrollY;
@@ -297,14 +293,12 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
 
     const wy = sec.week.y - sy0;
     const pinTop = wy > 0 ? wy : Math.min(0, wy + sec.week.h - sec.week.pin);
-    let u = calling || closing ? 0 : clamp01(1 - (wy - vh * 0.04) / (vh * 0.86)); // ring → week
+    let u = calling || closing ? 0 : clamp01(1 - (wy - vh * 0.04) / (vh * 0.86)); // the week arriving
     let enter = clamp01(1 - (sec.call.y - sy0 - vh * 0.1) / (vh * 0.75)); // the wave opens from its middle
     if (reduced) { u = u > 0.5 ? 1 : 0; enter = 1; }
 
-    const A = closing ? place(at.close, at.close.y - sy0) : place(at.hero, at.hero.y - sy0);
     const B = place(at.week, at.week.y + pinTop);
     const C = place(at.wave, at.wave.y - sy0);
-    const R = A.w / 2;
     const rowLen = portrait ? B.h : B.w;
     const rowGap = (portrait ? B.w : B.h) / DAYS;
     const colGap = rowLen / HOURS;
@@ -313,23 +307,14 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
     pointer.sy += (pointer.ny - pointer.sy) * Math.min(1, dt * 3);
 
     const ue = ease(u);
-    const cx = calling ? C.x : lerp(A.x, B.x, ue);
-    const cy = calling ? C.y : lerp(A.y, B.y, ue);
+    const cx = calling ? C.x : B.x;
+    const cy = calling ? C.y : B.y;
+    const showing = calling || u > 0; // the top of the page and the booking section are just the city
+    blades.visible = halos.visible = showing;
     blades.position.set(cx, cy, 0);
-    const ringTilt = calling ? 0 : 1 - ue;
-    blades.rotation.set(
-      ringTilt * ((closing ? -0.62 : -0.42) - pointer.sy * 0.16),
-      ringTilt * ((closing ? 0 : -0.44) + pointer.sx * 0.22),
-      portrait && !calling ? (-Math.PI / 2) * ue : 0,
-    );
+    blades.rotation.z = portrait && !calling ? -Math.PI / 2 : 0;
     halos.position.copy(blades.position);
     halos.rotation.copy(blades.rotation);
-
-    // the ring: two pulses that travel outward, every few seconds, or on demand
-    const cyc = time % 5.2;
-    const since = bus.ringAt > 0 ? (now - bus.ringAt) / 1000 : 99;
-    const front = (t) => (t > 0 && t < 1.7 ? t / 1.15 : -9);
-    const f1 = front(cyc - 0.6), f2 = front(cyc - 1.0), f3 = front(since), f4 = front(since - 0.32), f5 = front(since - 0.64);
 
     // voice level: quick attack, syllable-shaped
     const ringing = (time % 1.5) < 0.34 || ((time % 1.5) > 0.5 && (time % 1.5) < 0.84);
@@ -350,41 +335,20 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
     const nMine = (hrs.close - hrs.open) * hrs.days;
     let iMine = 0, iTheirs = 0;
     const k6 = Math.min(1, dt * 7);
-    const intro = reduced ? 99 : (now - born) / 1000;
 
-    for (let d = 0; d < DAYS; d++) {
-      const k = portrait ? DAYS - 1 - d : d; // stacking order, outermost / topmost first
-      const rn = 1 - (k + 0.5) * (0.84 / DAYS); // radius, 0..1 of R
-      const rad = rn * R;
-      const ud = ease(clamp01(u * 1.3 - (k / DAYS) * 0.3));
-      const bend = 1 - ud;
-      const spin = Math.sin(time * 0.16 + k * 0.62) * 0.55;
-      const len = lerp(TAU * rad, rowLen, ud);
-      const top = lerp(rad, (3 - k) * rowGap, ud);
-      const born01 = outExpo(clamp01((intro - 0.15 - (DAYS - 1 - k) * 0.09) / 1.5));
-
+    for (let d = 0; d < DAYS && showing; d++) {
+      const k = portrait ? DAYS - 1 - d : d; // stacking order, topmost first
       for (let h = 0; h < HOURS; h++) {
         const i = d * HOURS + h;
-        const s = (h + 0.5) / HOURS - 0.5;
+        // the hours turn into place one after another, from midnight on
+        const here = ease(clamp01(u * 1.9 - (h / HOURS) * 0.6 - (d / DAYS) * 0.3));
 
-        // ring ⇄ week: literally unbend each ring into a row
-        const phi = TAU * bend * s + spin * bend;
-        let x, y;
-        if (bend > 0.002) {
-          const rr = len / (TAU * bend);
-          x = rr * Math.sin(phi);
-          y = top - rr * (1 - Math.cos(phi));
-        } else { x = len * s; y = top; }
-        const wob = Math.sin(time * 0.9 + phi * 2 - k * 0.7);
-        const pulse = bump(rn - f1, 0.13) * 0.8 + bump(rn - f2, 0.13) * 0.8 + (bump(rn - f3, 0.12) + bump(rn - f4, 0.12) + bump(rn - f5, 0.12)) * 1.15;
-        let z = bend * (-(1 - rn) * R * 0.5 + pulse * R * 0.1);
-        let rz = -phi;
-        let ry = bend * (0.66 + wob * 0.1 - pulse * 0.75) + (1 - born01) * 2.4;
-        let rx = bend * 0.34;
-        let sx = lerp((TAU * rad * 1.2) / HOURS, colGap * 0.86, ud);
-        let sy = lerp(((R * 0.84) / DAYS) * 1.04, rowGap * 0.86, ud);
-        let sz = lerp(R * 0.16, Math.min(colGap, rowGap) * 0.9, ud);
-        const grow = lerp(0.001, 1, born01);
+        let x = rowLen * ((h + 0.5) / HOURS - 0.5);
+        let y = (3 - k) * rowGap;
+        let z = 0, rz = 0, rx = 0;
+        let ry = (1 - here) * 1.7;
+        let sx = colGap * 0.86, sy = rowGap * 0.86, sz = Math.min(colGap, rowGap) * 0.9;
+        const grow = calling ? 1 : lerp(0.001, 1, here);
 
         // whose hour is it, and is it lit yet?
         const open = isOpen(hrs, d, h);
@@ -396,19 +360,17 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
         lit[i] += ((on ? (open ? 0.7 : 0.78) : 0) - lit[i]) * kk;
         who[i] += ((open ? 0 : 1) - who[i]) * kk;
 
-        rx += flip[i] * Math.PI * ud;
-        z += Math.sin(clamp01(flip[i]) * Math.PI) * sy * 0.6 * ud + lit[i] * 0.05 * ud;
+        rx += flip[i] * Math.PI;
+        z += Math.sin(clamp01(flip[i]) * Math.PI) * sy * 0.6 + lit[i] * 0.05;
 
-        const hearth = Math.exp(-(((rn - 0.2) / 0.22) ** 4)) * (0.7 + pulse * 0.55);
-        const sh = calling ? 1 : lerp(closing ? 0.6 + 0.4 * light : 1, (skin?.mono ? 1.3 : 0.36) * (1 - lit[i] * 0.94), ud);
-        let g = lerp(hearth + pulse * 0.2 + (closing ? 0.12 + 0.05 * wob : 0), lit[i], ud);
-        let tn = lerp(rn < 0.4 || skin?.mono ? 1 : 0, who[i], ud); // the all-black ring glows silver
+        const sh = calling ? 1 : (skin?.mono ? 1.3 : 0.36) * (1 - lit[i] * 0.94);
+        let g = lit[i];
+        let tn = who[i];
 
         // which metal: blue steel is yours. AutomateCo is silver in the dark theme and black chrome in the light one.
-        // The ring wears all three: blue outside, one band of black, a silver core.
         const ours = who[i] * clamp01(lit[i] / 0.78);
-        let silver = lerp(rn < 0.4 ? 1 : 0, Math.max(ours * (1 - light), light * (1 - clamp01(lit[i] / 0.7))), ud);
-        let black = lerp(k === 4 ? 1 : 0, ours * light, ud);
+        let silver = Math.max(ours * (1 - light), light * (1 - clamp01(lit[i] / 0.7)));
+        let black = ours * light;
 
         // wave: the 168 blades stand side by side and move with whoever is speaking
         if (calling) {
@@ -439,17 +401,17 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
 
         // blades lean toward the pointer
         const dx = x + cx - pointer.x, dy = y + cy - pointer.y;
-        const reach = portrait && u > 0.5 ? 0 : bump(Math.hypot(dx, dy), 1.25) * (calling ? 0 : 1);
+        const reach = portrait || calling ? 0 : bump(Math.hypot(dx, dy), 1.25);
         near[i] += (reach - near[i]) * Math.min(1, dt * 8);
         z += near[i] * 0.28;
-        ry += near[i] * dx * 0.35 * (0.4 + ud);
-        rx -= near[i] * dy * 0.35 * ud;
+        ry += near[i] * dx * 0.49;
+        rx -= near[i] * dy * 0.35;
 
         pos.set(x, y, z);
         q.setFromEuler(e.set(rx, ry, rz, "ZYX"));
         scl.set(sx * grow, sy * grow, sz * grow);
         blades.setMatrixAt(i, m.compose(pos, q, scl));
-        const bright = calling ? 1 : lerp(1, 2.2, ud * light); // hours nobody covers yet stay clear of the black ones
+        const bright = calling ? 1 : lerp(1, 2.2, light); // hours nobody covers yet stay clear of the black ones
         const blue = sh * (1 - silver) * (1 - black);
         for (let c = 0; c < 3; c++) shade.array[i * 3 + c] = blue + ag[c] * bright * silver * (1 - black) + jet[c] * black;
         glow.array[i] = g * grow;
@@ -460,10 +422,6 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
       }
     }
     blades.instanceMatrix.needsUpdate = shade.needsUpdate = glow.needsUpdate = tone.needsUpdate = size.needsUpdate = true;
-
-    const heart = bump(cyc - 0.75, 0.35) + bump(cyc - 1.15, 0.35) + (since < 2 ? bump(since - 0.4, 0.5) * 1.6 : 0);
-    lamp.position.set(cx, cy, -R * 0.12);
-    lamp.intensity = (calling ? 0 : 1 - ue) * R * R * (closing ? 1.5 : 0.7 + heart * 1.2) * clamp01(intro / 1.6);
 
     torch.position.set(pointer.x, pointer.y, 1.7);
     torch.intensity += ((pointer.x < 90 ? 26 : 0) - torch.intensity) * Math.min(1, dt * 6);
@@ -482,7 +440,9 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
     bu.uWarm.value = closing ? 0.5 : calling ? 0 : theirs * ue * 0.5;
     scene.environmentRotation.set(pointer.sy * 0.25, pointer.sx * 0.5 + Math.sin(time * 0.12) * 0.25, 0);
 
-    renderer.render(scene, camera);
+    // on a phone there's nothing to draw over the city picture until the week arrives
+    if (!flat || showing || !blank) renderer.render(scene, camera);
+    blank = !showing;
   }
 
   // ── loop ────────────────────────────────────────────────────────────────
@@ -519,7 +479,7 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
       }
     }
     frame(now, dt);
-    if (!shown && cityOn) { shown = true; born = performance.now(); onReady?.(); } // now it can take over from the plain picture
+    if (!shown && cityOn) { shown = true; onReady?.(); } // now it can take over from the plain picture
   }
 
   const onMove = (ev) => {
@@ -536,7 +496,6 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
   onMq();
   resize();
   measure();
-  born = performance.now();
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
   mq.addEventListener("change", onMq);

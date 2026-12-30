@@ -41,8 +41,13 @@
 @media (max-width: 960px) {
   .look-black .end { background: rgba(0, 0, 0, .58); }
 }
+/* on a phone the headline's thin strokes sit over the buildings, so the city fades out behind them */
+@media (max-width: 760px) and (orientation: portrait) {
+  .look-black .hero-in::before { content: ""; position: absolute; z-index: -1; inset: 0 -20px; background: linear-gradient(transparent, rgba(0, 0, 0, .62) 122px, rgba(0, 0, 0, .56)); }
+  .look-black .hero-in { padding-top: 118px; }
+}
 /* the city shows at once as a plain picture, lined up with the 3D one, which fades in over it when it's ready.
-   On phones and tablets it stays (stage-flat): only the ring is drawn in 3D, over it, and the i dims it. That keeps them at 60 frames a second.
+   On phones and tablets it stays (stage-flat): only the week chart and the call are drawn in 3D, over it, and the i dims it. That keeps them at 60 frames a second.
    The data: pictures are tiny blurred copies that fill the gap until the real one arrives. */
 :root:has(.look-black) .stage { overflow: hidden; background: #000; }
 :root:has(.look-black) .stage canvas { position: relative; }
@@ -61,8 +66,3 @@
 .credit { font-size: 14px; color: var(--soft); padding: 0 48px 26px 0; max-width: 78ch; }
 .credit summary { cursor: pointer; width: fit-content; min-height: 24px; }
 .credit p { margin-top: 10px; }
-
-/* phones held upright: the ring is small and sits in the sky, clear of the tower and the rooftops */
-@media (max-width: 760px) and (orientation: portrait) {
-  .look-black .hero-ring { width: min(42vw, 20svh); right: 6vw; top: 78px; transform: none; }
-}

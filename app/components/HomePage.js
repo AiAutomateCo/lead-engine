@@ -1,3 +1,4 @@
+import localFont from "next/font/local";
 import BackToTop from "./BackToTop";
 import Book from "./Book";
 import Calculator from "./Calculator";
@@ -6,7 +7,6 @@ import Depth from "./Depth";
 import How from "./How";
 import Logo from "./Logo";
 import Nav from "./Nav";
-import RingLink from "./RingLink";
 import Run from "./Run";
 import Services from "./Services";
 import SmoothScroll from "./SmoothScroll";
@@ -14,6 +14,9 @@ import SplitText from "./react-bits/SplitText";
 import Stage from "./Stage";
 import Week from "./Week";
 import Wordmark from "./Wordmark";
+
+// Prata, from the same family of styles as the logo's lettering. It replaces the site-wide heading font on this page.
+const headline = localFont({ src: "../fonts/headline.woff2", variable: "--font-display", weight: "400" });
 
 const DEMO_NUMBER = "(708) 286-5133";
 const DEMO_TEL = "tel:+17082865133";
@@ -38,7 +41,7 @@ const QUESTIONS = [
 // (it builds on "black"), none is the silver version at /silver.
 export default function HomePage({ look, credit }) {
   return (
-    <div className={!look ? "site" : look === "onyx" ? "site look-black look-onyx" : `site look-${look}`}>
+    <div className={`${headline.variable} site${!look ? "" : look === "onyx" ? " look-black look-onyx" : ` look-${look}`}`}>
       <script dangerouslySetInnerHTML={{ __html: look ? DARK_ONLY : THEME }} />
       <noscript><style>{".hero h1{visibility:visible!important}"}</style></noscript>
       {look && <link rel="preload" as="image" href="/chicago-tall-lit.webp" fetchPriority="high" media="(orientation: portrait)" />}
@@ -52,21 +55,20 @@ export default function HomePage({ look, credit }) {
 
       <main id="main">
         <section className="hero" id="top">
-          <div className="hero-ring" data-anchor="hero" />
           <div className="wrap hero-in">
             <SplitText
-              tag="h1" text={"You close at five.\nYour phone doesn't."} textAlign="left"
-              still="(max-width: 760px)" trigger="load" effect="flip" splitType="words,chars" delay={26} duration={0.9}
+              tag="h1" text="Stop losing jobs to missed calls." textAlign="left"
+              still="(max-width: 760px)" trigger="load" splitType="words" delay={55} duration={0.8}
             />
             <p>
-              AutomateCo answers it for you. Our AI receptionist picks up when you can&apos;t, books the
-              appointment, and texts you the details.
+              When you&apos;re with a customer or closed for the night, our AI receptionist answers in your
+              company&apos;s name. It books the appointment and texts you the details.
             </p>
             <div className="actions">
               <Cta>Start two free weeks</Cta>
-              <RingLink className="btn btn-line" href={DEMO_TEL}>Hear it now: {DEMO_NUMBER}</RingLink>
+              <a className="btn btn-line" href={DEMO_TEL}>Hear it now: {DEMO_NUMBER}</a>
             </div>
-            <p className="terms">No contract. No card. Keep your number.</p>
+            <p className="terms">There&apos;s never a contract, you don&apos;t need a card to start, and you keep your number. The number above is a demo, so nobody&apos;s coming out.</p>
           </div>
         </section>
 
@@ -119,7 +121,7 @@ export default function HomePage({ look, credit }) {
             <Wordmark />
             <div className="foot">
               <span className="logo"><Logo id="foot" /></span>
-              <a href={DEMO_TEL}>Demo line {DEMO_NUMBER}</a>
+              <span><a href={DEMO_TEL}>Demo line {DEMO_NUMBER}</a> (it&apos;s a demo, nobody&apos;s coming)</span>
               <span>© {new Date().getFullYear()} AutomateCo, Chicago, IL</span>
             </div>
             {credit}

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import LeadForm from "../LeadForm";
 import { setBusiness, useBusiness } from "./business";
-import RingLink from "./RingLink";
 import { useTheme } from "./theme";
 
 const CALENDLY = "https://calendly.com/ai-automateco/automate-co-follow-up";
@@ -82,9 +81,8 @@ export default function Book({ demoNumber, demoTel, look }) {
         {way === "call" && <LeadForm />}
       </div>
       <div className="book-try">
-        <p>Not ready to talk to us? Talk to the AI. Ask it what your customers ask you.</p>
-        <RingLink className="btn btn-line" href={demoTel}>Call it now: {demoNumber}</RingLink>
-        <div className="book-ring" data-anchor="close" />
+        <p>Not ready to talk to us? Talk to the AI. Ask it what your customers ask you. It&apos;s a demo, so nobody&apos;s coming out.</p>
+        <a className="btn btn-line" href={demoTel}>Call it now: {demoNumber}</a>
       </div>
     </div>
   );

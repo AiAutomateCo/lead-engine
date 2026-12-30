@@ -60,7 +60,7 @@ What moves the home page:
   Used by `Week.js`, `Services.js`, `How.js`, `Run.js`, `Nav.js`, `BackToTop.js` and `Depth.js` (card tilt, magnetic buttons, pointer light and ring).
 - **React Bits**: `app/components/react-bits/`. `SplitText` (headline), `SpotlightCard` (service cards), `MetallicPaint` (footer name).
   To add another: `npx shadcn@latest add @react-bits/<Name>-JS-CSS`, and check that it doesn't start its own Lenis.
-- **three.js**: `app/components/stage/scene.js`, the turbine (168 blades, one per hour of the week) that becomes the week chart and the call waveform.
+- **three.js**: `app/components/stage/scene.js`, 168 metal blades, one per hour of the week, that make the week chart and the call waveform.
 
 Run locally: `npm install`, then `npm run dev`.
 

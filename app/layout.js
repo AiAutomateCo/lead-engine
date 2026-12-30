@@ -4,7 +4,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { SITE_URL } from "./site-url";
 
-const display = localFont({ src: "./fonts/display.woff2", variable: "--font-display", weight: "200 900" });
+// not fetched ahead of time: the home page has its own heading font, and /hvac asks for this one itself
+const display = localFont({ src: "./fonts/display.woff2", variable: "--font-display", weight: "200 900", preload: false });
 const body = localFont({ src: "./fonts/body.woff2", variable: "--font-body", weight: "100 900" });
 
 const title = "AutomateCo, AI Receptionist for Chicago Small Businesses";

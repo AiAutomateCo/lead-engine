@@ -16,7 +16,7 @@ export default function Week() {
     const mm = gsap.matchMedia();
     mm.add(MOTION, () => {
       const [first, second, third] = gsap.utils.toArray(".week-lines span");
-      // wait until the turbine has nearly finished unrolling into the grid
+      // wait until the blades have nearly all turned into place
       gsap.from([first, ".week-chart", ".week-hours"], {
         opacity: 0, duration: 0.5, ease: "power2.out",
         scrollTrigger: { trigger: ref.current, start: "top 16%", toggleActions: "play none none reverse" },

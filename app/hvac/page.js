@@ -1,3 +1,4 @@
+import localFont from "next/font/local";
 import "./hvac.css";
 import LeadForm from "./LeadForm";
 import Calculator from "./Calculator";
@@ -9,6 +10,8 @@ const description =
   "An AI receptionist that answers your calls after hours and when your team is busy, and books the job. Two weeks free for Chicago HVAC shops.";
 
 export const metadata = { title, description, alternates: { canonical: "/hvac" }, openGraph: { title, description }, twitter: { title, description } };
+
+const display = localFont({ src: "../fonts/display.woff2", variable: "--font-display", weight: "200 900" });
 
 const DEMO = "(708) 286-5133";
 const DEMO_TEL = "+17082865133";
@@ -36,7 +39,7 @@ const Phone = () => (
 // Landing page for HVAC ads. Styled to match the home page (see marketing/brand.md and app/hvac/hvac.css).
 export default function Hvac() {
   return (
-    <main className="hv">
+    <main className={`hv ${display.variable}`}>
       <header className="hv-top">
         <div className="hv-wrap hv-top-in">
           <a href="#top" className="hv-logo" aria-label="AutomateCo, back to top">

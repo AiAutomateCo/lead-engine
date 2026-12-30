@@ -45,13 +45,15 @@ in. The answers are in the questions on the home page and `/hvac`.
 Like a sharp local tradesperson, not a software company. Short sentences. Concrete scenes: 9pm, furnace out, phone ringing.
 Say "answers your calls and books the job", not "AI-powered solution". No hype words, no exclamation marks, no emoji in ads.
 
-Lines already on the site: "You close at five. Your phone doesn't." · "It's 9pm. The heat's out. Who's answering your phone?" ·
+The home page line: "Stop losing jobs to missed calls." It replaced "You close at five. Your phone doesn't.", which the owner said sounds like
+AI, so don't use that one or others built like it (two short matching sentences with a twist). Also on the site: "It's 9pm. The heat's out. Who's answering your phone?" ·
 "Every missed call is a job for the shop down the street."
 
 ## How we look
 
 Black first, dark metallic blue second, dark silver for details. Blue means the customer; silver means AutomateCo.
-Headlines: Zalando Sans Expanded. Text: Hanken Grotesk. The colours, fonts and logo are ready to use in `marketing/studio/`.
+Headlines: Prata, always regular weight, never bold, and not for prices or phone numbers, because its 1 looks like an l (`app/fonts/headline.woff2`) on the home page. The HVAC page and the ad templates still use Zalando Sans
+Expanded until the owner decides. Text: Hanken Grotesk. The colours, fonts and logo are ready to use in `marketing/studio/`.
 **Everything matches.** The owner wants every ad, post, video and email to look and sound like one company (December 25, 2026). So these are fixed, and nobody
 picks their own:
 

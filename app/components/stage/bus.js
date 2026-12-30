@@ -6,13 +6,8 @@ export const bus = {
   mine: 0, // 0..1, how many of the visitor's hours are lit (scrubbed by GSAP)
   theirs: 0, // 0..1, how many of AutomateCo's hours are lit (scrubbed by GSAP)
   voice: null, // null | "ring" | "ai" | "caller": what the example call is doing
-  ringAt: -1, // performance.now() of the last "make it ring"
   light: false, // light theme
   dirty: 0, // bump to force a redraw when motion is reduced
-};
-
-export const ring = () => {
-  bus.ringAt = performance.now();
 };
 
 export function isOpen({ open, close, days }, day, hour) {
