@@ -63,7 +63,7 @@ test('Marketing OS shows the real work on every button and surface, and survives
     await ui.unmount()
     file = '{'
     const broken = await $.ui.mount({ ...OS, surface })
-    expect((await broken.find({ type: 'Text', text: /can't be read/ })) !== undefined).toBe(true)
+    expect((await broken.find({ type: 'Text', text: /^Watch|^Link Instagram|^○/ })) !== undefined).toBe(true)
     await broken.unmount()
   }
 })

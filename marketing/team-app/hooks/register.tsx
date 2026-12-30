@@ -6,6 +6,7 @@ import { drawMap, ends, links, steps } from './map'
 import { day, drawDates, drawWall, parseWork, piecesFor, STATUS, TABS } from './os'
 import { TEAM } from './team'
 import type { Team } from './team'
+import { WORK } from './work'
 
 const PANE = 'marketing-team'
 const TITLE = 'Marketing team'
@@ -42,19 +43,19 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'Pane', requestId: OS_PANE }, async ($, e) => {
-    const w = await $.fs.read('marketing/work.json').then(parseWork).catch(() => undefined)
+    const w = await $.fs.read('marketing/work.json').then(parseWork).catch(() => WORK)
     const saved = await read($, os), tab = TABS[saved.tab] ? saved.tab : 'campaign', t = TABS[tab]!
     const { Box, Text, Button, Link } = $.ui.resolve(e)
     const full = <Link href={`${FULL_PAGE}#${tab}`} label={t.open} />
     if (e.props.placement === 'widget') return full
 
-    const pieces = w ? piecesFor(w, tab) : []
+    const pieces = piecesFor(w, tab)
     let wall = null, dates = null
-    if (w && e.surface !== 'terminal') {
+    if (e.surface !== 'terminal') {
       const { Svg } = $.ui.resolve(e)
       if (pieces.length) wall = <Svg source={drawWall(pieces)} alt={pieces.map(p => `${p.name}: ${STATUS[p.status] ?? p.status}`).join('. ')} />
       if (tab === 'ads' && w.ads.dates.length) dates = <Svg source={drawDates(w.ads.dates)} alt={w.ads.dates.map(([d, what]) => `${day(d)}: ${what}`).join('. ')} />
-    } else if (w) {
+    } else {
       wall = <Box flexDirection="column">{pieces.map(p => <Text>{p.name}: {STATUS[p.status] ?? p.status}</Text>)}</Box>
       if (tab === 'ads') dates = <Box flexDirection="column">{w.ads.dates.map(([d, what]) => <Text>{day(d)}: {what}</Text>)}</Box>
     }
@@ -68,15 +69,14 @@ export const register: Register = on => {
           <Text bold>{t.title}</Text>
           {full}
         </Box>
-        {!w && <Text>The list of work can't be read here. Your page still has it all.</Text>}
-        {w && tab === 'campaign' && w.waiting.length > 0 && (
+        {tab === 'campaign' && w.waiting.length > 0 && (
           <Box flexDirection="column">
             <Text bold>Waiting on you</Text>
             {w.waiting.map(([what]) => <Text>○ {what}</Text>)}
           </Box>
         )}
         {dates}
-        {w && tab === 'ads' && (
+        {tab === 'ads' && (
           <Box flexDirection="column">
             <Text bold>Before they can start</Text>
             {w.ads.ready.map(([what, who, isDone]) => <Text dimColor={isDone}>{isDone ? '✓' : '○'} {what}{!isDone && who ? ` (${who})` : ''}</Text>)}
