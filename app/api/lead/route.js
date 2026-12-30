@@ -7,6 +7,7 @@ import { after } from "next/server";
 import { airtableConfigured, createLeadFromForm } from "@/lib/airtable";
 import { vapiConfigured, insideCallingHours, startCallback, toUsNumber } from "@/lib/vapi";
 import { ownerAlertConfigured, startOwnerAlert } from "@/lib/ownerAlert";
+import { emailConfigured, sendAfterHoursEmail } from "@/lib/email";
 
 export async function POST(request) {
   let body;
@@ -54,6 +55,20 @@ export async function POST(request) {
   // A sign-up with the owner's own number is a test, so it skips the hours check. Real leads are only called 8 AM to 9 PM.
   const ownerTest = Boolean(toUsNumber(lead.phone)) && toUsNumber(lead.phone) === toUsNumber(process.env.OWNER_PHONE);
   if (ownerTest) console.log("OWNER_TEST_SIGNUP");
+
+  // Outside calling hours (8 AM to 9 PM Chicago), the lead gets an email right away instead of a call.
+  // An owner test sign-up gets it too, so the email can be tried at night.
+  if ((!insideCallingHours() || ownerTest) && lead.email) {
+    if (!emailConfigured()) console.log("EMAIL_NOT_CONFIGURED");
+    else
+      after(async () => {
+        try {
+          console.log("AFTER_HOURS_EMAIL_SENT", await sendAfterHoursEmail(lead));
+        } catch (err) {
+          console.error("EMAIL_ERROR", err.message);
+        }
+      });
+  }
   if (!insideCallingHours() && !ownerTest) {
     console.log("CALLBACK_SKIPPED_OUTSIDE_CALLING_HOURS");
   } else if (ownerAlertConfigured()) {
