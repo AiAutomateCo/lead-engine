@@ -19,6 +19,38 @@ async function checkAirtable() {
   }
 }
 
+// With ?check=twilio: whether the owner alert can work, and if not, why. Shows only the last 4 digits of each number.
+async function checkTwilio() {
+  const { TWILIO_ACCOUNT_SID: sid, TWILIO_AUTH_TOKEN: token, TWILIO_FROM_NUMBER: from, OWNER_PHONE: owner } = process.env;
+  const digits = (v) => String(v || "").replace(/\D/g, "");
+  const out = {
+    ownerPhoneLast4: digits(owner).slice(-4) || false,
+    ownerPhoneLooksRight: /^1?[2-9]\d{2}[2-9]\d{6}$/.test(digits(owner)),
+    fromNumberLast4: digits(from).slice(-4) || false,
+    fromNumberLooksRight: /^1?[2-9]\d{2}[2-9]\d{6}$/.test(digits(from)),
+    sidStartsWithAC: String(sid || "").startsWith("AC"),
+  };
+  if (!sid || !token) return { ...out, ok: false, error: "TWILIO_ACCOUNT_SID or TWILIO_AUTH_TOKEN is missing" };
+  const auth = { Authorization: "Basic " + Buffer.from(`${sid}:${token}`).toString("base64") };
+  try {
+    const acct = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}.json`, { headers: auth });
+    const a = await acct.json().catch(() => ({}));
+    if (!acct.ok) return { ...out, ok: false, status: acct.status, error: a.message || "Twilio refused the keys" };
+    out.accountStatus = a.status;
+    out.accountType = a.type; // "Trial" or "Full"
+    const tail = digits(from).slice(-10);
+    const nums = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/IncomingPhoneNumbers.json?PageSize=50`, { headers: auth });
+    const n = await nums.json().catch(() => ({}));
+    const owned = (n.incoming_phone_numbers || []).map((x) => digits(x.phone_number).slice(-10));
+    out.fromNumberIsInThisAccount = owned.includes(tail);
+    out.numbersInAccountLast4 = owned.map((x) => x.slice(-4));
+    out.ok = out.ownerPhoneLooksRight && out.fromNumberLooksRight && out.fromNumberIsInThisAccount && a.status === "active";
+    return out;
+  } catch (err) {
+    return { ...out, ok: false, error: err.message };
+  }
+}
+
 export async function GET(request) {
   const has = (k) => Boolean(process.env[k]);
   const result = {
@@ -44,6 +76,9 @@ export async function GET(request) {
     vapiCallback: { VAPI_API_KEY: has("VAPI_API_KEY"), VAPI_PHONE_NUMBER_ID: has("VAPI_PHONE_NUMBER_ID"), VAPI_CALLBACK_ASSISTANT_ID: has("VAPI_CALLBACK_ASSISTANT_ID") },
     twilio: { TWILIO_ACCOUNT_SID: has("TWILIO_ACCOUNT_SID"), TWILIO_AUTH_TOKEN: has("TWILIO_AUTH_TOKEN"), TWILIO_FROM_NUMBER: has("TWILIO_FROM_NUMBER"), OWNER_PHONE: has("OWNER_PHONE") },
   };
+  if (new URL(request.url).searchParams.get("check") === "twilio") {
+    result.twilioCheck = await checkTwilio();
+  }
   if (new URL(request.url).searchParams.get("check") === "airtable") {
     result.airtableCheck = await checkAirtable();
   }
