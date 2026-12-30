@@ -35,22 +35,22 @@ export default function LeadForm() {
 
   if (status === "done") {
     return (
-      <div className="done">
+      <div className="panel hv-done">
         <h2>You&apos;re in.</h2>
-        <p>We&apos;ll call you shortly to set up your free pilot.</p>
+        <p>We&apos;ll call you shortly to set up your two free weeks.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit}>
-      <label>Your name<input name="name" required autoComplete="name" /></label>
-      <label>Company<input name="company" required autoComplete="organization" /></label>
-      <label>Mobile number<input name="phone" type="tel" required autoComplete="tel" /></label>
-      <label>Email<input name="email" type="email" autoComplete="email" /></label>
+    <form className="panel hv-form" onSubmit={onSubmit}>
+      <label>Your name<input className="field" name="name" required autoComplete="name" /></label>
+      <label>Company<input className="field" name="company" required autoComplete="organization" /></label>
+      <label>Mobile number<input className="field" name="phone" type="tel" required autoComplete="tel" /></label>
+      <label>Email<input className="field" name="email" type="email" autoComplete="email" /></label>
       <label>
         Who answers calls after hours now?
-        <select name="afterHours" defaultValue="">
+        <select className="field" name="afterHours" defaultValue="">
           <option value="" disabled>Choose one</option>
           <option>Voicemail</option>
           <option>My cell</option>
@@ -60,7 +60,7 @@ export default function LeadForm() {
       </label>
       <label>
         Missed calls in a busy week?
-        <select name="missedCalls" defaultValue="">
+        <select className="field" name="missedCalls" defaultValue="">
           <option value="" disabled>Choose one</option>
           <option>0–5</option>
           <option>6–15</option>
@@ -68,16 +68,16 @@ export default function LeadForm() {
           <option>Not sure</option>
         </select>
       </label>
-      <label className="consent">
+      <label className="hv-consent">
         <input type="checkbox" name="consent" required />
         <span>
           I agree that AutomateCo may call or text me at this number, including with AI-generated voice calls,
           about its services. Consent isn&apos;t required to buy anything. Message and data rates may apply.
         </span>
       </label>
-      <p className="err" role="alert">{error}</p>
-      <button className="btn red" type="submit" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : "Start my free pilot"}
+      <p className="hv-err" role="alert">{error}</p>
+      <button className="btn" type="submit" disabled={status === "sending"}>
+        {status === "sending" ? "Sending…" : "Start two free weeks"}
       </button>
     </form>
   );
