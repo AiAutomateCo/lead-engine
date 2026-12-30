@@ -7,8 +7,8 @@ The director keeps this current. Newest first. No personal data, spend or result
 - **Hands full**, the practice run of the whole team: two ads, a video, an email, a page section, three posts, a call script and a test plan, all made and
   checked. Nothing is sent or live, and none of it has the owner's yes. The test would run February 15 to 28. Files: `campaigns/2027-01-hands-full/`
 
-- **Five "what if" reels**, made December 30 from a reel the owner sent as the guide: impossible questions, a glowing cartoon world, the product as the punchline. 15 to 18
-  seconds each. Not posted; each needs its own yes. Files: `campaigns/2027-01-what-if-reels/`
+- **Five "what if" reels: live on Instagram** (@aiautomateco) since December 30, on the owner's yes, all at once, with the AI label on. Our first posts.
+  Made from a reel the owner sent as the guide. Look at the views, shares and comments about a week in, January 6. Files: `campaigns/2027-01-what-if-reels/`
 
 - **Ten reels** for Instagram: five funny, five professional, made December 30. The owner said not to post them yet. Each needs its own yes.
   Eight end on one line and our name; two ask people to call the demo. Files: `campaigns/2027-01-ten-reels/`
@@ -37,7 +37,7 @@ The director keeps this current. Newest first. No personal data, spend or result
   a private repository only deploys commits written by the Vercel account's owner, so Claude's website commits wouldn't go live
 - Meta Pixel ID, so the site can report sign-ups to Meta (without it, ads can't be judged or improved)
 - Resend has no sending domain yet: add automateco.org in Resend and put the records it shows into the domain's DNS settings
-- **Instagram is connected through Composio** (December 30, 2026): @aiautomateco, a business account with no posts yet. Claude can read it, and post to it after the owner's yes to each post. That login is separate from ads: Instagram still has to be linked to the Facebook page in the Instagram app
+- **Instagram is connected through Composio** (December 30, 2026): @aiautomateco, a business account. Claude can read it, and post to it after the owner's yes to each post. That login is separate from ads: Instagram still has to be linked to the Facebook page in the Instagram app
 - **Meta is connected, but can't run ads from here yet** (checked December 25, 2026). It shows up in Claude as "Facebook MCP". Meta hasn't switched this on for our ad account:
   it says the rollout is gradual. Until it does, ads are set up by hand in Ads Manager. Look again before January 8
 - Before any ad: a card on the ad account. The Facebook page is up, connected and finished (`facebook-page/page.md`)
