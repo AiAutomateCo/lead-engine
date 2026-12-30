@@ -29,10 +29,6 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({ name: 'os', description: 'Show Marketing OS: the real work' })
     await $.command.register({ name: 'team', description: 'Show the marketing team map' })
-    // Only in the marketing project, whatever its folder is called.
-    const isHere = await $.fs.exists(`${e.cwd}/marketing/board.md`).catch(() => false)
-    if (isHere) void $.ui.open({ id: OS_PANE, title: OS_TITLE, columns: 64 })
-
     return next(e)
   })
 

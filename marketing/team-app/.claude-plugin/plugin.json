@@ -1,6 +1,6 @@
 {
   "name": "marketing-team",
-  "version": "0.3.0",
-  "description": "Opens Marketing OS beside the chat: AutomateCo's real reels, ads, posts and emails, and what's waiting on you. /team shows the team map",
+  "version": "0.4.0",
+  "description": "Never opens by itself. /os lists AutomateCo's real reels, ads, posts and emails, and what's waiting on you. /team shows the team map",
   "types": "./types/index.d.ts"
 }

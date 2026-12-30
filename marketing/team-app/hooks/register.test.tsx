@@ -5,17 +5,14 @@ const PANE = {
   props: { title: 'Marketing team', isFocused: false, bodyColumns: 60, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} },
 } as const
 
-for (const [has, opens] of [[true, 1], [false, 0]] as const)
-  test(`${has ? 'opens by itself in the marketing project' : 'stays closed in other projects'}`, async ($, on) => {
-    let opened = 0, name = ''
-    on('command.register', () => ({ value: { command: 'team' } }))
-    on('fs.exists', () => ({ value: has }))
-    on('ui.open', (_, e) => { opened++; name = e.id; return { value: { isPlaced: true } } })
-    on('session.start', (_, e) => ({ cwd: e.cwd }))
-    await $.session.start({ cwd: '/work/lead-engine', surface: 'desktop', isInteractive: true })
-    expect(opened).toBe(opens)
-    expect(name).toBe(has ? 'marketing-os' : '')
-  })
+test('never opens by itself', async ($, on) => {
+  let opened = 0
+  on('command.register', (_, e) => ({ value: { command: e.name } }))
+  on('ui.open', () => { opened++; return { value: { isPlaced: true } } })
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  await $.session.start({ cwd: '/work/lead-engine', surface: 'desktop', isInteractive: true })
+  expect(opened).toBe(0)
+})
 
 test('picks a job, steps through it, and shows one person, on every surface', async ($, on) => {
   on('fs.read', () => { throw new Error('no such file') })
