@@ -11,8 +11,8 @@
   {"id": "r08", "kind": "reel", "name": "Two endings", "line": "Same call. Two endings.", "made": "2026-12-30", "secs": 29, "use": "Free post, professional", "status": "yes", "file": "campaigns/2027-01-ten-reels/08-two-endings.mp4", "poster_at": 1},
   {"id": "r09", "kind": "reel", "name": "The Google charge", "line": "Google can charge you for a call you never answered.", "made": "2026-12-30", "secs": 20, "use": "Free post, professional", "status": "yes", "file": "campaigns/2027-01-ten-reels/09-google-charge.mp4", "poster_at": 14},
   {"id": "r10", "kind": "reel", "name": "One cold night", "line": "One cold night at a heating shop.", "made": "2026-12-30", "secs": 20, "use": "Free post, professional", "status": "yes", "file": "campaigns/2027-01-ten-reels/10-one-night.mp4", "poster_at": 1},
-  {"id": "hands", "kind": "reel", "name": "Hands full", "line": "Both hands in a furnace. Guess what's ringing.", "made": "2026-12-25", "secs": 15, "use": "Paid ad", "status": "yes", "file": "campaigns/2027-01-hands-full/reel.mp4", "poster_at": 0.6},
-  {"id": "basements", "kind": "reel", "name": "Two basements", "line": "You can't be in two basements at once.", "made": "2026-12-25", "secs": 32, "use": "Paid ad", "status": "yes", "file": "campaigns/2026-12-two-basements/reel.mp4", "poster_at": 0.6},
+  {"id": "hands", "kind": "reel", "name": "Hands full", "line": "Both hands in a furnace. Guess what's ringing.", "made": "2026-12-25", "secs": 15, "use": "Paid ad", "status": "done", "file": "campaigns/2027-01-hands-full/reel.mp4", "poster_at": 0.6},
+  {"id": "basements", "kind": "reel", "name": "Two basements", "line": "You can't be in two basements at once.", "made": "2026-12-25", "secs": 32, "use": "Paid ad", "status": "done", "file": "campaigns/2026-12-two-basements/reel.mp4", "poster_at": 0.6},
   {"id": "hands-post", "kind": "reel", "name": "Hands full, no phone number", "line": "The same scene, cut shorter for a free post.", "made": "2026-12-25", "secs": 10, "use": "Free post", "status": "yes", "file": "campaigns/2027-01-hands-full/reel-post.mp4", "poster_at": 3, "posts": "2027-01-13"},
   {"id": "dare", "kind": "post", "name": "The dare", "line": "Call our AI and act like your worst customer.", "made": "2026-12-25", "status": "yes", "file": "campaigns/2027-01-hands-full/posts/dare.png", "posts": "2027-01-09"},
   {"id": "five", "kind": "post", "name": "Five ways to answer", "line": "Both hands in a furnace and the phone's ringing.", "made": "2026-12-25", "status": "yes", "file": "campaigns/2027-01-hands-full/posts/five-ways.png", "posts": "2027-01-27"},
@@ -38,12 +38,12 @@
    ["Both videos made", "", true],
    ["Facebook page up and connected", "", true],
    ["Meta ad account active", "", true],
-   ["Say yes to the two videos", "You", false],
+   ["Say yes to the two videos", "", true],
    ["Say yes to the money", "You", false],
    ["Call (708) 286-5133 as if your heat's out. It should say early that it's a demo", "You", false],
    ["Check the song's license page", "You", false],
    ["Add a card to the ad account", "You", false],
-   ["Turn on ads through Claude. If it's not on by January 8, we set them up by hand", "Meta", false]
+   ["Link Instagram to the Facebook page, in the Instagram app", "You", false]
   ]
  },
  "tests": {
@@ -61,7 +61,7 @@
  ],
  "waiting": [
   ["Watch the ten new reels, and say which ones to post. Nothing goes up until you do", "reel"],
-  ["Watch the two videos with the sound on, and say yes or what to change", "reel"],
+  ["Link Instagram to the Facebook page, before the ads start", "ads"],
   ["Say yes or no to the ad money, by January 8", "ads"],
   ["Look at the new HVAC page. It has to go live before January 11, or wait until the ads are done", "page"],
   ["Give a mailing address, so marketing emails can go out", "email"]
