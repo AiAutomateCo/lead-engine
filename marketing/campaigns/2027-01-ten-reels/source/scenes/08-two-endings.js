@@ -1,0 +1,10 @@
+import { T, phone, card, shoot, hook, captions, start, buzzing, talking, ease, mix, scene, lamp, THREE, $ } from "../kit.js"; import { bench } from "../sets.js";
+const L = bench({ warm: 5, env: .22 }); const a = phone({ at: [-.052, 0, .05], turn: .1, lean: -.12, glow: .8 }), b = phone({ at: [.052, 0, .05], turn: -.1, lean: -.12, glow: .8 });
+const sign = (s, x) => card(.078, .0195, 720, (g, w, h) => { g.fillStyle = "#10151f"; g.beginPath(); g.roundRect(0, 0, w, h, 30); g.fill(); g.fillStyle = "#fff"; g.font = "760 112px Body"; g.textAlign = "center"; g.fillText(s, w / 2, h * .7); }, { at: [x, .0105, .1] }); sign("Voicemail", -.052).rotation.x = -.35; sign("Our AI", .052).rotation.x = -.35;
+hook("Same call.<br><em>Two endings.</em>", T.vm); captions({ tags: true }); 
+const S = [{ t: 0, from: [0, .2, .98], to: [0, .118, .03], push: .08 }, { t: T.vm + .2, from: [-.02, .17, .7], to: [-.04, .122, .04], take: .5, push: .1 }, { t: T.beep, from: [-.07, .15, .62], to: [-.049, .112, .04], take: .4, push: .1 }, { t: T.two + .2, from: [.02, .17, .7], to: [.04, .122, .04], take: .6, push: .04 }, { t: T.lines[4].start, from: [.07, .16, .64], to: [.049, .112, .04], take: .5, push: .14 }, { t: T.ding, from: [0, .19, .94], to: [0, .116, .03], take: .5, push: .06 }];
+start((t) => {
+  const k = buzzing(t); a.rattle(t, t < T.vm ? k : 0); b.rattle(t, t > T.two ? k : 0); const c = talking(t, "caller"), g = talking(t, "girl"), m = talking(t, "boy");
+  t < T.vm ? a.show("ring", t, { k }) : t < T.gone ? a.show("call", t, { name: "Voicemail", from: T.vm, k: Math.max(m, c), blue: c > 0 }) : a.show("call", t, { name: "Call ended", sub: "No message", k: 0, dim: .4 });
+  t < T.two ? b.show("off", t) : t < T.pick ? b.show("ring", t, { k }) : t < T.ding ? b.show("call", t, { from: T.pick, k: Math.max(c, g), blue: c > 0 }) : b.show("text", t, { at: T.ding, body: ["Furnace quit,", "tonight 10:30 PM."] }); L.key.intensity = L.key.base * mix(.8, 1.4, ease(t, T.pick, T.pick + .4)); shoot(t, S);
+}, { example: true });

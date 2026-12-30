@@ -1,0 +1,12 @@
+import { T, THREE, phone, card, shoot, hook, captions, start, buzzing, ease, mix, clamp, $ } from "../kit.js"; import { bench } from "../sets.js";
+const L = bench({ warm: 4.5, env: .2, wall: -1.6 }); const X = [-.09, .01, .11, .21, .31], Z = [.12, -.04, -.2, -.36, -.52], P = X.map((x, i) => phone({ at: [x, 0, Z[i]], turn: -.32, glow: .9 })), names = ["Your shop", "Next shop", "The one after that", "Another shop", "Another shop"];
+hook("What happens after your <em>voicemail beeps?</em>", T.lines[0].start - .1); captions(); $("#tag .say").textContent = "Be the shop that picks up.";
+const fall = (t, at) => { const u = clamp((t - at) / .45); return u * u * 1.49 - (t > at + .45 ? .06 * Math.exp(-(t - at - .45) * 12) * Math.abs(Math.sin((t - at - .45) * 22)) : 0); };
+const S = [{ t: 0, from: [-.3, .2, .72], to: [-.05, .13, .06], push: .1 }, { t: T.lines[1].start - .1, from: [-.38, .3, .8], to: [.02, .1, -.08], take: .6, push: .08 }, { t: T.next, from: [-.24, .22, .58], to: [.02, .115, -.07], take: .6, push: .1 }, { t: T.third + .1, from: [-.1, .2, .4], to: [.115, .115, -.21], take: .55, push: .1 }, { t: T.back + .2, from: [-.24, .17, .74], to: [-.09, .114, .1], take: .6, push: .05 }];
+start((t) => {
+  const k = buzzing(t), stay = (i, u) => { P[i].tilt.rotation.x = -u; };
+  stay(0, fall(t, T.hang) * (1 - ease(t, T.back + .15, T.back + .75))); stay(1, fall(t, T.hang2)); P.forEach((p, i) => i > 2 && p.show("off", t));
+  if (t < T.vm) { P[0].show("ring", t, { k, top: names[0] }); P[0].rattle(t, k); } else if (t < T.hang + .3) P[0].show("call", t, { name: "Voicemail", sub: "Leave a message", k: t < T.vm + .85 && t > T.vm + .35 ? .6 : .03 }); else if (t < T.back + .5) P[0].show("off", t); else if (t < T.ding) P[0].show("call", t, { name: "Your shop", sub: "Our AI picked up", k: .35 + .6 * Math.abs(Math.sin(t * 5)) }); else P[0].show("text", t, { at: T.ding, body: ["No heat,", "tonight 6:30 PM."] });
+  if (t < T.next - .7 || t > T.hang2 + .3) P[1].show("off", t); else if (t < T.vm2) { P[1].show("ring", t, { k, top: names[1] }); P[1].rattle(t, k); } else P[1].show("call", t, { name: "Voicemail", sub: "Leave a message", k: .05 });
+  if (t < T.third || t > T.back + .4) P[2].show("off", t); else if (t < T.pick) { P[2].show("ring", t, { k, top: names[2] }); P[2].rattle(t, k); } else P[2].show("call", t, { name: "They picked up", sub: "Third shop", from: T.pick, k: .35 + .6 * Math.abs(Math.sin(t * 5)), blue: false }); shoot(t, S);
+}, { example: true });

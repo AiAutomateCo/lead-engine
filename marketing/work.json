@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-30",
  "pieces": [
+  {"id": "r01", "kind": "reel", "name": "The new guy", "line": "We hired a new guy to answer the phones.", "made": "2026-12-30", "secs": 14, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-ten-reels/01-new-guy.mp4", "poster_at": 1},
+  {"id": "r02", "kind": "reel", "name": "The night shift", "line": "Our shop camera caught the new guy at 2 AM.", "made": "2026-12-30", "secs": 15, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-ten-reels/02-night-shift.mp4", "poster_at": 7.6},
+  {"id": "r03", "kind": "reel", "name": "The noise", "line": "“It just started making a noise.”", "made": "2026-12-30", "secs": 18, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-ten-reels/03-noise.mp4", "poster_at": 1},
+  {"id": "r04", "kind": "reel", "name": "Friday, 4:59", "line": "Friday. 4:59 PM. Nobody move.", "made": "2026-12-30", "secs": 17, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-ten-reels/04-friday.mp4", "poster_at": 1},
+  {"id": "r05", "kind": "reel", "name": "Quiet day", "line": "POV: somebody at the shop said “quiet day today.”", "made": "2026-12-30", "secs": 14, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-ten-reels/05-quiet-day.mp4", "poster_at": 4.2},
+  {"id": "r06", "kind": "reel", "name": "Stop answering", "line": "Stop answering your phone in the middle of a job.", "made": "2026-12-30", "secs": 14, "use": "Free post, professional", "status": "yes", "file": "campaigns/2027-01-ten-reels/06-stop-answering.mp4", "poster_at": 1},
+  {"id": "r07", "kind": "reel", "name": "After the beep", "line": "What happens after your voicemail beeps?", "made": "2026-12-30", "secs": 17, "use": "Free post, professional", "status": "yes", "file": "campaigns/2027-01-ten-reels/07-after-the-beep.mp4", "poster_at": 1},
+  {"id": "r08", "kind": "reel", "name": "Two endings", "line": "Same call. Two endings.", "made": "2026-12-30", "secs": 29, "use": "Free post, professional", "status": "yes", "file": "campaigns/2027-01-ten-reels/08-two-endings.mp4", "poster_at": 1},
+  {"id": "r09", "kind": "reel", "name": "The Google charge", "line": "Google can charge you for a call you never answered.", "made": "2026-12-30", "secs": 20, "use": "Free post, professional", "status": "yes", "file": "campaigns/2027-01-ten-reels/09-google-charge.mp4", "poster_at": 14},
+  {"id": "r10", "kind": "reel", "name": "One cold night", "line": "One cold night at a heating shop.", "made": "2026-12-30", "secs": 20, "use": "Free post, professional", "status": "yes", "file": "campaigns/2027-01-ten-reels/10-one-night.mp4", "poster_at": 1},
   {"id": "hands", "kind": "reel", "name": "Hands full", "line": "Both hands in a furnace. Guess what's ringing.", "made": "2026-12-25", "secs": 15, "use": "Paid ad", "status": "yes", "file": "campaigns/2027-01-hands-full/reel.mp4", "poster_at": 0.6},
   {"id": "basements", "kind": "reel", "name": "Two basements", "line": "You can't be in two basements at once.", "made": "2026-12-25", "secs": 32, "use": "Paid ad", "status": "yes", "file": "campaigns/2026-12-two-basements/reel.mp4", "poster_at": 0.6},
   {"id": "hands-post", "kind": "reel", "name": "Hands full, no phone number", "line": "The same scene, cut shorter for a free post.", "made": "2026-12-25", "secs": 10, "use": "Free post", "status": "yes", "file": "campaigns/2027-01-hands-full/reel-post.mp4", "poster_at": 3, "posts": "2027-01-13"},
@@ -50,6 +60,7 @@
   ["Is the call recorded?", "No, calls aren't recorded. The shop owner gets a written summary of each one."]
  ],
  "waiting": [
+  ["Watch the ten new reels, and say which ones to post. Nothing goes up until you do", "reel"],
   ["Watch the two videos with the sound on, and say yes or what to change", "reel"],
   ["Say yes or no to the ad money, by January 8", "ads"],
   ["Look at the new HVAC page. It has to go live before January 11, or wait until the ads are done", "page"],

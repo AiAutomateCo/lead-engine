@@ -27,6 +27,12 @@ Nothing yet. We haven't run an ad or a post.
 - **Shop-life moments travel.** Among 700+ HVAC reels that went viral, skits were few but went furthest for their creator's size: the middle one
   reached 89 times its followers, against 12 for someone talking to camera. Only counts reels that already went viral.
   ([Aubrium](https://aubrium.com/blog/how-to-go-viral-in-hvac), October 31, 2026)
+- **Put the hook in words on screen, not in the voice.** In viral HVAC reels, words alone went 26 times the creator's followers, voice alone 14, both 11.
+  ([Aubrium](https://aubrium.com/blog/best-hooks-for-hvac-reels), read December 30, 2026)
+- **Give people one silly character to follow.** The most-viewed TikTok of 2026 in one index is an AI cat cartoon, at 532.5 million; an AI fruit soap opera passed 300
+  million. Most copies stay small, and AI pictures do worse on Instagram than on TikTok. ([reel hooks, December 30, 2026](research/2026-12-30-reel-hooks.md))
+- **Open with an opinion, a warning or a question about something the viewer does.** These went furthest in two studies; "here's a story" did worst in one.
+  Creators and bigger accounts, not shops. ([reel hooks, December 30, 2026](research/2026-12-30-reel-hooks.md))
 - **Polished or phone-shot doesn't matter much.** Both reached about 19 times. Same source.
 - **Story first, AI second.** Eleven of twelve fresh Shorts about missed calls or AI answering had 50 views or fewer. The one that took off opened on a
   customer's gripe about a bill. A small sample. ([trends, December 24, 2026](research/2026-12-24-trends.md))

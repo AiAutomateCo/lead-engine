@@ -1,0 +1,12 @@
+{
+ "01-new-guy": [["boy","He showed up early. Never asks for a break."],["boy","Really good listener."],["boy","Fourteen missed calls."],["boy","We're letting him go."]],
+ "02-night-shift": [["boy","So. We took him off nights."]],
+ "03-noise": [["caller","Hi, um... our furnace just started making a noise."],["girl","Okay. When did it start?"],["caller","Um... when the kids were little."],["girl","And how old are the kids now?"],["caller","Married."],["girl","I can have someone there Tuesday, at nine."]],
+ "04-friday": [["boy","Don't ring. Don't ring."],["boy","And that's the wee..."],["boy","Go home. Our AI's got it."]],
+ "05-quiet-day": [["boy","Okay. Who said it?"],["boy","Who said the word?"],["boy","You get the wrench. Our AI gets the phone."]],
+ "06-stop-answering": [["boy","You're half on the call, and half on the furnace."],["boy","And the customer standing there can tell."],["boy","Finish the job. Our AI picks up."]],
+ "07-after-the-beep": [["boy","A lot of people don't leave a message."],["boy","They hang up, and call the next shop."],["boy","And whoever picks up, gets the job."],["boy","That can be you. Even when you're busy."]],
+ "08-two-endings": [["boy","Hi, you've reached Maple Heating. Leave a message."],["caller","Hi, um... Oh. Never mind."]],
+ "09-google-charge": [["boy","It's in the rules for Google's Local Services Ads."],["boy","A call comes in during your business hours. You miss it. They stay on more than twenty seconds."],["boy","You can get charged for that."],["boy","Pick up, and you can still pay for it. But now you've got a shot at the job."]],
+ "10-one-night": [["boy","Six forty. No heat."],["boy","Seven fifteen. No heat."],["boy","Ten thirty. No heat."],["boy","And there's just one of you."]]
+}

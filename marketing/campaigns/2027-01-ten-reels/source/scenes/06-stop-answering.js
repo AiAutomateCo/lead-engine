@@ -1,0 +1,8 @@
+import { T, prop, phone, shoot, hook, captions, start, buzzing, ease, mix, wob, $ } from "../kit.js"; import { bench } from "../sets.js";
+const L = bench({ warm: 9, env: .22 }); prop("metal_toolbox", { at: [.13, .05, -.2], turn: Math.PI - .3, size: 1.1 }); prop("pipe_wrench", { at: [.11, .02, .1] }).rotation.set(-Math.PI / 2, 0, .95); prop("Drill_01", { at: [.27, 0, .0], turn: 2.6, size: 1.1 }); prop("screwdriver", { at: [.02, .01, .17] }).rotation.set(-Math.PI / 2, 0, 1.3); const p = phone({ at: [-.055, 0, .05], turn: .22, lean: -.16, glow: .8 });
+hook("Stop answering your phone <em>in the middle of a job.</em>", T.lines[0].start - .1); captions(); $("#tag .say").textContent = "You do the job. Our AI gets the phone.";
+const S = [{ t: 0, from: [.03, .28, .98], to: [.015, .15, 0], push: .12 }, { t: T.lines[0].start - .1, from: [-.17, .17, .58], to: [-.045, .114, .03], cut: true, push: .12 }, { t: T.lines[0].words[5][0] - .05, from: [.24, .22, .55], to: [.1, .085, .02], take: .5, push: .1 }, { t: T.lines[1].start - .1, from: [.0, .34, 1.02], to: [.02, .14, 0], cut: true, push: .14 }, { t: T.pick, from: [.1, .19, .74], to: [-.005, .118, .02], cut: true, push: .1 }, { t: T.ding, from: [.0, .17, .66], to: [-.05, .114, .03], take: .5, push: .05 }];
+start((t) => {
+  const k = buzzing(t), calm = ease(t, T.pick, T.pick + .5); L.key.intensity = L.key.base * mix(.42 - .1 * k, 1.1, calm); L.rim.intensity = L.rim.base * mix(1.5, .8, calm); p.rattle(t, k, 1.3);
+  t < T.pick ? p.show("ring", t, { k }) : t < T.ding ? p.show("call", t, { from: T.pick, name: "Your shop", k: .3 + .6 * Math.abs(Math.sin(t * 5)) }) : p.show("text", t, { at: T.ding, body: ["Furnace tune-up,", "Thursday 9 AM."] }); shoot(t, S);
+}, { example: true });

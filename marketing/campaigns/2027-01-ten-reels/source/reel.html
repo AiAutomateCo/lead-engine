@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<!-- One page for all ten reels. render.sh copies it to part-*.html and fills in REEL. -->
+<meta charset="utf-8"><title>Ten reels</title>
+<link rel="stylesheet" href="/marketing/studio/brand.css">
+<style>
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #shade { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.62), rgba(0,0,0,.30) 24%, transparent 38%), radial-gradient(ellipse 75% 62% at 50% 52%, transparent 55%, rgba(0,0,0,.5)); }
+  .cap { top: 14.3%; visibility: hidden; font-size: 76px; } .cap.hook { font-size: 84px; } .cap em { font-style: normal; color: var(--customer); }
+  .eg { visibility: hidden; } .eg.reel { top: 14.6%; } .low .cap, .low #tag { top: 18.6%; } #dark { position: absolute; inset: 0; opacity: 0; background: linear-gradient(rgba(0,0,0,.82), rgba(0,0,0,.74) 28%, transparent 42%); } .cap b.tag { opacity: .85; }
+  #tag { position: absolute; left: 6%; right: 6%; top: 14.3%; visibility: hidden; } #tag .say { font: 780 76px/1.05 Display, sans-serif; letter-spacing: -.025em; text-wrap: balance; text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 0 60px rgba(0,0,0,.55); } #tag .logo { width: 330px; display: block; margin-top: 34px; } #tag small { display: block; margin-top: 16px; font: 620 36px/1.2 Body, sans-serif; color: #dbe2ec; text-shadow: 0 2px 8px #000; }
+</style>
+<script type="importmap">{ "imports": { "three": "/marketing/private/reels/three/three.module.js", "three/addons/": "/marketing/private/reels/three/jsm/" } }</script>
+<canvas id="gl"></canvas><div id="shade"></div><div id="dark"></div><div id="caps"></div>
+<div class="eg reel" id="eg">Example call</div>
+<div id="tag"><div class="say"></div><img class="logo" src="/marketing/studio/logo.svg" alt="AutomateCo"><small>AI receptionist for Chicago HVAC shops</small></div>
+<div data-part="end"></div>
+<script src="/marketing/studio/parts.js"></script>
+<script>
+  document.body.classList.toggle("low", !/^0[125]/.test("REEL"));   // the label sits under Instagram's top bar, so the words start lower
+  /*FILL*/
+  const wait = new Promise((ok) => { window.go = ok; });
+  window.seek = async (t) => { await wait; await document.fonts.ready; window.frame(t + (window.PART ? window.PART[0] : 0)); };
+</script>
+<script src="timeline/REEL.js"></script>
+<script type="module" src="scenes/REEL.js"></script>
+</html>
