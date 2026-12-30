@@ -82,7 +82,12 @@
       "mcp__*Facebook*__*reply*",
       "mcp__*Facebook*__*write*",
       "Bash(*api.resend.com*)",
-      "Bash(*graph.facebook.com*)"
+      "Bash(*graph.facebook.com*)",
+      "mcp__*Composio*__COMPOSIO_MULTI_EXECUTE_TOOL",
+      "mcp__*Composio*__COMPOSIO_PROXY_EXECUTE",
+      "mcp__*Composio*__COMPOSIO_REMOTE_WORKBENCH",
+      "mcp__*Composio*__COMPOSIO_REMOTE_BASH_TOOL",
+      "mcp__*Composio*__COMPOSIO_MANAGE_SKILL"
     ]
   }
 }
