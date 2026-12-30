@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marketing OS</title>
+<meta name="claude:search" content="AutomateCo's marketing on one page. Pick a button to see the real work: reels that play, paid ads with their dates, money and what's left to do, posts on a calendar, emails, website pages, tests, and shops called shown as dots. Under each one, a map shows which specialist does what and who gets it next. Black page with metallic blue and silver. Also: marketing dashboard, content gallery, team map.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Zalando+Sans+Expanded:wght@600;700&display=swap">
+<!-- Files beside this page: team.json (who's on the team, the order of work), work.json (every piece and its status) and now.json (money and counts, never in git).
+     marketing/app/build.py puts them together with the videos and pictures. How to update it: marketing/app/README.md -->
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f3f5f8;--soft:#b9c2cf;--line:#2a313c;--blue:#7eabff;--deep:#0a2f92;--silver:#a5afbc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zalando Sans Expanded","Arial Black",system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.2vw,42px)}h2{font-size:clamp(25px,3.2vw,36px)}h3{font-size:18px}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.band{padding:clamp(24px,3.4vw,52px) max(16px,calc((100vw - 1240px)/2),4vw)}
+
+#top{padding-bottom:0;background:radial-gradient(90% 70% at 34% 62%,#0a2468 0,#040d26 46%,#000 78%)}
+#top>p,#show>p{color:var(--soft);margin-top:8px;max-width:62ch}
+#bar{position:sticky;top:0;z-index:5;background:#000;border-bottom:1px solid var(--line);padding:12px max(16px,calc((100vw - 1240px)/2),4vw)}
+#bar>b{display:block;font:700 17px/1.2 "Zalando Sans Expanded","Arial Black",system-ui,sans-serif;letter-spacing:-.01em}
+#jobs{display:flex;gap:8px;overflow-x:auto;margin:10px calc(-1*max(16px,4vw)) 0;padding:2px max(16px,4vw) 4px;scrollbar-width:none}#jobs button{flex:none}
+#show{background:linear-gradient(#071a4a,#000 460px);min-height:70vh}
+#show h1+*{margin-top:8px}#show h2{font-size:clamp(20px,2.4vw,26px);margin:clamp(34px,4vw,54px) 0 16px}
+figure{margin:0}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--w,250px),1fr));gap:28px 22px;margin-top:26px;align-items:start}
+.row video,.row img{display:block;width:100%;border-radius:18px;background:#0b0f16;box-shadow:0 0 0 1px #3d4653,0 18px 40px #000a}
+.row video{aspect-ratio:9/16;object-fit:cover}
+.row .page img,.row .email img{aspect-ratio:9/16;object-fit:cover;object-position:top}
+.row .email div{aspect-ratio:9/16;overflow-y:auto;border-radius:18px;box-shadow:0 0 0 1px #3d4653}.row .email div img{aspect-ratio:auto;border-radius:0;box-shadow:none}
+.row .wide{grid-column:span 2}.row .wide img{aspect-ratio:auto}
+figcaption{position:relative;padding-top:13px;color:var(--soft);font-size:15px;line-height:1.42}
+figcaption b{display:block;color:var(--ink);font-size:17px;line-height:1.25;margin:9px 0 3px}
+figcaption a,#show p a{color:var(--blue)}
+.st{display:inline-block;padding:4px 11px 5px;border-radius:20px;font-weight:700;font-size:13.5px;line-height:1.2;background:#1a212c;color:#dfe5ec}
+.st.yes{background:#fff;color:#0a2f92}.st.live{background:#1d57d8;color:#fff}.st.hold,.st.stuck{box-shadow:inset 0 0 0 1px #7d8898;background:none}
+.when{font-weight:700;color:var(--blue)}
+.need button{display:grid;grid-template-columns:30px 1fr 20px;gap:12px;align-items:center;width:100%;min-height:52px;padding:11px 4px;border-top:1px solid #ffffff2e;font-weight:600;line-height:1.35}
+.need button:hover{background:#ffffff0d}.need i,.ready i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;display:block}
+.need svg{width:18px;height:18px;fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.days{position:relative;height:118px;margin:34px 0 0}
+.days>u{position:absolute;left:0;right:0;top:46px;height:10px;border-radius:5px;background:#252d39}
+.days>s{position:absolute;top:46px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3f7dff,#1746c0)}
+.days div{position:absolute;top:41px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#000;border:4px solid #a5afbc}
+.days span{position:absolute;left:50%;top:26px;transform:translateX(-50%);width:max-content;max-width:104px;text-align:center;font-size:14px;line-height:1.25;color:var(--soft)}.days span b{display:block;color:var(--ink)}
+.days .today{background:#fff;border-color:#3f7dff;z-index:1}.days .today span,.days .up span{top:auto;bottom:24px}
+.days .end span{left:auto;right:-7px;transform:none;text-align:right}.days .start span{left:-7px;transform:none;text-align:left}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.vs figure{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:20px;align-items:end}
+.vs video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;box-shadow:0 0 0 1px #3d4653;background:#0b0f16;display:block}
+.vs dl{margin:14px 0 0}.vs dt{color:var(--soft);font-size:15px;margin-top:14px}.vs dd{margin:0;font-weight:700;font-size:19px}
+.vs figcaption b{font-size:19px}
+.meter{height:12px;border-radius:6px;background:#252d39;margin-top:7px;overflow:hidden}.meter u{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#3f7dff,#7eabff)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.big{font:700 clamp(40px,6vw,64px)/1 "Zalando Sans Expanded","Arial Black",system-ui,sans-serif;letter-spacing:-.03em}.big small{font:600 17px/1.3 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:0;color:var(--soft);margin-left:8px}
+.ready li{display:grid;grid-template-columns:26px 1fr auto;gap:13px;align-items:center;padding:11px 0;border-top:1px solid var(--line);line-height:1.35}
+.ready .ok{color:#8f9aa8}.ready .ok i{border-color:#1d57d8;background:#1d57d8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11.500l3.500 3.500L16 7.500'/%3E%3C/svg%3E") center/22px}
+.ready em{font-style:normal;font-weight:700;color:var(--blue);font-size:15px}
+.dots66{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px;max-width:960px}.dots66 i{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:var(--g,none)}
+.key{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px}.key span{display:flex;align-items:center;gap:9px}.key i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:var(--g,none)}.key b{font-size:18px}
+.bars li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 44px;gap:14px;align-items:center;padding:9px 0}.bars .meter{margin:0;height:26px;border-radius:8px}.bars .meter u{border-radius:8px}.bars b{font-size:20px;text-align:right}
+.chat{max-width:760px}.chat p{width:fit-content;max-width:86%;padding:11px 16px 12px;border-radius:20px;margin-top:10px;background:#232b37}.chat p.me{margin-left:auto;background:#1d57d8}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:end;margin-top:26px}.ladder div{padding:18px 20px;border-radius:16px;color:#fff;background:linear-gradient(150deg,#1f56d8,#0a2f92)}.ladder div+div{background:linear-gradient(150deg,#2b3f74,#131f42)}.ladder div+div+div{background:#1a212c}.ladder b{display:block;font-size:18px}.ladder span{color:#dbe4f7;font-size:15px;line-height:1.4;display:block}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair img{border-radius:12px}
+.stars{display:flex;gap:10px;margin-top:28px}.stars svg{width:clamp(44px,9vw,84px);fill:none;stroke:#7d8898;stroke-width:1.2;stroke-linejoin:round}
+#jobs button,.pill{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #3d4653;background:#0b0f16;font-weight:600;font-size:15px}
+#jobs button:hover,.pill:hover{border-color:var(--silver)}
+#jobs [aria-pressed=true]{background:linear-gradient(150deg,#3f7dff,#1746c0);border-color:#7eabff;color:#fff}
+
+#work{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:32px}@media(max-width:900px){#work{padding-bottom:0}}
+html{scroll-padding-top:112px}
+#map{position:sticky;top:112px;height:800px}
+#map svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lines path{fill:none;stroke-linecap:round}
+.rest{stroke:#a5afbc;stroke-opacity:.17;stroke-width:1.5}
+.done{stroke:#5b8df0;stroke-opacity:.6;stroke-width:2}
+.live{stroke:#2f6bf0;stroke-opacity:.75;stroke-width:7}
+.dots{stroke:#fff;stroke-width:5;stroke-dasharray:.1 21;animation:go .75s linear infinite}
+.back{stroke:#7d8898;stroke-opacity:.6;stroke-width:6}
+@keyframes go{to{stroke-dashoffset:-21.1}}
+
+.cap{position:absolute;transform:translate(-50%,-50%);font-weight:600;font-size:14px;color:var(--blue);white-space:nowrap;text-shadow:0 0 6px #000}
+.who{position:absolute;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%}
+.who i{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(150deg,#39424f,#141a23 55%,#232b37);box-shadow:inset 0 0 0 1.5px #7d8898,inset 0 9px 14px -8px #dfe6ef99,0 10px 22px #000a;color:#dfe5ec;transition:background .3s,color .3s,box-shadow .3s}
+.who svg,.team svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.who b{position:absolute;font-weight:600;font-size:15px;line-height:1.15;width:max-content;max-width:104px;text-shadow:0 0 6px #000,0 0 3px #000}
+.who.r b{left:calc(var(--d) + 10px);top:50%;transform:translateY(-50%)}
+.who.l b{right:calc(var(--d) + 10px);top:50%;transform:translateY(-50%);text-align:right}
+.who.u b{left:50%;top:calc(var(--d) + 5px);transform:translateX(-50%);text-align:center;font-size:14px}
+.who.dir b{top:calc(50% + 20px);left:50%;transform:translateX(-50%);font-family:"Zalando Sans Expanded",system-ui,sans-serif;font-size:14px;text-shadow:none}
+.who.dir svg{width:38%;height:38%;margin-top:-24px;overflow:visible}
+.who.off i{opacity:.42}.who.off b{color:#8f9aa8}
+.who.on i{background:linear-gradient(150deg,#4c88ff,#1240b4 55%,#2a62e6);color:#fff;box-shadow:inset 0 0 0 1.5px #a9c7ff,inset 0 9px 14px -8px #fff,0 0 0 6px #2f6bf03d,0 0 34px #2f6bf0a8}
+.who:hover i{box-shadow:inset 0 0 0 2px #fff,0 10px 22px #000a}
+#tag{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#04102e;font-weight:700;font-size:14px;line-height:1.2;padding:5px 11px;border-radius:14px;white-space:nowrap;box-shadow:0 4px 16px #000b;pointer-events:none}
+#tag:empty{display:none}
+
+#side{padding-top:22px}
+#side header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#side header h2{font-size:21px;flex:1}
+.ctl{display:flex;gap:6px}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid #3d4653;background:#0b0f16;display:grid;place-items:center}
+.ctl button:hover{border-color:var(--silver)}
+.ctl svg{width:18px;height:18px;fill:currentColor}.ctl #prev svg,.ctl #next svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ctl #play{background:linear-gradient(150deg,#3f7dff,#1746c0);border-color:#7eabff}
+ol{list-style:none;margin:0;padding:0}
+#steps button{display:grid;grid-template-columns:30px 1fr;gap:2px 10px;width:100%;padding:10px 12px;border-radius:14px;color:var(--soft)}
+#steps button:not([aria-current]):hover{background:#ffffff0d}
+#steps em{grid-row:span 2;font-style:normal;font-weight:700;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:#1a212c;color:#dfe5ec}
+#steps strong{color:var(--ink);font-weight:700;line-height:1.3;padding-top:3px}
+#steps span{font-size:15px;line-height:1.42}
+#steps [aria-current]{background:linear-gradient(150deg,#1c4fcb,#0a2f92);color:#dfe9ff}
+#steps [aria-current] em{background:#fff;color:#0a2f92}
+#one p{margin-bottom:16px;color:var(--soft)}
+#one dl{margin:0 0 18px}
+#one dt{font-weight:700;margin-top:14px}
+#one dd{margin:6px 0 0;padding-left:20px;position:relative;color:var(--soft)}
+#one dd::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:#7d8898}
+#one .to dd::before{background:#4c88ff}
+#one dd b{color:var(--ink);font-weight:600}
+#one .row{display:flex;flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}
+
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:14px}
+.group{font-size:22px;color:var(--blue);margin-top:34px}
+.team article{display:grid;grid-template-columns:56px 1fr;gap:0 16px;padding:22px 0;border-top:1px solid var(--line);align-content:start}
+.team i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;grid-row:span 3;color:#dfe5ec;background:linear-gradient(150deg,#39424f,#141a23 55%,#232b37);box-shadow:inset 0 0 0 1.5px #7d8898,inset 0 8px 12px -8px #dfe6ef99}
+.team p{color:var(--soft);margin-top:6px}
+.team p.out{color:var(--blue);font-weight:600}
+#rules{background:linear-gradient(150deg,#1f56d8,#0a2f92 38%,#061f66 70%,#0b349c)}
+#rules>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+#rules li{padding:13px 0;border-top:1px solid #ffffff40}
+#rules ol{margin-top:20px}
+#rules p{margin-top:16px;color:#cfdcff}
+
+@media(max-width:1000px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ #work{display:block}#map{position:relative;top:0;height:770px}
+ #side{position:sticky;bottom:0;z-index:2;margin:10px calc(-1*max(16px,4vw)) 0;padding:12px max(16px,4vw) 8px;background:#070b13;border-top:1px solid #3d4653;border-radius:20px 20px 0 0;max-height:52vh;overflow-y:auto}
+ #side header{margin-bottom:10px}
+ #steps{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+ #steps li{flex:0 0 min(320px,80vw);scroll-snap-align:start;display:flex}
+ #steps button:not([aria-current]){background:#121925}#steps button{align-content:start}
+}
+@media(max-width:620px){
+ #map{height:760px}
+ .team,#rules>div,.two,.vs{grid-template-columns:minmax(0,1fr)}
+ .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.row:has(.pair),.row:has(.email):not(:has(.reel)){grid-template-columns:minmax(0,1fr)}.row figcaption{font-size:14px}.row figcaption b{font-size:16px}.row.play{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:2px 16px 14px}.row.play>*{flex:0 0 74vw;scroll-snap-align:center}
+ .vs figure{grid-template-columns:minmax(0,150px) minmax(0,1fr)}
+ .days span{font-size:13px;max-width:74px}.days{height:132px}
+ .dots66 i{width:27px;height:27px}.bars li{grid-template-columns:minmax(0,104px) minmax(0,1fr) 32px;font-size:15px}
+ .ladder{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"><b>Marketing OS</b><div id="jobs" role="group" aria-label="What to look at"></div></div>
+<main id="show" class="band"></main>
+<section id="top" class="band">
+  <h2>Who makes it, and who gets it next</h2>
+  <p>Watch the job move through your marketing team. Tap anyone to see who they work with.</p>
+  <div id="work">
+    <div id="map"><svg class="lines" aria-hidden="true"></svg><div id="tag" aria-hidden="true"></div></div>
+    <div id="side">
+      <div id="flow">
+        <header><h2 id="name"></h2><div class="ctl">
+          <button id="prev" aria-label="Previous step"><svg viewBox="0 0 18 18"><path d="M11.500 3.500L6 9l5.500 5.500"/></svg></button>
+          <button id="play" aria-label="Pause"></button>
+          <button id="next" aria-label="Next step"><svg viewBox="0 0 18 18"><path d="M6.500 3.500L12 9l-5.500 5.500"/></svg></button>
+        </div></header>
+        <ol id="steps"></ol>
+      </div>
+      <div id="one" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>What each one does</h2>
+  <div id="team"></div>
+</section>
+
+<section id="rules" class="band"><div>
+  <div>
+    <h2>Nothing goes out without your yes</h2>
+    <ol><li>No email, text or message to anyone outside</li><li>No post, ad or website change</li><li>No money spent, and no budget changed</li><li>Nothing that's live gets paused or deleted</li></ol>
+    <p>A yes covers one piece. The next one needs its own.</p>
+  </div>
+  <div>
+    <h2>Private to you</h2>
+    <p>This page shows your ad money and how your calls are going. Don't share its link outside AutomateCo.</p>
+    <p id="asof"></p>
+  </div>
+</div></section>
+
+<script>
+(async () => {
+const get = f => fetch(f).then(r => r.json());
+const [{left: LEFT, right: RIGHT, who: WHO, jobs: JOBS}, WORK, NOW] = await Promise.all([get('team.json'), get('work.json'), get('now.json').catch(() => ({}))]);
+const $ = id => document.getElementById(id), map = $('map'), svg = map.querySelector('svg'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${WHO[k].i}</svg>`, list = a => a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+const uniq = a => [...new Set(a)];
+let job = 'campaign', at = 0, playing = false, timer = 0, seen = false, sel = '', P = {}, C;
+
+for (const k in WHO) map.insertAdjacentHTML('beforeend', `<button class="who ${k}" data-k="${k}"><i>${icon(k)}</i><b>${WHO[k].n}</b></button>`);
+for (const c of [...LEFT, ...RIGHT]) if (c[0] === '#') map.insertAdjacentHTML('beforeend', `<span class="cap" data-c="${c}">${c.slice(1)}</span>`);
+const TABS = [['campaign', 'Everything'], ['reel', 'Reels'], ['ads', 'Paid ads'], ['social', 'Social posts'], ['email', 'Emails'], ['page', 'Website'], ['test', 'Tests'], ['results', 'Results'], ['calls', 'Calling shops'], ['replies', 'Replies'], ['reviews', 'Reviews']];
+for (const k in JOBS) if (!TABS.some(t => t[0] === k)) TABS.push([k, JOBS[k][0]]);
+$('jobs').innerHTML = TABS.filter(t => JOBS[t[0]]).map(([k, n]) => `<button data-j="${k}">${n}</button>`).join('');
+
+// ---- The real work: what each button opens on. Everything comes from work.json and now.json.
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const day = d => { const [y, m, n] = d.split('-').map(Number); return new Date(y, m - 1, n); }, today = new Date(new Date().setHours(0, 0, 0, 0));
+const say = (d, o = {month: 'long', day: 'numeric'}) => day(d).toLocaleDateString('en-US', o), usd = n => '$' + Number(n || 0).toLocaleString('en-US'), num = n => Number(n || 0).toLocaleString('en-US');
+const ALL = WORK.pieces.map((p, i) => [p, i]).sort((a, b) => b[0].made.localeCompare(a[0].made) || a[1] - b[1]).map(a => a[0]), piece = id => ALL.find(p => p.id === id), of = (...k) => ALL.filter(p => k.includes(p.kind));
+const STATUS = {yes: 'Needs your yes', live: 'Live', hold: 'On hold', stuck: 'Can\u2019t send yet', done: 'Finished', running: 'Running'}, chip = k => `<span class="st ${esc(k)}">${STATUS[k] || esc(k)}</span>`;
+const isVideo = p => /\.mp4$/.test(p.file), base = p => 'media/' + p.id;
+const media = p => isVideo(p) ? `<video controls playsinline preload="none" poster="${base(p)}.jpg" src="${base(p)}.mp4" aria-label="${esc(p.name)}, video"></video>` : `<img src="${base(p)}.jpg" alt="${esc(p.name)}: ${esc(p.line)}" loading="lazy">`;
+const card = p => `<figure class="${p.kind} ${p.kind === 'profile' ? 'wide' : ''}">${p.kind === 'email' ? `<div tabindex="0">${media(p)}</div>` : media(p)}<figcaption>${chip(p.status)}<b>${esc(p.name)}</b>${p.secs ? `${p.secs} seconds. ` : ''}${p.use ? `${esc(p.use)}. ` : ''}${esc(p.line)}${p.link ? ` <a href="${esc(p.link)}">Open it</a>` : ''}</figcaption></figure>`;
+const wall = (a, c = '', w = '') => `<div class="row ${c}"${w ? ` style="--w:${w}"` : ''}>${a.map(card).join('')}</div>`;
+const arrow = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5L12 9l-5.500 5.500"/></svg>';
+const need = () => `<div class="need">${WORK.waiting.map(([t, j]) => `<button data-j="${esc(j)}"><i></i>${esc(t)}${arrow}</button>`).join('')}</div>`;
+const SHOPS = NOW.shops || [], COL = ['#fff', '#7eabff', '#3f7dff', '#5d6979', '#2f3947', 'transparent'], look = i => `--c:${COL[i] ?? '#5d6979'}${i === 5 ? ';--g:inset 0 0 0 2px #5d6979' : ''}`, shops = SHOPS.reduce((n, s) => n + s[1], 0);
+const bars = a => { const top = Math.max(1, ...a.map(x => x[1])); return `<ol class="bars">${a.map(([n, v]) => `<li><span>${esc(n)}</span><div class="meter"><u style="width:${v / top * 100}%"></u></div><b>${num(v)}</b></li>`).join('')}</ol>`; };
+
+function calendar() {
+  const D = WORK.ads.dates, a = today < day(D[0][0]) ? today : day(D[0][0]), z = day(D.at(-1)[0]), x = d => Math.max(0, Math.min(100, (d - a) / (z - a) * 100)), over = today > z;
+  return `<div class="days" role="img" aria-label="${D.map(([d, t]) => `${say(d)}: ${esc(t)}`).join('. ')}"><u></u><s style="left:${x(day(WORK.ads.start))}%;width:${x(day(WORK.ads.end)) - x(day(WORK.ads.start))}%"></s>`
+    + (over ? '' : `<div class="today ${x(today) < 8 ? 'start' : ''}" style="left:${x(today)}%"><span><b>Today</b></span></div>`)
+    + D.map(([d, t], i) => `<div class="${i % 2 ? '' : 'up'} ${i === D.length - 1 ? 'end' : ''}" style="left:${x(day(d))}%"><span><b>${say(d, {month: 'short', day: 'numeric'})}</b>${esc(t)}</span></div>`).join('') + '</div>';
+}
+const VIEW = {
+  campaign: () => `<h1>Everything we've made</h1><p>${ALL.length} pieces, newest first. ${of('profile', 'page').filter(p => p.status === 'live').length} are live. No ad or post has gone out yet.</p><h2>Waiting on you</h2>${need()}<h2>The work</h2>${wall(ALL.filter(p => p.kind !== 'profile'), '', '190px')}`,
+  reel: () => `<h1>Your newest reels</h1><p>Press play and turn the sound on.</p>${wall(of('reel'), 'play', '270px')}`,
+  ads: () => {
+    const A = WORK.ads, N = NOW.ads || {}, M = NOW.money, on = Object.values(N).some(n => n.reached > 0), left = A.ready.filter(r => !r[2] && r[1] === 'You').length, wait = today < day(A.start);
+    const title = on ? (today > day(A.end) ? 'The ads are done' : 'Your ads are running') : 'No ads are running yet';
+    return `<h1>${title}</h1><p>${on ? '' : wait ? `The first ones can start ${say(A.start)}, once you\u2019ve done the ${left} things marked \u201cYou\u201d below. ` : ''}Two videos run against each other, and the one more people click wins.</p>${calendar()}
+    <h2>The two ads</h2><div class="vs">${A.versions.map(id => { const p = piece(id), n = N[id] || {}; return `<figure>${media(p)}<figcaption>${chip(on ? 'running' : p.status)}<b>${esc(p.name)}</b>${p.secs} seconds<dl><dt>People who saw it</dt><dd>${num(n.reached)} of the ${num(A.goal)} we need</dd><div class="meter"><u style="width:${Math.min(100, (n.reached || 0) / A.goal * 100)}%"></u></div><dt>People who clicked</dt><dd>${num(n.clicked)}</dd><dt>Spent</dt><dd>${usd(n.spent)}</dd></dl></figcaption></figure>`; }).join('')}</div>
+    <div class="two"><div><h2>Money</h2>${M ? `<p class="big">${usd(M.spent)}<small>spent of ${usd(M.total)}</small></p><div class="meter" style="margin-top:16px"><u style="width:${Math.min(100, M.spent / M.total * 100)}%"></u></div><p style="margin-top:12px;color:var(--soft)">About ${usd(M.day)} a day for two weeks. ${M.agreed ? 'You said yes to this.' : 'This is only a suggestion. You haven\u2019t said yes to it.'}</p>` : '<p>The amounts aren\u2019t loaded.</p>'}
+    <h2>Who sees them</h2><p style="color:var(--soft)">${esc(A.who)} ${esc(A.where)}</p></div>
+    <div><h2>Before they can start</h2><ol class="ready">${A.ready.map(([t, w, ok]) => `<li class="${ok ? 'ok' : ''}"><i></i><span>${esc(t)}</span><em>${ok ? '' : esc(w)}</em></li>`).join('')}</ol></div></div>
+    <h2>Picture ads, on hold</h2>${wall(of('ad'), '', '190px')}`;
+  },
+  social: () => { const P = ALL.filter(p => p.posts).sort((a, b) => a.posts.localeCompare(b.posts)); return `<h1>${P.length} posts ready, none posted</h1><p>These are the days we picked. Each one waits for your yes.</p><div class="row" style="--w:240px">${P.map(p => `<figure><p class="when" style="margin-bottom:10px">${say(p.posts, {weekday: 'short', month: 'long', day: 'numeric'})}</p>${media(p)}<figcaption>${chip(p.status)}<b>${esc(p.name)}</b>${esc(p.line)}</figcaption></figure>`).join('')}</div><h2>Your page</h2><div class="row" style="--w:240px">${of('profile').map(card).join('')}</div>`; },
+  email: () => `<h1>${of('email').length} emails written, none sent</h1><p>Both need a mailing address first, because the law asks for one. Scroll inside each one to read it.</p>${wall(of('email'), '', '270px')}`,
+  page: () => `<h1>Your website</h1><p>How each page looks on a phone.</p>${wall(of('page'), '', '240px')}`,
+  test: () => { const T = WORK.tests; return `<h1>${T.ladder[0][1] ? `${T.ladder[0][1]} things proven` : 'Nothing is proven yet'}</h1><p>${T.ladder[0][1] ? '' : 'The first real answer comes from the two videos. Until then these are good guesses.'}</p><div class="ladder">${T.ladder.map(([n, v, t], i) => `<div><p class="big">${num(v)}</p><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div><h2>The tests</h2><div class="row" style="--w:300px">${T.cards.map(c => `<figure><div class="pair">${c.pieces.map(id => `<img src="${base(piece(id))}.jpg" alt="${esc(piece(id).name)}" loading="lazy">`).join('')}</div><figcaption>${chip(c.status)}<b>${esc(c.name)}</b>${esc(c.when)}</figcaption></figure>`).join('')}</div>`; },
+  results: () => { const N = Object.values(NOW.ads || {}), t = k => N.reduce((n, x) => n + (x[k] || 0), 0), talked = SHOPS.slice(0, 4).reduce((n, s) => n + s[1], 0), called = talked + (SHOPS[4]?.[1] || 0);
+    return `<h1>${t('reached') ? 'How it\u2019s going' : 'Only phone calls have results so far'}</h1><p>${t('reached') ? '' : 'No ad, post or email has gone out, so those are all at zero.'}</p><div class="two"><div><h2>Phone calls</h2>${SHOPS.length ? bars([['Shops called', called], ['Someone picked up', talked], ['Interested', SHOPS[0][1]]]) : '<p>The counts aren\u2019t loaded.</p>'}</div><div><h2>Ads</h2>${bars([['Saw an ad', t('reached')], ['Clicked', t('clicked')], ['Signed up', NOW.signups || 0]])}</div></div>`; },
+  calls: () => SHOPS.length ? `<h1>${num(shops - SHOPS[5][1])} of ${num(shops)} shops called</h1><p>Every dot is one HVAC shop on your list.</p><div class="dots66" role="img" aria-label="${SHOPS.map(([n, v]) => `${esc(n)}: ${v}`).join(', ')}">${SHOPS.map(([, v], i) => `<i style="${look(i)}"></i>`.repeat(v)).join('')}</div><div class="key">${SHOPS.map(([n, v], i) => `<span><i style="${look(i)}"></i><b>${num(v)}</b>${esc(n)}</span>`).join('')}</div>` : '<h1>Calling shops</h1><p>The counts aren\u2019t loaded.</p>',
+  replies: () => `<h1>${(NOW.people || []).length ? 'Someone is waiting to hear from you' : 'Nobody is waiting'}</h1><p>Names and numbers stay in Airtable.</p><ol class="ready" style="margin-top:22px">${(NOW.people || []).map(([t, w]) => `<li><i></i><span><b>${esc(t)}</b></span><em>${w === 'now' ? 'Call today' : 'Check'}</em></li>`).join('')}</ol><h2>Answers ready to use</h2><div class="chat">${WORK.answers.map(([q, a]) => `<p>${esc(q)}</p><p class="me">${esc(a)}</p>`).join('')}</div>`,
+  reviews: () => `<h1>No reviews yet</h1><p>Your Facebook page shows none. We ask each customer once, right after the AI books their first job.</p><div class="stars" aria-hidden="true">${'<svg viewBox="0 0 24 24"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.500 1.200 6.400L12 17.300l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg>'.repeat(5)}</div>`,
+};
+const open = () => { $('show').innerHTML = (VIEW[job] || (() => `<h1>${esc(JOBS[job][0])}</h1>`))(); };
+$('show').addEventListener('play', e => { for (const v of document.querySelectorAll('video')) if (v !== e.target) v.pause(); }, true);
+$('asof').textContent = NOW.asof ? `Money and counts are from ${say(NOW.asof, {month: 'long', day: 'numeric', year: 'numeric'})}. They change when Claude updates this page.` : '';
+
+const person1 = k => `<article><i>${icon(k)}</i><h3>${WHO[k].n}</h3><p>${WHO[k].d}</p><p class="out">Hands over: ${WHO[k].o[0].toLowerCase() + WHO[k].o.slice(1)}</p></article>`, teams = [['In charge', ['dir', 'reviewer']]];
+for (const k of [...LEFT, ...RIGHT]) k[0] === '#' ? teams.push([k.slice(1), []]) : k !== 'reviewer' && teams.at(-1)[1].push(k);
+$('team').innerHTML = teams.map(([n, a]) => `<h3 class="group">${n}</h3><div class="team">${a.map(person1).join('')}</div>`).join('');
+
+function place() {
+  const W = map.clientWidth, H = map.clientHeight, small = W < 600, r = small ? 24 : 30, side = small ? W / 2 - 46 : Math.min(W / 2 - r - 116, 300);
+  C = {x: W / 2, y: H / 2}; P = {};
+  P.dir = {...C, r: small ? 46 : 60}; P.you = {x: C.x, y: small ? 48 : 54, r: small ? 29 : 36}; P.out = {x: C.x, y: H - (small ? 62 : 70), r: small ? 29 : 36};
+  for (const [a, s] of [[RIGHT, 1], [LEFT, -1]]) {
+    const size = k => k[0] === '#' ? .42 : 1, unit = (H - (small ? 14 : 8)) / a.reduce((n, k) => n + size(k), 0); let y = small ? 2 : 4;
+    for (const k of a) {
+      const h = size(k) * unit, mid = y + h / 2 - (small && k[0] !== '#' ? 9 : 0), v = (mid - C.y) / (H / 2), x = C.x + s * side * (small ? 1 : .74 + .26 * Math.cos(v * 1.45)); y += h;
+      if (k[0] === '#') { const c = map.querySelector(`[data-c="${k}"]`); c.style.left = x + 'px'; c.style.top = mid + (small ? 4 : 6) + 'px'; } else P[k] = {x, y: mid, r, s};
+    }
+  }
+  for (const el of map.querySelectorAll('.who')) {
+    const k = el.dataset.k, p = P[k];
+    el.style.cssText = `left:${p.x}px;top:${p.y}px;--d:${p.r * 2}px`;
+    el.classList.remove('r', 'l', 'u'); if (k !== 'dir') el.classList.add(small || k === 'out' ? 'u' : p.s === -1 ? 'l' : 'r');
+  }
+  draw();
+}
+const pt = (a, c, b, t) => ({x: (1-t)*(1-t)*a.x + 2*t*(1-t)*c.x + t*t*b.x, y: (1-t)*(1-t)*a.y + 2*t*(1-t)*c.y + t*t*b.y});
+function curve(f, t) {
+  const small = map.clientWidth < 600, spot = k => small && P[k].s ? {x: P[k].x - P[k].s * (P[k].r + 4), y: P[k].y} : P[k];
+  let a = spot(f), b = spot(t), dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), c = {x: (a.x + b.x) / 2 - dy / len * len * .1, y: (a.y + b.y) / 2 + dx / len * len * .1};
+  if (f !== 'dir' && t !== 'dir') {
+    const pull = P[f].s !== P[t].s ? 0 : small ? (a.y < b.y ? .42 : .6) : (a.y < b.y ? .3 : .5) * Math.min(1, len / 260); c = {x: c.x + (C.x - c.x) * pull, y: c.y};
+    for (let n = 0; n < 12; n++) {
+      let m = {d: 1e9}; for (let u = .05; u < 1; u += .05) { const p = pt(a, c, b, u), d = Math.hypot(p.x - C.x, p.y - C.y); if (d < m.d) m = {d, p}; }
+      const gap = P.dir.r + (small ? 16 : 30) - m.d; if (gap <= 0) break;
+      let ux = (m.p.x - C.x) / (m.d || 1), uy = (m.p.y - C.y) / (m.d || 1); if (f === 'you') { ux = 1; uy = 0; }
+      c = {x: c.x + ux * (gap * 1.6 + 6), y: c.y + uy * (gap * 1.6 + 6)};
+    }
+  }
+  const cut = (p, r) => { const l = Math.hypot(c.x - p.x, c.y - p.y) || 1; return {x: p.x + (c.x - p.x) / l * r, y: p.y + (c.y - p.y) / l * r}; };
+  const A = cut(a, small && P[f].s ? 0 : P[f].r + 5), B = cut(b, small && P[t].s ? 2 : P[t].r + 5);
+  return {d: `M${A.x} ${A.y}Q${c.x} ${c.y} ${B.x} ${B.y}`, at: u => pt(A, c, B, u)};
+}
+// Puts the label on a moving line, at the spot that covers the least of the people and their names.
+function tagAt(lines, text) {
+  const T = $('tag'), W = map.clientWidth, o = map.getBoundingClientRect(); T.textContent = text;
+  const w = T.offsetWidth / 2, h = T.offsetHeight / 2, boxes = [...map.querySelectorAll('.who i,.who b,.cap')].map(e => e.getBoundingClientRect());
+  let best = {cost: 1e9};
+  for (const l of lines) for (let u = .14; u < .9; u += .04) {
+    const p = l.at(u);
+    for (const dx of [0, -.4, .4, -.8, .8]) for (const dy of [0, -14, 14]) {
+      const x = Math.max(w, Math.min(W - w, p.x + dx * w)), y = p.y + dy; let cost = Math.abs(u - .5) * 30 + Math.abs(dx) * 12 + Math.abs(dy) * .4;
+      for (const b of boxes) { const ix = Math.min(x + w + 5, b.right - o.left) - Math.max(x - w - 5, b.left - o.left), iy = Math.min(y + h + 4, b.bottom - o.top) - Math.max(y - h - 4, b.top - o.top); if (ix > 0 && iy > 0) cost += 40 + ix * iy; }
+      if (cost < best.cost) best = {cost, x, y};
+    }
+  }
+  T.style.left = best.x + 'px'; T.style.top = best.y + 'px';
+}
+const steps = () => JOBS[job][1];
+function draw() {
+  if (!C) return;
+  const all = steps(), line = (e, c) => `<path class="${c}" d="${curve(...e).d}"/>`, seen = {};
+  let h = '', on = [], used, tag = '';
+  if (sel) {
+    const E = links(sel); used = uniq([sel, ...E.in.map(e => e[0]), ...E.to.map(e => e[0])]); on = [sel];
+    h = E.in.map(e => line([e[0], sel], 'back') + line([e[0], sel], 'dots')).join('') + E.to.map(e => line([sel, e[0]], 'live') + line([sel, e[0]], 'dots')).join('');
+  } else {
+    used = uniq(all.flatMap(s => s[0].flat())); const now = all[at];
+    all.forEach((s, i) => s[0].forEach(e => { if (i !== at) seen[e] = seen[e] === 'done' || i < at ? 'done' : 'rest'; }));
+    now[0].forEach(e => delete seen[e]);
+    h = Object.entries(seen).map(([e, c]) => line(e.split(','), c)).join('') + now[0].map(e => line(e, 'live') + line(e, 'dots')).join('');
+    on = now[0].flat(); tag = now[1];
+    tagAt(now[0].map(e => curve(...e)), tag);
+  }
+  if (sel) $('tag').textContent = '';
+  svg.innerHTML = h;
+  for (const el of map.querySelectorAll('.who')) { const k = el.dataset.k; el.classList.toggle('on', on.includes(k)); el.classList.toggle('off', !used.includes(k)); }
+}
+function links(k) {
+  const o = {in: {}, to: {}, jobs: []};
+  for (const j in JOBS) for (const s of JOBS[j][1]) for (const [a, b] of s[0]) {
+    if (a === k) (o.to[b] ??= []).push(s[1]); if (b === k) (o.in[a] ??= []).push(s[1]);
+    if (a === k || b === k) o.jobs.push(j);
+  }
+  return {in: Object.entries(o.in), to: Object.entries(o.to), jobs: uniq(o.jobs)};
+}
+const ends = s => { const g = s[0], a = uniq(g.map(e => WHO[e[0]].n)), b = uniq(g.map(e => WHO[e[1]].n));
+  return g.length === 2 && g[0][1] === g[1][0] ? (g[0][0] === g[1][1] ? `${a[0]} ⇄ ${b[0]}` : `${WHO[g[0][0]].n} → ${WHO[g[0][1]].n} → ${WHO[g[1][1]].n}`) : `${list(a)} → ${list(b)}`; };
+function show(first) {
+  $('flow').hidden = !!sel; $('one').hidden = !sel;
+  for (const b of $('jobs').children) b.setAttribute('aria-pressed', !sel && b.dataset.j === job);
+  if (first && !sel) { const t = $('jobs').querySelector('[aria-pressed=true]'); $('jobs').scrollLeft = t.offsetLeft - $('jobs').offsetLeft - ($('jobs').clientWidth - t.offsetWidth) / 2; }
+  if (first) { $('name').textContent = JOBS[job][0]; $('steps').innerHTML = steps().map((s, i) => `<li><button data-i="${i}"><em>${i + 1}</em><strong>${ends(s)}</strong><span>${s[2]}</span></button></li>`).join(''); }
+  [...$('steps').children].forEach((li, i) => { const b = li.firstChild; i === at ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+  const S = $('steps'), li = S.children[at]; if (S.scrollWidth > S.clientWidth + 4) S.scrollTo({left: li.offsetLeft - S.children[0].offsetLeft, behavior: still || first ? 'auto' : 'smooth'});
+  $('play').innerHTML = `<svg viewBox="0 0 18 18"><path d="${playing ? 'M4 3h3.500v12H4zM10.500 3H14v12h-3.500z' : 'M5 2.500v13L15.500 9z'}"/></svg>`; $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  draw(); clearTimeout(timer);
+  if (playing && !sel) timer = setTimeout(() => { if (at < steps().length - 1) { at++; } else { playing = false; } show(); }, 3600);
+}
+function pick(j, go) { const fresh = j !== job; job = j; at = 0; sel = ''; playing = !still && go && seen; if (fresh) open(); show(true); }
+function person(k) {
+  sel = k; playing = false; const E = links(k), w = WHO[k], part = (t, c, a) => a.length ? `<dl class="${c}"><dt>${t}</dt>${a.map(([n, l]) => `<dd><b>${WHO[n].n}</b>: ${uniq(l).join(', ')}</dd>`).join('')}</dl>` : '';
+  $('one').innerHTML = `<header><h2>${w.n}</h2></header><p>${w.d}</p>${part('Gets from', 'in', E.in)}${part('Hands to', 'to', E.to)}<dl><dt>Watch a job they're in</dt></dl><div class="row">${E.jobs.map(j => `<button class="pill" data-j="${j}">${JOBS[j][0]}</button>`).join('')}</div>`;
+  show(); $('side').scrollTop = 0;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.j) { const map = b.closest('#one'); pick(b.dataset.j, true); history.replaceState(null, '', '#' + job); if (!map) scrollTo({top: 0}); }
+  else if (b.dataset.k) b.dataset.k === sel ? pick(job) : person(b.dataset.k);
+  else if (b.dataset.i) { at = +b.dataset.i; playing = false; show(); }
+  else if (b.id === 'play') { playing = !playing; if (playing && at === steps().length - 1) at = 0; show(); }
+  else if (b.id === 'prev' || b.id === 'next') { at = Math.max(0, Math.min(steps().length - 1, at + (b.id === 'next' ? 1 : -1))); playing = false; show(); }
+});
+const fromHash = () => { const h = location.hash.slice(1); if (JOBS[h] && h !== job) pick(h, true); };
+addEventListener('hashchange', fromHash);
+open(); show(true); fromHash();
+// The team map only starts moving once it's on the screen.
+const inView = new IntersectionObserver(([x]) => { if (x.isIntersecting && !seen) { seen = true; if (!still && !sel) { playing = true; show(); } } }, {threshold: .35}); inView.observe(map);
+const sizes = new ResizeObserver(place); sizes.observe(map);
+document.fonts?.ready.then(place);
+})().catch(() => { document.getElementById('jobs').textContent = "The page didn't load. Reload it to try again."; });
+</script>
+</body>
+</html>

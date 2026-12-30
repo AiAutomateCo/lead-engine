@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Facebook page cover, 1640x720</title>
+<!-- Computers cut a little off the top and bottom, phones cut 180 off each side: everything that matters stays inside x 180-1460, y 48-672.
+     The profile picture covers the bottom left corner, so no words go there. Picture and words come from the Hands full ad (campaigns/2027-01-hands-full).
+     node marketing/studio/render.mjs marketing/facebook-page/cover.html --out marketing/facebook-page/cover.png --size 1640x720 -->
+<link rel="stylesheet" href="/marketing/studio/brand.css">
+<style>
+  .scene-pic { position: absolute; left: 590px; top: -528px; width: 1080px; height: 1920px; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #000 590px, rgba(0, 0, 0, .55) 700px, transparent 860px), linear-gradient(transparent 80%, rgba(0, 0, 0, .55)); }
+  .phone { overflow: visible; box-shadow: 0 0 150px 10px rgba(58, 120, 247, .34), 0 0 40px rgba(58, 120, 247, .30); }
+  .phone::after { border-radius: 61px; }
+  .logo { position: absolute; left: 228px; top: 72px; height: 42px; }
+  h1 { position: absolute; left: 225px; top: 150px; font-size: 70px; line-height: 1.02; white-space: nowrap; }
+  .line { position: absolute; left: 228px; top: 392px; font-size: 33px; font-weight: 650; line-height: 1.25; }
+  .eg { left: 1204px; top: 496px; font-size: 28px; }
+</style>
+<body>
+<img class="scene-pic" src="/marketing/campaigns/2027-01-hands-full/scene.jpg" alt="">
+<div class="shade"></div>
+<div class="phone" data-part="ring"></div>
+<p class="eg">Example call</p>
+<img class="logo" src="/marketing/studio/logo.svg" alt="AutomateCo">
+<h1>Let it ring.<br><em>Finish the<br>furnace.</em></h1>
+<p class="line">Our AI answers, books<br>the job and texts you.</p>
+<script src="/marketing/studio/parts.js"></script>
+<script>
+  // Fit the drawn screen to the phone in the picture, the same way ad.html does.
+  const LEFT = 590, TOP = -528, W = 400, H = 850;
+  fetch("/marketing/campaigns/2027-01-hands-full/scene-phone.json").then((r) => r.json()).then((s) => {
+    const [a, b, c, d] = ["topLeft", "topRight", "bottomRight", "bottomLeft"].map((k) => [s[k][0] + LEFT, s[k][1] + TOP]);
+    const sx = a[0] - b[0] + c[0] - d[0], sy = a[1] - b[1] + c[1] - d[1], dx1 = b[0] - c[0], dx2 = d[0] - c[0], dy1 = b[1] - c[1], dy2 = d[1] - c[1];
+    const k = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / k, h = (dx1 * sy - sx * dy1) / k;
+    const m = [b[0] - a[0] + g * b[0], d[0] - a[0] + h * d[0], a[0], b[1] - a[1] + g * b[1], d[1] - a[1] + h * d[1], a[1], g, h];
+    document.querySelector(".phone").style.transform = `matrix3d(${m[0] / W},${m[3] / W},0,${m[6] / W},${m[1] / H},${m[4] / H},0,${m[7] / H},0,0,1,0,${m[2]},${m[5]},0,1)`;
+  });
+</script>

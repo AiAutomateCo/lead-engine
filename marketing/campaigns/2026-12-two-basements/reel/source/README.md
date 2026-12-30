@@ -2,9 +2,8 @@
 
 Run everything from this folder. `../layers`, `../dolly`, `../timeline.js` and `../mix.wav` are what the page uses.
 
-**Sound**: `python voices.py`, then `python words.py takes/*.wav` (finds when each word is said), then `python mix.py`.
-The cut points in `mix.py` count words in these takes. If the script changes, check them. The takes themselves aren't saved here.
-Making them again gives the same words and voice description, but not exactly the same reading.
+**Sound**: `python mix.py`. The voices are our fixed cast in `marketing/studio/voices/`; only his lines for this reel are here, in `takes/`. For new lines, use
+`marketing/studio/voice.py --voice boy`, then `marketing/studio/voices/words.py` to find when each word is said. The cut points in `mix.py` count words, so check them.
 
 **Pictures**: Python 3.13 with `pip install bpy OpenEXR pillow numpy`, then `python assets.py` once.
 

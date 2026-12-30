@@ -1,0 +1,26 @@
+{
+ "about": "Corners of the phone's screen in scene.jpg, in pixels from the top left (same in scene-dark.jpg and scene-near.png; multiply by 1.5 for scene-big.jpg). cornerRadius is a share of the width of the screen.",
+ "picture": [
+  1080,
+  1920
+ ],
+ "topLeft": [
+  145.08,
+  598.99
+ ],
+ "topRight": [
+  417.25,
+  609.78
+ ],
+ "bottomRight": [
+  430.45,
+  1177.98
+ ],
+ "bottomLeft": [
+  142.32,
+  1185.1
+ ],
+ "screenAspect": 0.4702,
+ "cornerRadius": 0.1541,
+ "near": "scene-near.png: brightness / 255 * 4 = 1 / distance in metres. Phone about 0.56, furnace about 0.15."
+}

@@ -1,0 +1,20 @@
+{
+ "boy": {
+  "who": "The narrator, in every video",
+  "said": "Both hands in a furnace. Guess what's ringing. Leave it... our AI picks up. Job's booked. You never stood up. Don't believe me? Call it. Pretend your heat's out.",
+  "made_from": "A man in his thirties with a low, smooth, confident voice. American, Midwestern. Upbeat and quick, plenty of energy, a grin in his voice, lively ups and downs, like giving a friend a good tip on his way out the door. Conversational, normal volume, close to the microphone. Not an announcer.",
+  "seed": 12
+ },
+ "girl": {
+  "who": "Our AI receptionist, whenever she's heard",
+  "said": "Thanks for calling Maple Heating. What's going on? Oh no. I can have someone there tonight, at ten thirty. Does that work?",
+  "made_from": "A friendly woman in her thirties answering the phone at a small business. American. Calm, warm and helpful, natural and quick, not salesy.",
+  "seed": 31
+ },
+ "caller": {
+  "who": "The customer on the other end of the phone",
+  "said": "Hi, um... our furnace just quit. It's freezing in here. Oh, yes. Yes, please. Thank you.",
+  "made_from": "A woman in her forties calling from a freezing house at night. American. Tired, cold and a little worried, slightly shaky, speaking naturally on the phone.",
+  "seed": 41
+ }
+}

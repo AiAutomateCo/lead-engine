@@ -1,16 +1,16 @@
 """Makes a natural voiceover from a text file, one spoken line per row.
 
-    python3 marketing/studio/voice.py lines.txt --out voice.wav [--voice warm] [--take 1]
+    python3 marketing/studio/voice.py lines.txt --out voice.wav [--voice boy] [--take 1]
 
 Writes voice.wav, and voice.js beside it with each line's start and end time for the captions.
 "spoken words | shown words" lets the caption differ from what's said, for phone numbers:
 "seven oh eight, two eight six... | (708) 286-5133". A blank row makes a longer pause.
 
-The whole script is read in one take, so it flows the way a person talks. Every --take is a different reading, and
-sometimes a slightly different voice: make two or three and keep the best. Allow about ten minutes for each minute of speech.
+The whole script is read in one take, so it flows the way a person talks. Every --take is a different
+reading by the same person: make two or three and keep the best. Allow about ten minutes for each minute of speech.
 
---voice is one of the names in VOICES below, or your own description of the speaker in plain English. Describe an age,
-a place, a mood and a way of talking. Never name or describe a real person: we don't copy anyone's voice.
+--voice is boy, girl or caller: the fixed cast in marketing/studio/voices/. The tool copies their saved recordings, so they sound like
+the same people in every video. A new voice needs the owner's yes. Never use a recording of a real person: we don't copy anyone's voice.
 
 The voice is Qwen3-TTS (Apache 2.0 licence, fine for ads). It runs on this computer; the first run downloads about 6 GB.
 """
@@ -26,14 +26,8 @@ import venv
 
 CACHE = pathlib.Path.home() / ".cache" / "automateco-voice"
 NEEDS = ["qwen-tts==0.1.1", "torch==2.9.1", "torchaudio==2.9.1", "soundfile", "faster-whisper"]
-VOICES = {
-    "warm": "A man in his sixties with a deep, warm, slightly gravelly voice. American, Midwestern. Unhurried and relaxed, with a dry "
-            "sense of humor, like telling a friend a story late at night. Natural pauses, conversational, close to the microphone. Not an announcer.",
-    "trade": "A man in his late forties, a Chicago tradesman with a low, slightly rough voice. Plain spoken, wry and confident. Talks the way "
-             "a real person talks to a friend, relaxed, with a hint of a smile. Not an announcer.",
-    "desk": "A friendly woman in her thirties answering the phone at a small business. American. Calm, warm and helpful, natural and quick, not salesy.",
-    "caller": "A woman in her forties calling from a freezing house at night. American. Tired, cold and a little worried, speaking naturally on the phone.",
-}
+CAST = pathlib.Path(__file__).resolve().parent / "voices"
+VOICES = json.loads((CAST / "cast.json").read_text())
 
 
 def set_up():
@@ -85,7 +79,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("lines", type=pathlib.Path)
     p.add_argument("--out", type=pathlib.Path, required=True)
-    p.add_argument("--voice", default="warm")
+    p.add_argument("--voice", choices=VOICES, default="boy")
     p.add_argument("--take", type=int, default=1)
     a = p.parse_args()
     set_up()
@@ -110,9 +104,10 @@ def main():
         sys.exit(f"No lines to say in {a.lines}")
 
     torch.manual_seed(a.take)
-    model = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.float32)
+    model = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32)
     limit = int(12.5 * (len(script) / 9 + 4))  # stops a take that never finishes
-    sound, rate = model.generate_voice_design(text=script.strip(), language="English", instruct=VOICES.get(a.voice, a.voice), max_new_tokens=limit)
+    person = model.create_voice_clone_prompt(ref_audio=sf.read(CAST / f"{a.voice}.flac", dtype="float32"), ref_text=VOICES[a.voice]["said"])
+    sound, rate = model.generate_voice_clone(text=script.strip(), language="English", voice_clone_prompt=person, max_new_tokens=limit)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     sf.write(a.out, sound[0], rate)
 

@@ -6,6 +6,9 @@ The rest is the same every time. The picture: a snowy night, two houses cut away
 wrench in hand. In the other, the furnace is out and a phone is ringing. Under it: "Our AI answers the call you can't get to. Call it and
 pretend your heat's out. (708) 286-5133. Two weeks free."
 
+That was the small text when the six lines were compared on December 24, the same under all of them. On December 25 it changed to match every other ad: "Our AI answers,
+books the job and texts you. Call the demo, pretend your heat's out. Nobody's coming. (708) 286-5133. Two weeks free. No contract, no card."
+
 | Letter | First line |
 | --- | --- |
 | A | Answered or not, Google can bill you for Local Services Ads calls. |
