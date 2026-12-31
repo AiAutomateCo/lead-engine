@@ -12,7 +12,7 @@ AutomateCo, Chicago, IL. https://www.automateco.org
 | AI receptionist | $450 a month | Answers after hours and when the owner is busy, in the company's name. Uses their prices and open slots, books the job, texts the details. Includes text-back |
 | Missed-call text-back | $250 a month | Every missed call gets a text within seconds, from the business's own number |
 | Websites | Quoted on a call | Built to get people to call or book |
-| Add-ons | From $100 | Google review requests, past-customer campaigns ($100 per booked job), website chat |
+| Follow-up automation (was "Add-ons") | From $100 | Google review requests, past-customer campaigns ($100 per booked job), website chat |
 
 **The offer:** two weeks free. No contract, no card, keep your number.
 
@@ -45,7 +45,9 @@ in. The answers are in the questions on the home page and `/hvac`.
 Like a sharp local tradesperson, not a software company. Short sentences. Concrete scenes: 9pm, furnace out, phone ringing.
 Say "answers your calls and books the job", not "AI-powered solution". No hype words, no exclamation marks, no emoji in ads.
 
-The home page line: "Stop losing jobs to missed calls." It replaced "You close at five. Your phone doesn't.", which the owner said sounds like
+The home page line: "Stop losing customers to busywork." with "AI automation for Chicago small businesses" right under it. The owner asked on December 31, 2026 for
+the home page to sell AI automation as a whole, with the AI receptionist as one part of it. `/hvac` and the HVAC ads still lead with the receptionist. "Stop losing
+jobs to missed calls." came before it, and that one replaced "You close at five. Your phone doesn't.", which the owner said sounds like
 AI, so don't use that one or others built like it (two short matching sentences with a twist). Also on the site: "It's 9pm. The heat's out. Who's answering your phone?" ·
 "Every missed call is a job for the shop down the street."
 

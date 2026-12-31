@@ -4,7 +4,7 @@ import { setBusiness, useBusiness } from "./business";
 
 // Every button that leads to the booking section. It says what the visitor gets,
 // and carries what they were looking at, so the section below talks about the same thing.
-export default function Cta({ interest = "receptionist", className = "btn", children, onClick }) {
+export default function Cta({ interest = "automation", className = "btn", children, onClick }) {
   return (
     <a className={className} href="#book" onClick={() => { setBusiness({ interest }); onClick?.(); }}>{children}</a>
   );

@@ -52,7 +52,7 @@ export default function LeadForm() {
     <form className="lead" onSubmit={onSubmit}>
       <fieldset className="kinds wide">
         <legend>What are you interested in?</legend>
-        {[["receptionist", "AI receptionist"], ["website", "A website"], ["both", "Both"]].map(([v, l]) => (
+        {[["automation", "AI automation"], ["website", "A website"], ["both", "Both"]].map(([v, l]) => (
           <label key={v}>
             <input type="radio" name="interest" value={v} checked={interest === v} onChange={() => setBusiness({ interest: v })} />
             <span>{l}</span>

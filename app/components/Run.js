@@ -88,7 +88,7 @@ export default function Run() {
   return (
     <div className="run" ref={root}>
       <div className="run-setup">
-        <h2>Watch it take a call</h2>
+        <h2>See the AI handle a call</h2>
         <label className="field">
           Your business name
           <input value={name} onChange={(e) => setBusiness({ name: e.target.value })} placeholder={type.name} maxLength={40} autoComplete="organization" />

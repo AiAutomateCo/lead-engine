@@ -30,13 +30,13 @@ export default function How() {
           <div className="bars" aria-hidden="true">{bars(1)}</div>
           <p className="span">15 minutes</p>
           <h3>We set it up together</h3>
-          <p>It goes on the number you already have, with your prices, your hours and your open slots.</p>
+          <p>Tell us which jobs you want automated. We set them up with the number you already have, your prices, your hours and your open slots.</p>
         </li>
         <li>
           <div className="bars" aria-hidden="true">{bars(14)}</div>
           <p className="span">14 days</p>
-          <h3>It takes real calls, free</h3>
-          <p>It only picks up when you can&apos;t. You get a summary of every call, so you can judge it on your own customers.</p>
+          <h3>It does real work, free</h3>
+          <p>It handles real customers while you&apos;re busy. You get a summary of every call, so you can judge it for yourself.</p>
         </li>
         <li>
           <button type="button" className="lever" role="switch" aria-checked={keep} aria-label="Keep it after the two weeks" onClick={() => setKeep(!keep)}>
@@ -46,7 +46,7 @@ export default function How() {
           <h3>You decide</h3>
           <p aria-live="polite">
             {keep
-              ? "Leave it on and pay by the month, starting at $250. Cancel any time."
+              ? "Leave it on and pay only for what you keep. Cancel any time."
               : "Switch it off and you owe nothing. There's no contract to get out of."}
           </p>
         </li>

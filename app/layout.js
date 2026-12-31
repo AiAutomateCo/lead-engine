@@ -8,9 +8,9 @@ import { SITE_URL } from "./site-url";
 const display = localFont({ src: "./fonts/display.woff2", variable: "--font-display", weight: "200 900", preload: false });
 const body = localFont({ src: "./fonts/body.woff2", variable: "--font-body", weight: "100 900" });
 
-const title = "AutomateCo, AI Receptionist for Chicago Small Businesses";
+const title = "AutomateCo, AI Automation for Chicago Small Businesses";
 const description =
-  "An AI receptionist that answers your business calls after hours and when you're busy, books the appointment, and texts you the details. Missed-call text-back and websites too. Two weeks free.";
+  "AI automation that answers your calls, books appointments, texts back missed calls, asks for Google reviews and follows up with past customers. Two weeks free. We build websites too.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

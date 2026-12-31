@@ -92,8 +92,8 @@ export default function Services({ look }) {
   return (
     <section className="services wrap" id="services" ref={root}>
       <header className="head">
-        <h2>What we run for you</h2>
-        <p>Every plan starts with two free weeks. No contract, no card.</p>
+        <h2>Services and prices</h2>
+        <p>Automation starts with two free weeks. No contract, no card. Websites are quoted on a call.</p>
       </header>
       <ol className="plates">
         {SERVICES.map(({ id, name: title, price, per, text, note, cta }) => {
@@ -116,7 +116,7 @@ export default function Services({ look }) {
                     <input value={name} onChange={(e) => setBusiness({ name: e.target.value })} placeholder={type.name} maxLength={40} autoComplete="organization" />
                   </label>
                 )}
-                <Cta interest={id === "website" ? "website" : "receptionist"}>{cta}</Cta>
+                <Cta interest={id === "website" ? "website" : "automation"}>{cta}</Cta>
               </div>
               <div className="plate-art"><div data-depth="22"><Art /></div></div>
               <span className="plate-shade" aria-hidden="true" />

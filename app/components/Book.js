@@ -60,8 +60,8 @@ export default function Book({ demoNumber, demoTel, look }) {
           <p>Pick a time for a 15-minute call. Tell us about your business and what you want the site to do, and we&apos;ll give you a price.</p>
         ) : (
           <>
-            <p>Pick a time for a 15-minute call. We&apos;ll set it up on the number you already have, and it starts taking the calls you miss.</p>
-            <p>Keep it only if it books you work. No contract, no card.</p>
+            <p>Pick a time for a 15-minute call. Tell us what you want off your plate, and we&apos;ll set it up on the number you already have.</p>
+            <p>Keep it only if it&apos;s worth it to you. No contract, no card.</p>
           </>
         )}
       </div>

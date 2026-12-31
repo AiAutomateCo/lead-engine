@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import Automations from "./Automations";
 import BackToTop from "./BackToTop";
 import Book from "./Book";
 import Calculator from "./Calculator";
@@ -30,10 +31,11 @@ const THEME = `(()=>{let t;try{t=localStorage.getItem("theme")}catch{}document.d
 const DARK_ONLY = `document.documentElement.dataset.theme="dark"`;
 
 const QUESTIONS = [
-  ["Do I have to change my phone number?", "No. Your number stays the same. Calls you can't pick up forward to the receptionist."],
+  ["What can you automate?", "Answering calls, booking appointments, texting back missed calls, asking for Google reviews, following up with past customers, and answering questions on your website. Start with one, or use several."],
+  ["Do I have to change my phone number?", "No. Your number stays the same. Calls you can't pick up forward to the AI."],
   ["Will callers know it's AI?", "It answers in your company's name. If someone asks, it says it's your AI assistant, and anyone who wants a person gets a callback from you."],
   ["What if it doesn't know the answer?", "It only uses your prices, your hours and your open slots. If it's unsure about something, it says you'll call back. You get a summary of every call."],
-  ["What does it cost after the two weeks?", "Missed-call text-back is $250 a month. The AI receptionist is $450 a month and includes text-back. Add-ons start at $100. There's no contract, and you can cancel any time."],
+  ["What does it cost after the two weeks?", "Follow-up automation starts at $100, and past-customer campaigns are $100 per booked job. Missed-call text-back is $250 a month. The AI receptionist is $450 a month and includes text-back. There's no contract, and you can cancel any time."],
   ["What does a website cost?", "It depends on what you need, so we'll quote it on your call."],
 ];
 
@@ -57,12 +59,12 @@ export default function HomePage({ look, credit }) {
         <section className="hero" id="top">
           <div className="wrap hero-in">
             <SplitText
-              tag="h1" text="Stop losing jobs to missed calls." textAlign="left"
+              tag="h1" text="Stop losing customers to busywork." textAlign="left"
               still="(max-width: 760px)" trigger="load" splitType="words" delay={55} duration={0.8}
             />
             <p>
-              When you&apos;re with a customer or closed for the night, our AI receptionist answers in your
-              company&apos;s name. It books the appointment and texts you the details.
+              <strong>AI automation for Chicago small businesses.</strong> It answers your calls, books appointments,
+              asks for reviews and follows up with past customers, so you don&apos;t have to.
             </p>
             <div className="actions">
               <Cta>Start two free weeks</Cta>
@@ -75,11 +77,12 @@ export default function HomePage({ look, credit }) {
         <Week />
 
         <div className="solid" data-solid>
+          <Automations />
+          <Services look={look} />
           <section className="cost wrap" id="cost">
             <header className="head"><h2>What do missed calls cost you?</h2></header>
             <Calculator />
           </section>
-          <Services look={look} />
           <How />
         </div>
 

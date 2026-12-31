@@ -5,7 +5,7 @@ import { TYPES } from "./calls";
 
 // What the visitor told us about their business. Typed once, used by the example call,
 // the service previews and the form. "way" is how they want to talk: pick a time, or get a call. Stays in the browser tab until they send the form.
-let state = { name: "", typeId: "home", picked: false, interest: "receptionist", way: "time" };
+let state = { name: "", typeId: "home", picked: false, interest: "automation", way: "time" };
 const initial = state;
 const listeners = new Set();
 
