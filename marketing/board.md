@@ -8,6 +8,8 @@ The director keeps this current. Newest first. No personal data, spend or result
   checked. Nothing is sent or live, and none of it has the owner's yes. The test would run February 15 to 28. Files: `campaigns/2027-01-hands-full/`
 
 - **Five "what if" reels: live on Instagram** (@aiautomateco) since December 30, on the owner's yes, all at once, with the AI label on. Our first posts.
+  **The owner asked to take all five down** (December 31, UTC). Our Instagram connection can't delete posts, so the owner has to do it in the app. Still up when last
+  checked. Don't post them again without a new yes. The owner also said the captions weren't about the business: rewrite those first.
   Made from a reel the owner sent as the guide. Look at the views, shares and comments about a week in, January 6. Files: `campaigns/2027-01-what-if-reels/`
 
 - **Ten reels** for Instagram: five funny, five professional, made December 30. The owner said not to post them yet. Each needs its own yes.
