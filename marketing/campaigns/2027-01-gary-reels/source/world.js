@@ -125,7 +125,7 @@ export const text = (s, k, top = 24) => { const n = $("#note"); if (n.dataset.s 
 export const word = (n, w) => { const l = T.lines[n]; return l.words[w]?.[0] ?? l.end; };   // when that word of that line is said
 export async function play(draw) {
   const go = window.go; window.go = null; const G = $("#glow").getContext("2d"), gl = $("#gl");
-  await kitStart((t) => { FX.white = 0; FX.glow = 1; draw(t); window.LOOKS = FX.look; }, { example: T.book ? [T.book, 1e9] : [0, 0] }); const inner = window.frame;
+  await kitStart((t) => { FX.white = 0; FX.glow = 1; draw(t); window.LOOKS = FX.look; }, { example: T.book ? [T.eg ?? T.book, 1e9] : [0, 0] }); const inner = window.frame;
   window.frame = (t) => {
     inner(t); G.globalCompositeOperation = "copy"; G.filter = "blur(5px) brightness(.95) contrast(1.75)"; G.drawImage(gl, 0, 0, 270, 480); G.globalCompositeOperation = "lighter"; G.filter = "blur(16px) brightness(.8) contrast(1.7)"; G.drawImage(gl, 0, 0, 270, 480); G.filter = "none"; $("#glow").style.opacity = .5 * FX.glow;
     for (const m of minis) { const on = t >= m.from && t < m.to; m.el.style.visibility = on ? "visible" : "hidden"; if (on) m.el.style.transform = `scale(${mix(.86, 1, 1 - (1 - clamp((t - m.from) / .12)) ** 3).toFixed(3)})`; }
