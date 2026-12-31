@@ -41,11 +41,11 @@ const QUESTIONS = [
 // (it builds on "black"), none is the silver version at /silver.
 export default function HomePage({ look, credit }) {
   return (
-    <div className={`${headline.variable} site${!look ? "" : look === "onyx" ? " look-black look-onyx" : ` look-${look}`}`}>
+    <div className={`${headline.variable} site${!look ? "" : look === "onyx" || look === "purple" ? ` look-black look-${look}` : ` look-${look}`}`}>
       <script dangerouslySetInnerHTML={{ __html: look ? DARK_ONLY : THEME }} />
       <noscript><style>{".hero h1{visibility:visible!important}"}</style></noscript>
       {look && <link rel="preload" as="image" href="/chicago-tall-lit.webp" fetchPriority="high" media="(orientation: portrait)" />}
-      {look && <link rel="preload" as="image" href="/chicago-lit.webp" fetchPriority="high" media="(orientation: landscape)" />}
+      {look && <link rel="preload" as="image" href={`/chicago-${look === "purple" ? "purple" : "lit"}.webp`} fetchPriority="high" media="(orientation: landscape)" />}
       <a className="skip" href="#main">Skip to content</a>
       <SmoothScroll />
       <Stage look={look} />
@@ -79,7 +79,7 @@ export default function HomePage({ look, credit }) {
             <header className="head"><h2>What do missed calls cost you?</h2></header>
             <Calculator />
           </section>
-          <Services />
+          <Services look={look} />
           <How />
         </div>
 

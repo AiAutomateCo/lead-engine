@@ -1,0 +1,32 @@
+/* The purple look: builds on black.css, with violet everywhere that look has blue. Only colours change here. */
+
+:root:has(.look-purple) {
+  --bg-2: #08030d;
+  --you: #ba7fff;
+  --solid: linear-gradient(102deg, #000, #0a0d12 30%, #030204 58%, #0c1016 84%, #000);
+  --plate: linear-gradient(150deg, #771cdd, #4d0a92 24%, #2e0556 52%, #250441 70%, #590dae); --plate-solid: #30065f;
+  --plate-edge: linear-gradient(170deg, rgba(202, 170, 245, .85), rgba(120, 135, 160, .22) 32%, rgba(120, 135, 160, .14) 70%, rgba(150, 165, 190, .5));
+  --plate-shadow: 0 10px 0 #140224, 0 -14px 60px -30px rgba(131, 30, 240, .4), 0 50px 90px -40px rgba(122, 20, 225, .5);
+  --panel: rgba(5, 3, 7, .92);
+  --chip-hover: rgba(119, 28, 221, .5);
+  --on: linear-gradient(180deg, #8d3af7, #6b15cb 46%, #4d0a92);
+  --btn: linear-gradient(180deg, #8d3af7, #6b15cb 46%, #4d0a92);
+  --btn-side: #250441;
+  --spot: rgba(159, 80, 255, .2);
+  --out-bg: linear-gradient(180deg, #7c24e6, #5b0dae);
+  --fill: #b98aff; --focus: #c28fff;
+}
+.look-purple .calc { background: var(--grain), var(--plate); box-shadow: inset 0 1px 0 rgba(202, 170, 245, .7), var(--plate-shadow); --btn: linear-gradient(180deg, #b1bbc7, #8994a3 46%, #6d7887); --btn-text: #000; --btn-side: #1b2027; }
+.look-purple .lever[aria-checked=true] { background: linear-gradient(100deg, #6b15cb, #4d0a92); }
+.look-purple .steps li:first-child .bars b { background: linear-gradient(100deg, #6112b5, #af6fff 38%, #570da6 70%, #7c24e6); box-shadow: 0 8px 0 #250441, 0 0 34px -4px rgba(124, 36, 230, .8); }
+.look-purple ::selection { background: #7c3fe0; }
+.look-purple select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23b98aff' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E"); }
+.look-purple .consent input { accent-color: #8b46f0; }
+
+/* the skyline picture in violet (public/chicago-purple.webp), with a tiny blurred copy until it arrives */
+:root:has(.look-purple) .stage::before { background-image: linear-gradient(transparent 45%, rgba(0, 0, 0, .33) 52%, rgba(0, 0, 0, .66) 59%), url(/chicago-purple.webp),
+  url(data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADQBQCdASpAACQAPw1ysFAsJySitVQKAYAhiWMAz2RCU7Ghs69FlTKBcupRt7ozyvdRpnbm5D3MAP7wIL/3OEH+tswQpnhL1LRPYZ53tXWbwu7T8UJYwBaU0CvJQ5xvxRnq49da9JjnH2Id0Tpz3ukCcR0IPGTw6yUc7a1+cr51bRgMMAcHY/a325sip4MZl8bkiSo8CNrguHrfsqd6ae7rN7kC0+cFxODayQWFUuoAAA==); }
+@media (orientation: portrait) {
+  :root:has(.look-purple) .stage::before { background-image: linear-gradient(transparent 45%, rgba(0, 0, 0, .33) 52%, rgba(0, 0, 0, .66) 59%), url(/chicago-tall-purple.webp),
+    url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABwBgCdASokAEAAPxF4rlEsJ6QirVZtsYAiCWcAyFwob6ZVTOg2p24zUC4FC2sHVffzRhToU752Wr5AWMAA/vQbewvSQ74vGJmwF6SNglZ3LJXRR7UjAq90SizvsuL81n6yIvyXQpt+562h4G8oSyxDUSWRrvcQcvfzJ1H9evGZwStzqgFY8jkB6uXYp7kd11yr0s8oDTtg4ZWhUQAAAA==); }
+}

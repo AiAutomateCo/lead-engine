@@ -36,7 +36,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const bump = (x, w) => Math.exp(-(x * x) / (w * w));
 
 // A photo studio for the metal to reflect: soft boxes in a dark blue room, or a black one.
-function studio(renderer, mono) {
+function studio(renderer, { mono, violet } = {}) {
   const room = new Scene();
   room.add(
     new Mesh(
@@ -46,7 +46,7 @@ function studio(renderer, mono) {
         vertexShader: "varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }",
         fragmentShader: mono
           ? "varying vec3 p; void main(){ float h = p.y*.5+.5; gl_FragColor = vec4(vec3(.94,.98,1.05)*(mix(.012,.10,smoothstep(.2,.6,h)) + .34*smoothstep(.6,1.,h)),1.); }"
-          : "varying vec3 p; void main(){ float h = p.y*.5+.5; vec3 c = mix(vec3(.012,.022,.045), vec3(.055,.115,.215), smoothstep(.2,.6,h)); c = mix(c, vec3(.30,.44,.66), smoothstep(.6,1.,h)); gl_FragColor = vec4(c,1.); }",
+          : "varying vec3 p; void main(){ float h = p.y*.5+.5; vec3 c = mix(vec3(.012,.022,.045), vec3(.055,.115,.215), smoothstep(.2,.6,h)); c = mix(c, vec3(.30,.44,.66), smoothstep(.6,1.,h)); gl_FragColor = vec4(c,1.); }".replace("gl_FragColor = vec4(c", violet ? "gl_FragColor = vec4(c.y*1.15, c.x, c.z" : "gl_FragColor = vec4(c"),
       }),
     ),
   );
@@ -60,7 +60,7 @@ function studio(renderer, mono) {
   box("#ffffff", 13, 3.2, 12, [-9, 4, 7]);
   box("#dcebff", 9, 9, 2, [2, 11, 4]);
   box("#ffffff", 7, 1.2, 14, [10, 1, 5]);
-  box(mono ? "#c3cad4" : "#6ea6f5", 4, 8, 4, [5, -9, 6]);
+  box(mono ? "#c3cad4" : violet ? "#a873f5" : "#6ea6f5", 4, 8, 4, [5, -9, 6]);
   box("#cfe3ff", 2.4, 1.6, 9, [-2.5, 1, 14]);
   box("#cfe3ff", 1.6, 1, 9, [3.5, 0, 14]);
   const pmrem = new PMREMGenerator(renderer);
@@ -119,6 +119,8 @@ const CITY = {
 };
 const LOOKS = {
   black: { steel: "#2a62ea", silver: "#5f6978", black: "#12151b", shine: 1.75 },
+  // violet in place of the blue: the metal, the room it reflects, the light in each blade, and the skyline
+  purple: { steel: "#9a34dc", silver: "#5f6978", black: "#12151b", shine: 1.75, city: "purple", violet: true },
   // black chrome in place of the blue, and one band of blue in place of the black
   onyx: { steel: "#26272a", silver: "#8d97a5", black: "#1c50d8", shine: 1.9, mono: true },
 };
@@ -137,7 +139,7 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
 
   const uLight = { value: bus.light ? 1 : 0 };
   const scene = new Scene();
-  scene.environment = studio(renderer, skin?.mono);
+  scene.environment = studio(renderer, skin);
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 100);
 
   const back = new Mesh(
@@ -154,7 +156,7 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
   if (skin && !flat) {
     const load = new TextureLoader();
     const tall = window.innerWidth < window.innerHeight;
-    Promise.all([load.loadAsync(tall ? "/chicago-tall-lit.webp" : "/chicago-lit.webp"), load.loadAsync(tall ? "/chicago-tall-depth.webp" : "/chicago-depth.webp")]).then(([city, depth]) => {
+    Promise.all([load.loadAsync(tall ? `/chicago-tall-${skin.city ?? "lit"}.webp` : `/chicago-${skin.city ?? "lit"}.webp`), load.loadAsync(tall ? "/chicago-tall-depth.webp" : "/chicago-depth.webp")]).then(([city, depth]) => {
       const u = back.material.uniforms;
       u.uCity.value = city;
       u.uDepth.value = depth;
@@ -194,7 +196,7 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
       .replace(
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
-         vec3 lamp = mix(mix(vec3(.10,.34,1.0), vec3(.02,.20,1.0), uLight), vec3(.10,.12,.15)*(1.-.75*uLight), vTone);
+         vec3 lamp = mix(mix(${skin?.violet ? "vec3(.42,.13,1.0)" : "vec3(.10,.34,1.0)"}, vec3(.02,.20,1.0), uLight), vec3(.10,.12,.15)*(1.-.75*uLight), vTone);
          float core = 1. - smoothstep(.15,.75,length(vP));
          totalEmissiveRadiance += lamp * vGlow * (.42 + .85*core);`,
       );
@@ -218,7 +220,7 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
         void main(){ vUv2 = position.xy*2.; vG = aGlow; vT = aTone;
           vec4 c = modelViewMatrix * instanceMatrix * vec4(0.,0.,0.,1.); c.z -= .12; c.xy += position.xy*aSize; gl_Position = projectionMatrix*c; }`,
       fragmentShader: `uniform float uLight; varying vec2 vUv2; varying float vG; varying float vT;
-        void main(){ float d = length(vUv2); float a = pow(max(0.,1.-d),2.2); vec3 c = mix(vec3(.35,.60,1.), vec3(.28,.33,.43), vT); gl_FragColor = vec4(c*a*vG*mix(.34,.07,uLight), 0.); }`,
+        void main(){ float d = length(vUv2); float a = pow(max(0.,1.-d),2.2); vec3 c = mix(${skin?.violet ? "vec3(.66,.38,1.)" : "vec3(.35,.60,1.)"}, vec3(.28,.33,.43), vT); gl_FragColor = vec4(c*a*vG*mix(.34,.07,uLight), 0.); }`,
     }),
     COUNT,
   );
@@ -229,7 +231,7 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
   const key = new DirectionalLight("#eaf3ff", 2.2);
   key.position.set(-6, 8, 10);
   const torch = new PointLight("#dcecff", 0, 0, 1.5); // the visitor's pointer
-  scene.add(key, new AmbientLight("#4b78b8", 0.2));
+  scene.add(key, new AmbientLight(skin?.violet ? "#7f56c4" : "#4b78b8", 0.2));
   if (!touch) scene.add(torch);
 
   // ── layout ──────────────────────────────────────────────────────────────
@@ -428,7 +430,7 @@ export function createStage(canvas, { reduced = false, look, shade: dimmer, onRe
 
     const nt = closing ? (skin ? 0.45 : 0.35) : calling ? 1 : ue * 0.85;
     night += (nt - night) * Math.min(1, dt * 4);
-    if (closing || calling || reduced) night = nt;
+    if (calling || reduced) night = nt; // (it eases in for the booking section, which is on screen by then)
     if (flat && Math.abs(night - dimmed) > 0.004) { dimmed = night; dimmer.style.opacity = (night * 0.705).toFixed(3); }
     const bu = back.material.uniforms;
     bu.uNight.value = night;

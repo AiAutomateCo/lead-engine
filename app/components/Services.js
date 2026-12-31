@@ -57,7 +57,7 @@ function AddOns() {
 const ART = { receptionist: NightLog, textback: TextBack, website: SitePreview, addons: AddOns };
 
 // Service plates. On larger screens each one slides over the last like a deck of metal sheets.
-export default function Services() {
+export default function Services({ look }) {
   const root = useRef(null);
   const theme = useTheme();
   const { name, type } = useBusiness();
@@ -102,7 +102,7 @@ export default function Services() {
           <li key={id} id={id}>
             <SpotlightCard
               className="plate" data-tilt="" theme={theme} proximity={0} spotlightSize={420}
-              spotlightColor={theme === "light" ? "#3f86f5" : "#8fc4ff"} intensity={0.24} borderGlow={1}
+              spotlightColor={theme === "light" ? "#3f86f5" : look === "purple" ? "#c29bff" : "#8fc4ff"} intensity={0.24} borderGlow={1}
               style={{ "--spotlight-card-surface": null, "--spotlight-card-border": null, "--spotlight-card-shadow": null }}
             >
               <div className="plate-copy" data-depth="-14">
