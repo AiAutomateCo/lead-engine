@@ -1,6 +1,11 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "pieces": [
+  {"id": "g1", "kind": "reel", "name": "Gary", "line": "If your voicemail was a real person", "made": "2026-12-31", "secs": 18, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-gary-reels/01-gary.mp4", "poster_at": 1.4},
+  {"id": "g2", "kind": "reel", "name": "Your phone can see you", "line": "Your phone can see you.", "made": "2026-12-31", "secs": 16, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-gary-reels/02-watching.mp4", "poster_at": 0.9},
+  {"id": "g3", "kind": "reel", "name": "Wedding", "line": "If you answered every call yourself...", "made": "2026-12-31", "secs": 16, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-gary-reels/03-wedding.mp4", "poster_at": 9.2},
+  {"id": "g4", "kind": "reel", "name": "Mammoth", "line": "“I'll call you back in five minutes.”", "made": "2026-12-31", "secs": 20, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-gary-reels/04-mammoth.mp4", "poster_at": 12.6},
+  {"id": "g5", "kind": "reel", "name": "The line", "line": "If everyone who got your voicemail showed up at your shop...", "made": "2026-12-31", "secs": 16, "use": "Free post, funny", "status": "yes", "file": "campaigns/2027-01-gary-reels/05-line.mp4", "poster_at": 2},
   {"id": "w1", "kind": "reel", "name": "Clones", "line": "If you cloned yourself every day, and so did every clone...", "made": "2026-12-30", "secs": 16, "use": "Free post, funny", "status": "hold", "file": "campaigns/2027-01-what-if-reels/01-clones.mp4", "poster_at": 4.4},
   {"id": "w2", "kind": "reel", "name": "Wrench through the Earth", "line": "If you dropped a wrench down a hole through the whole Earth...", "made": "2026-12-30", "secs": 16, "use": "Free post, funny", "status": "hold", "file": "campaigns/2027-01-what-if-reels/02-wrench.mp4", "poster_at": 4.2},
   {"id": "w3", "kind": "reel", "name": "Phone at the moon", "line": "If you threw your phone at the moon...", "made": "2026-12-30", "secs": 17, "use": "Free post, funny", "status": "hold", "file": "campaigns/2027-01-what-if-reels/03-moon.mp4", "poster_at": 16.4},

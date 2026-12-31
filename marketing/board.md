@@ -7,6 +7,9 @@ The director keeps this current. Newest first. No personal data, spend or result
 - **Hands full**, the practice run of the whole team: two ads, a video, an email, a page section, three posts, a call script and a test plan, all made and
   checked. Nothing is sent or live, and none of it has the owner's yes. The test would run February 15 to 28. Files: `campaigns/2027-01-hands-full/`
 
+- **Five new reels about your phone**, made December 31 to replace the "what if" ones: Gary, Your phone can see you, Wedding, Mammoth, The line. Each has its own played music that
+  follows the story, because the owner said the old song sounded like AI and an ad. Nothing is posted: each needs the owner's yes, with its caption. Files: `campaigns/2027-01-gary-reels/`
+
 - **Five "what if" reels: taken down, on hold.** Posted to @aiautomateco December 30, deleted by the owner a day later (checked: the account has no posts). The owner said
   the captions weren't about our business. New captions are drafted in `campaigns/2027-01-what-if-reels/posts.md`. Show the owner the exact caption with each video, and
   don't post without a new yes. Our Instagram connection can post, but can't delete a post or change its caption.
